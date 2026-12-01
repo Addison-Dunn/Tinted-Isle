@@ -26,16 +26,17 @@ public class MousePosBehavior : MonoBehaviour
     }
     void OnClickRelease()
     {
-        if(transform.childCount != 0)
-        {
-            Item heldItem = GetComponentInChildren<Item>();
-            Collider2D hoveredContainer = Physics2D.OverlapPoint(transform.position);
-            if (hoveredContainer == null)
-            {
-                heldItem.SendToContainer(heldItem.lastContainer);
-                heldItem.held = false;
-            }
-        }
+        //if(transform.childCount != 0)
+        //{
+        //    Item heldItem = GetComponentInChildren<Item>();
+        //    Collider2D hoveredContainer = Physics2D.OverlapPoint(transform.position,LayerMask.GetMask("InventoryContainer"));
+
+        //    if (hoveredContainer == null)
+        //    {
+        //        heldItem.SendToContainer(heldItem.lastContainer);
+        //        heldItem.held = false;
+        //    }
+        //}
 
     }
 }

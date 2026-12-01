@@ -53,6 +53,7 @@ public class FlowerPlanted : MonoBehaviour
         growEffectEasing = Library.Instance.flowerGrow;
         growShakeEasing = Library.Instance.flowerPlaceShake;
         regressEffectEasing = Library.Instance.flowerRegress;
+        currentGrowth = 1;
     }
 
     public void InitializeGrowth(int amount)

@@ -79,7 +79,15 @@ public class HotbarSlot : MonoBehaviour
                     }
                     else
                     {
-                        mouseItem.SendToContainer(mouseItem.lastContainer);
+                        if(mouseItem.lastContainer != null)
+                        {
+                            containedItem.SendToContainer(mouseItem.lastContainer);
+                            mouseItem.SendToContainer(this.gameObject);
+                        }
+                        else
+                        {
+                            mouseItem.SendToContainer(mouseItem.lastContainer);
+                        }
                     }
                 }
                 mouseItem.lastContainer.TryGetComponent<HotbarSlot>(out HotbarSlot hotbarSlot);
