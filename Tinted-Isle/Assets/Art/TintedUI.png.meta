@@ -432,7 +432,7 @@ TextureImporter:
         width: 186
         height: 28
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -454,7 +454,7 @@ TextureImporter:
         width: 186
         height: 100
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -463,6 +463,28 @@ TextureImporter:
       bones: []
       spriteID: 23411c49c2f041c4599b02faa2061997
       internalID: 358058773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LensHolder
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 97
+        width: 28
+        height: 46
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9176a3dcadbe06b4b895a1b866ca302e
+      internalID: 1229518558
       vertices: []
       indices: 
       edges: []
@@ -487,6 +509,7 @@ TextureImporter:
       ClockPointerTail: -843250863
       HotbarBorder: -666824053
       InventoryBorder: 358058773
+      LensHolder: 1229518558
       TintedUI_0: 2461884692775882888
       TintedUI_1: 5932060992665270846
       TintedUI_10: 7929354529670147943
