@@ -264,7 +264,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 5998599593293845750, guid: 2c087d0db0fcbf447afd38c9742eb9f6, type: 3}
+  m_Sprite: {fileID: 2469693042209497120, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -320,5 +320,6 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   droppedItem: 0
+  held: 0
   flowerType: 2
   flowerPlanted: {fileID: 2319650884898053496, guid: 90a8d79cc66036046a838f8411a023ff, type: 3}

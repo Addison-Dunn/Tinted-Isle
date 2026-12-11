@@ -6,6 +6,9 @@ public class MousePosBehavior : MonoBehaviour
     public PointAndClick pnc;
     public GameObject hoveredGardenPlot;
     public Collider2D hoveredCol;
+
+    public Sprite holding;
+    public Sprite pointing;
     private void Awake()
     {
         Instance = this;

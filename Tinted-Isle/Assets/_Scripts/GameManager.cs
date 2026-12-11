@@ -38,6 +38,7 @@ public class GameManager : MonoBehaviour
     }
     private void Awake()
     {
+        Cursor.visible = false;
         gardenParent.GetComponentsInChildren(gardenSlots);
 
         foreach (Transform row in rows)
