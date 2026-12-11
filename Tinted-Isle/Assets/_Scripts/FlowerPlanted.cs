@@ -191,7 +191,6 @@ public class FlowerPlanted : MonoBehaviour
             //transform.localScale = Vector3.Lerp(scale, new Vector3(1, 1, 1), t);
             yield return null;
         }
-
     }
     public IEnumerator Shake(float duration, float magnitude)
     {

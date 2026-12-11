@@ -25,6 +25,10 @@ public class GameManager : MonoBehaviour
     public List<Transform> rows = new List<Transform>();
     public List<HotbarSlot> slots = new List<HotbarSlot>();
 
+    [Header("Garden")]
+    public Transform gardenParent;
+    public List<GardenPlot> gardenSlots = new List<GardenPlot>();
+
     [Header("Mouse pos GO")]
     public GameObject mousePosGO;
 
@@ -34,6 +38,8 @@ public class GameManager : MonoBehaviour
     }
     private void Awake()
     {
+        gardenParent.GetComponentsInChildren(gardenSlots);
+
         foreach (Transform row in rows)
         {
             HotbarSlot[] childSlots = row.GetComponentsInChildren<HotbarSlot>();
