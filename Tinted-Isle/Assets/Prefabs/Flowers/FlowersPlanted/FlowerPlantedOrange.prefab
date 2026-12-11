@@ -82,7 +82,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 6265985343954676645, guid: 2c087d0db0fcbf447afd38c9742eb9f6, type: 3}
+  m_Sprite: {fileID: -5840972274582744104, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -104,110 +104,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5175c39f64dfb8743b7b3ef235cd7d71, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlowerPlanted
-  growth1: {fileID: 6265985343954676645, guid: 2c087d0db0fcbf447afd38c9742eb9f6, type: 3}
-  growth2: {fileID: 3921348027233671552, guid: 2c087d0db0fcbf447afd38c9742eb9f6, type: 3}
-  growth3: {fileID: 3087931288242352081, guid: 2c087d0db0fcbf447afd38c9742eb9f6, type: 3}
-  growth4: {fileID: -6254140609256255877, guid: 2c087d0db0fcbf447afd38c9742eb9f6, type: 3}
+  growth1: {fileID: -5840972274582744104, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  growth2: {fileID: 3442116038242085032, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  growth3: {fileID: 8635903978712429406, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  growth4: {fileID: 6612842843856697754, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
   growEffectTime: 0.4
-  growEffectEasing:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: -0.023845695
-      outSlope: -0.023845695
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0.13904762
-    - serializedVersion: 3
-      time: 0.12733594
-      value: 1.534456
-      inSlope: 0.05322959
-      outSlope: 0.05322959
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.12910359
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 1.3046054
-      outSlope: 1.3046054
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.12223164
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  growShakeEasing:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: -0.037528384
-      outSlope: -0.037528384
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0.40190476
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  regressEffectEasing:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0.04032813
-      outSlope: 0.04032813
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0.31295738
-    - serializedVersion: 3
-      time: 0.123924986
-      value: 0.751845
-      inSlope: -0.018881695
-      outSlope: -0.018881695
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.5842877
-      value: 0.99528277
-      inSlope: 1.4465986
-      outSlope: 1.4465986
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.22517386
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 0.019487998
-      outSlope: 0.019487998
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.54111725
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
   growShakeMag: 0.2
   growShakeDur: 0.25
   timeUntilNextGrowth: 0

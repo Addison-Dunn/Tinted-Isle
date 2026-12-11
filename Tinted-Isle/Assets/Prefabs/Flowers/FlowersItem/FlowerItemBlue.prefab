@@ -264,7 +264,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -7184407007961102837, guid: 2c087d0db0fcbf447afd38c9742eb9f6, type: 3}
+  m_Sprite: {fileID: -1571860945, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -320,3 +320,4 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   droppedItem: 0
+  held: 0

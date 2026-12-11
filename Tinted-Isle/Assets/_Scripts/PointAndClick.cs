@@ -31,7 +31,8 @@ public class PointAndClick : MonoBehaviour
     }
     private void Update()
     {
-        Vector2 mouseWorldPos = mainCamera.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+        Vector3 mouseWorldPos = mainCamera.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+        mouseWorldPos.z = -8;
         mousePosGO.transform.position = mouseWorldPos;
         if (clickAction.WasPressedThisFrame())
         {
