@@ -41,6 +41,7 @@ public class Plant : MonoBehaviour
     public float Growth = 1;
     public int Value;
     public int Stage = 1;
+    public int Tier;
     public int ChainConnections;
     public bool CapMaxMoves;
     public int MaxMoves = 3;
