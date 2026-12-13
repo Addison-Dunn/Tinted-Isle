@@ -17,12 +17,14 @@ public class ItemWater : Item
         if (!bi.open && held && MousePosBehavior.Instance.hoveredGardenPlot != null)
         {
             GameObject hoveredContainerGO = MousePosBehavior.Instance.hoveredGardenPlot;
-            hoveredContainerGO.TryGetComponent<GardenPlot>(out GardenPlot hoveredGP);
-            if (hoveredGP != null)
+            if (hoveredContainerGO.TryGetComponent<Plot>(out Plot hoveredGP))
             {
                 float growthChange = 0;
 
-                hoveredGP.growth += growthChange;
+                if (hoveredGP.Plant != null)
+                {
+                    hoveredGP.Plant.AddFlatGrowth(growthChange);
+                }
                 count--;
 
                 if (count < 1)

@@ -17,24 +17,23 @@ public class ItemFertilizer : Item
         if (!bi.open && held && MousePosBehavior.Instance.hoveredGardenPlot != null)
         {
             GameObject hoveredContainerGO = MousePosBehavior.Instance.hoveredGardenPlot;
-            hoveredContainerGO.TryGetComponent<GardenPlot>(out GardenPlot hoveredGP);
-            if(hoveredGP != null)
+            if(hoveredContainerGO.TryGetComponent<Plot>(out Plot hoveredGP))
             {
                 float growthChange = 0;
 
                 #region determine growth change based on wetness/dryness of the plot
-                switch (hoveredGP.gplevel)
+                switch (hoveredGP.Moisture)
                 {
-                    case (GardenPlotLevel.marsh):
+                    case (Moisture.Marsh):
                         break;
-                    case (GardenPlotLevel.wet):
+                    case (Moisture.Wet):
                         growthChange = 0.125f;
                         break;
-                    case (GardenPlotLevel.dry):
+                    case (Moisture.Dry):
                         growthChange = 0.25f;
 
                         break;
-                    case (GardenPlotLevel.desert):
+                    case (Moisture.Desert):
                         growthChange = 0.75f;
                         break;
                     default:
@@ -43,7 +42,10 @@ public class ItemFertilizer : Item
                 }
                 #endregion
 
-                hoveredGP.growth += growthChange;
+                if (hoveredGP.Plant != null)
+                {
+                    hoveredGP.Plant.AddFlatGrowth(growthChange);
+                }
                 count--;
 
                 if(count < 1)

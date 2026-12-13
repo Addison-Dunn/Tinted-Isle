@@ -34,7 +34,7 @@ public class MousePosBehavior : MonoBehaviour
     private void Update()
     {
         hoveredCol = Physics2D.OverlapPoint(transform.position);
-        if (hoveredCol != null && hoveredCol.TryGetComponent<GardenPlot>(out GardenPlot hoveredGP))
+        if (hoveredCol != null && hoveredCol.TryGetComponent<Plot>(out Plot hoveredGP))
         {
             if(hoveredGP != null)hoveredGardenPlot = hoveredCol == null ? null : hoveredCol.gameObject;
         }

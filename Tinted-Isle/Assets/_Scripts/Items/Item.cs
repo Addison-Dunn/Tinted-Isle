@@ -109,12 +109,10 @@ public abstract class Item : MonoBehaviour
         {
             HotbarSlot hotbarSlot = firstEmptyContainer.GetComponent<HotbarSlot>();
             if (hotbarSlot.queuedItem == null) hotbarSlot.queuedItem = this;
-            Debug.Log("empty Container: " + firstEmptyContainer.name);
             return firstEmptyContainer;
         }
         else
         {
-            Debug.Log("non empty Container: " + container.name);
             return container;
         }
     }
@@ -144,7 +142,7 @@ public abstract class Item : MonoBehaviour
         transform.position = endPos;
 
         targetContainer.TryGetComponent<HotbarSlot>(out HotbarSlot hotbarSlot);
-        targetContainer.TryGetComponent<GardenPlot>(out GardenPlot gardenPlot);
+        targetContainer.TryGetComponent<Plot>(out Plot gardenPlot);
 
         droppedItem = false;
         bool destroyMe = false;
