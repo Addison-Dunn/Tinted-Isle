@@ -36,12 +36,12 @@ public class EffectShape
 
         if (filterForCrops)
         {
-            FilterForCrops(ref plotResults);
+            CropFilter(ref plotResults);
         }
 
         if (filterForTier)
         {
-            FilterForTier(ref plotResults);
+            TierFilter(ref plotResults);
         }
 
         if (randomInShape)
@@ -52,7 +52,7 @@ public class EffectShape
         return plotResults;
     }
 
-    private void FilterForCrops(ref List<Plot> plotResults)
+    private void CropFilter(ref List<Plot> plotResults)
     {
         for (int i = 0; i < plotResults.Count; i++)
         {
@@ -64,7 +64,7 @@ public class EffectShape
         }
     }
 
-    private void FilterForTier(ref List<Plot> plotResults)
+    private void TierFilter(ref List<Plot> plotResults)
     {
         for (int i = 0; i < plotResults.Count; i++)
         {
@@ -126,7 +126,7 @@ public class EffectShape
     }
 
     [Serializable]
-    private class BasicShape
+    public class BasicShape
     {
         public ShapeType Type;
         [Tooltip("Positional offset of the shape")]
