@@ -1,0 +1,165 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+public class PlotGrid : MonoBehaviour
+{
+    public static PlotGrid Instance;
+
+    private Plot[] allPlots;
+
+    private void Awake()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else if (Instance != this)
+        {
+            Destroy(this);
+        }
+
+        InitializeArray();
+    }
+
+    public Plot GetPlotAt(Vector2Int coordinates)
+    {
+        for (int i = 0; i < allPlots.Length; i++)
+        {
+            Plot plotToEvaluate = allPlots[i];
+            if (plotToEvaluate.Coords == coordinates)
+            {
+                return plotToEvaluate;
+
+            }
+        }
+        return null;
+    }
+
+    public Plot GetPlotInDirection(Vector2Int origin, Vector2Int dir)
+    {
+        return GetPlotAt(origin + dir);
+    }
+
+    public List<Plot> GetPlotsInDirection(Vector2Int origin, Vector2Int dir, int steps)
+    {
+        List<Plot> plotResults = new();
+
+        for (int i = 1; i <= steps; i++)
+        {
+            Plot plot = GetPlotAt(origin + dir * i);
+            if (plot != null)
+            {
+                plotResults.Add(plot);
+            }
+        }
+        return plotResults;
+    }
+
+    public List<Plot> GetPlotsOrthogonally(Vector2Int origin, int steps)
+    {
+        List<Plot> plotResults = new();
+
+        if (steps == 1) // save on making a bunch of useless lists
+        {
+            Plot plot = GetPlotInDirection(origin, Vector2Int.up);
+            if (plot != null)
+            {
+                plotResults.Add(plot);
+            }
+            plot = GetPlotInDirection(origin, Vector2Int.right);
+            if (plot != null)
+            {
+                plotResults.Add(plot);
+            }
+            plot = GetPlotInDirection(origin, Vector2Int.down);
+            if (plot != null)
+            {
+                plotResults.Add(plot);
+            }
+            plot = GetPlotInDirection(origin, Vector2Int.left);
+            if (plot != null)
+            {
+                plotResults.Add(plot);
+            }
+            return plotResults;
+        }
+
+        plotResults.AddRange(GetPlotsInDirection(origin, Vector2Int.up, steps));
+        plotResults.AddRange(GetPlotsInDirection(origin, Vector2Int.right, steps));
+        plotResults.AddRange(GetPlotsInDirection(origin, Vector2Int.down, steps));
+        plotResults.AddRange(GetPlotsInDirection(origin, Vector2Int.left, steps));
+
+        return plotResults;
+    }
+
+    public List<Plot> GetPlotsDiagonally(Vector2Int origin, int steps)
+    {
+        List<Plot> plotResults = new();
+
+        if (steps == 1) // save on making a bunch of useless lists
+        {
+            plotResults.Add(GetPlotInDirection(origin, Vector2Int.up + Vector2Int.left));
+            plotResults.Add(GetPlotInDirection(origin, Vector2Int.up + Vector2Int.right));
+            plotResults.Add(GetPlotInDirection(origin, Vector2Int.down + Vector2Int.left));
+            plotResults.Add(GetPlotInDirection(origin, Vector2Int.down + Vector2Int.right));
+            return plotResults;
+        }
+
+        plotResults.AddRange(GetPlotsInDirection(origin, Vector2Int.up + Vector2Int.left, steps));
+        plotResults.AddRange(GetPlotsInDirection(origin, Vector2Int.up + Vector2Int.right, steps));
+        plotResults.AddRange(GetPlotsInDirection(origin, Vector2Int.down + Vector2Int.left, steps));
+        plotResults.AddRange(GetPlotsInDirection(origin, Vector2Int.down + Vector2Int.right, steps));
+
+        return plotResults;
+    }
+
+    public List<Plot> GetPlotsInRing(Vector2Int origin, int steps)
+    {
+        List<Plot> plotResults = new();
+
+        plotResults.AddRange(GetPlotsOrthogonally(origin, steps));
+        plotResults.AddRange(GetPlotsDiagonally(origin, steps));
+
+        return plotResults;
+    }
+
+    public List<Plot> GetPlotsInRadius(Vector2Int origin, float radius)
+    {
+        List<Plot> plotResults = new();
+
+        for (int i = 0; i < allPlots.Length; i++)
+        {
+            Plot plotToEvaluate = allPlots[i];
+            float distance = (plotToEvaluate.Coords - origin).magnitude;
+            if (distance <= radius && plotToEvaluate.Coords != origin)
+            {
+                plotResults.Add(plotToEvaluate);
+            }
+        }
+        return plotResults;
+    }
+
+    [ContextMenu("Initialize Array")]
+    private void InitializeArray()
+    {
+        allPlots = GetComponentsInChildren<Plot>();
+    }
+
+    [ContextMenu("Sort Plots")]
+    private void SortPlots()
+    {
+        int gridExtents = 7;
+        int offset = -3;
+        for (int y = 0; y < gridExtents; y++)
+        {
+            for (int x = 0; x < gridExtents; x++)
+            {
+                int index = y * gridExtents + x;
+                Plot plot = allPlots[index];
+
+                plot.transform.position = new(x + offset, y + offset);
+                plot.name = "Plot_" + (index + 1);
+            }
+        }
+    }
+}

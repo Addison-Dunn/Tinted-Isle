@@ -1,4 +1,3 @@
-using UnityEditor.Timeline.Actions;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Events;
@@ -8,7 +7,6 @@ public class PointAndClick : MonoBehaviour
     public static PointAndClick Instance;
 
     public GameObject mousePosGO;
-    public InputActionAsset inputAction;
     private InputAction clickAction;
     private InputAction rightClickAction;
 
@@ -19,15 +17,21 @@ public class PointAndClick : MonoBehaviour
     public UnityEvent onRightClickPush;
     public UnityEvent onRightClickRelease;
 
-    private void Start()
-    {
-        Instance = this;
-    }
     private void Awake()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else if (Instance != this)
+        {
+            Destroy(this);
+        }
+    }
+    private void Start()
     {
         clickAction = InputSystem.actions.FindAction("Click");
         rightClickAction = InputSystem.actions.FindAction("RightClick");
-
     }
     private void Update()
     {
@@ -52,7 +56,4 @@ public class PointAndClick : MonoBehaviour
             onRightClickRelease.Invoke();
         }
     }
-
-
-
 }

@@ -11,8 +11,24 @@ public class MousePosBehavior : MonoBehaviour
     public Sprite pointing;
     private void Awake()
     {
-        Instance = this;
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else if (Instance != this)
+        {
+            Destroy(this);
+        }
+    }
+
+    private void OnEnable()
+    {
         pnc.onClickRelease.AddListener(OnClickRelease);
+    }
+
+    private void OnDisable()
+    {
+        pnc.onClickRelease.RemoveListener(OnClickRelease);
     }
 
     private void Update()

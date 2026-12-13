@@ -1,12 +1,9 @@
-using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.Events;
 using System.Collections.Generic;
 public class GameManager : MonoBehaviour
 {
-    public static GameManager Instance;
-
-    [HideInInspector]public UnityEvent updateGrowth;
+    [HideInInspector]public UnityEvent UpdateGrowth;
     [Header("Day Attributes")]
     public bool startDayOnAwake;
     public float dayLength;
@@ -27,28 +24,25 @@ public class GameManager : MonoBehaviour
 
     [Header("Garden")]
     public Transform gardenParent;
-    public List<GardenPlot> gardenSlots = new List<GardenPlot>();
-
+    
     [Header("Mouse pos GO")]
     public GameObject mousePosGO;
 
-    private void Start()
-    {
-        Instance = this;
-    }
     private void Awake()
     {
         Cursor.visible = false;
-        gardenParent.GetComponentsInChildren(gardenSlots);
-
+        
         foreach (Transform row in rows)
         {
             HotbarSlot[] childSlots = row.GetComponentsInChildren<HotbarSlot>();
-            foreach(HotbarSlot hotbarSlot in childSlots)
+            foreach (HotbarSlot hotbarSlot in childSlots)
             {
                 slots.Add(hotbarSlot);
             }
         }
+    }
+    private void Start()
+    {
         if (startDayOnAwake)
         {
             DayStart();
@@ -56,7 +50,6 @@ public class GameManager : MonoBehaviour
     }
     private void Update()
     {
-
         if (dayInProgress)
         {
             elapsedTime += Time.deltaTime;
@@ -78,7 +71,7 @@ public class GameManager : MonoBehaviour
     }
     void DayStart()
     {
-        updateGrowth?.Invoke();
+        UpdateGrowth?.Invoke();
         dayInProgress = true;
     }
 }

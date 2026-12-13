@@ -5,33 +5,41 @@ using UnityEngine;
 public class HotbarSlot : MonoBehaviour
 {
     public PointSensor ps;
-    bool hovered => ps.hovered;
-    private PointAndClick pnc;
+    bool hovered => ps.Hovered;
+    private PointAndClick pointAndClick;
 
     public bool inventorySlot;
     public Item queuedItem;
     private void Awake()
     {
-        pnc = ps.mousePosGO.transform.GetComponentInParent<PointAndClick>();
+        pointAndClick = FindFirstObjectByType<PointAndClick>();
+    }
 
-        pnc.onClickPush.AddListener(OnClick);
-        pnc.onClickRelease.AddListener(OnClickRelease);
+    private void OnEnable()
+    {
+        pointAndClick.onClickPush.AddListener(OnClick);
+        pointAndClick.onClickRelease.AddListener(OnClickRelease);
+    }
+
+    private void OnDisable()
+    {
+        pointAndClick.onClickPush.RemoveListener(OnClick);
+        pointAndClick.onClickRelease.RemoveListener(OnClickRelease);
     }
 
     void OnClick()
     {
         // pickup out of slot
-        if (ps.mousePosGO.transform.childCount == 0)
+        if (ps.MousePosGO.transform.childCount == 0)
         {
             if (hovered && gameObject.transform.childCount != 0)
             {
-
                 Item containedItem = GetComponentInChildren<Item>();
 
                 queuedItem = containedItem;
 
                 containedItem.held = true;
-                containedItem.gameObject.transform.parent = ps.mousePosGO.transform;
+                containedItem.gameObject.transform.parent = ps.MousePosGO.transform;
                 containedItem.gameObject.transform.localPosition = Vector2.zero;
                 Vector3 itemPos = containedItem.gameObject.transform.position;
                 itemPos.z = -3;
@@ -45,9 +53,9 @@ public class HotbarSlot : MonoBehaviour
         else 
         {
             // drop into slot
-            if (hovered && ps.mousePosGO.transform.childCount != 0)
+            if (hovered && ps.MousePosGO.transform.childCount != 0)
             {
-                Item mouseItem = ps.mousePosGO.GetComponentInChildren<Item>();
+                Item mouseItem = ps.MousePosGO.GetComponentInChildren<Item>();
                 mouseItem.held = false;
                 // if this container is empty
                 if (gameObject.transform.childCount == 0)
@@ -100,7 +108,7 @@ public class HotbarSlot : MonoBehaviour
     {
         if (inventorySlot && collision.CompareTag("InventorySpriteMask"))
         {
-            ps.hoverable = true;
+            ps.Hoverable = true;
         }
     }
 
@@ -108,7 +116,7 @@ public class HotbarSlot : MonoBehaviour
     {
         if (inventorySlot && collision.CompareTag("InventorySpriteMask"))
         {
-            ps.hoverable = false;
+            ps.Hoverable = false;
         }
     }
     void OnClickRelease()

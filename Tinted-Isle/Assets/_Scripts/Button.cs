@@ -7,12 +7,21 @@ public class Button : MonoBehaviour
     [SerializeField] private UnityEvent onButtonPress;
 
     public PointSensor ps;
-    bool hovered => ps.hovered;
-    private PointAndClick pnc;
+    bool hovered => ps.Hovered;
+    private PointAndClick pointAndClick;
     private void Awake()
     {
-        pnc = ps.mousePosGO.transform.GetComponentInParent<PointAndClick>();
-        pnc.onClickPush.AddListener(OnClick);
+        pointAndClick = FindFirstObjectByType<PointAndClick>();
+    }
+
+    private void OnEnable()
+    {
+        pointAndClick.onClickPush.AddListener(OnClick);
+    }
+
+    private void OnDisable()
+    {
+        pointAndClick.onClickPush.RemoveListener(OnClick);
     }
 
     void OnClick()

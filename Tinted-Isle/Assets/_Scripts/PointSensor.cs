@@ -1,41 +1,40 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class PointSensor : MonoBehaviour
 {
-    [HideInInspector] public GameObject mousePosGO;
-    public BoxCollider2D bc;
-    public bool hovered;
-    private SpriteRenderer sr;
-    public bool hoverable;
+    [HideInInspector] public GameObject MousePosGO;
+    public bool Hovered;
+    public bool Hoverable;
 
+    private BoxCollider2D boxCollider;
+    private SpriteRenderer spriteRenderer;
+    
     private void Awake()
     {
-        TryGetComponent<SpriteRenderer>(out sr);
-        //mousePosGO = GameManager.Instance.mousePosGO;
+        boxCollider = GetComponent<BoxCollider2D>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
+    }
+
+    private void Start()
+    {
+        MousePosGO = FindFirstObjectByType<GameManager>().mousePosGO;
+        Hoverable = true;
     }
 
     private void Update()
     {
-        if (hoverable)
+        if (!Hoverable)
         {
-            if (bc.OverlapPoint(mousePosGO.transform.position))
-            {
-                hovered = true;
-                if (sr != null) sr.enabled = true;
-            }
-            else
-            {
-                hovered = false;
-                if (sr != null) sr.enabled = false;
-
-            }
+            Hovered = false;
+            spriteRenderer.enabled = false;
+            return;
         }
-        else
+
+        bool pointerOverlapping = boxCollider.OverlapPoint(MousePosGO.transform.position);
+        (Hovered, spriteRenderer.enabled) = pointerOverlapping switch
         {
-            hovered = false;
-            if (sr != null) sr.enabled = false;
-
-        }
+            true => (true, true),
+            false => (false, false),
+        };
     }
 }

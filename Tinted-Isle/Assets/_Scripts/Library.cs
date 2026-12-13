@@ -1,6 +1,5 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.TextCore.Text;
 
 public class Library : MonoBehaviour
 {
@@ -16,6 +15,13 @@ public class Library : MonoBehaviour
     public TMP_FontAsset maskedFont;
     private void Awake()
     {
-        Instance = this;
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else if(Instance != this)
+        {
+            Destroy(this);
+        }
     }
 }

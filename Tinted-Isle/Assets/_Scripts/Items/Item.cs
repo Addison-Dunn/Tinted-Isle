@@ -27,7 +27,8 @@ public abstract class Item : MonoBehaviour
     public AnimationCurve easing;
     public bool droppedItem;
 
-     public bool held;
+    public bool held;
+
     private void Start()
     {
         unMaskedFont = Library.Instance.unMaskedFont;
@@ -77,9 +78,10 @@ public abstract class Item : MonoBehaviour
         GameObject container = null;
         GameObject firstEmptyContainer = null;
         int index = 0;
-        while (index < GameManager.Instance.slots.Count)
+        GameManager gameManager = FindAnyObjectByType<GameManager>();
+        while (index < gameManager.slots.Count)
         {
-            HotbarSlot thisHotbarSlot = GameManager.Instance.slots[index];
+            HotbarSlot thisHotbarSlot = gameManager.slots[index];
 
             if (firstEmptyContainer == null && thisHotbarSlot.transform.childCount == 0)
             {
@@ -97,7 +99,7 @@ public abstract class Item : MonoBehaviour
                 {
                     item.queuedCount += count;
                     container = thisHotbarSlot.gameObject;
-                    index = GameManager.Instance.slots.Count;
+                    index = gameManager.slots.Count;
                 }
             }
             index++;

@@ -14,43 +14,52 @@ public class GardenPlot : MonoBehaviour
     public Sprite wet1;
     public Sprite wet2;
 
-    public float growth;
-
     public GardenPlotLevel gplevel = GardenPlotLevel.normal;
+    public ButtonInventory bi;
+    public float growth;
+    public bool hovered => ps.Hovered;
+
+    [SerializeField] Plant plant;
 
     private InputAction clickAction;
-
     private PointSensor ps;
-
     private PointAndClick pnc;
-
-    public ButtonInventory bi;
-
     private GameManager gm;
 
-    public bool hovered => ps.hovered;
 
     private void Awake()
     {
         gm = Object.FindAnyObjectByType<GameManager>();
-        gm.updateGrowth.AddListener(UpdateContainedFlowerGrowth);
-
+        
         ps = GetComponent<PointSensor>();
-        pnc = ps.mousePosGO.transform.GetComponentInParent<PointAndClick>();
+        pnc = ps.MousePosGO.transform.GetComponentInParent<PointAndClick>();
+    }
+
+    private void OnEnable()
+    {
+        gm.UpdateGrowth.AddListener(UpdateContainedFlowerGrowth);
 
         pnc.onClickPush.AddListener(OnClick);
         pnc.onClickRelease.AddListener(OnClickRelease);
+    }
+
+    private void OnDisable()
+    {
+        gm.UpdateGrowth.RemoveListener(UpdateContainedFlowerGrowth);
+
+        pnc.onClickPush.RemoveListener(OnClick);
+        pnc.onClickRelease.RemoveListener(OnClickRelease);
     }
 
     private void Update()
     {
         if (bi.open)
         {
-            ps.hoverable = false;
+            ps.Hoverable = false;
         }
         else
         {
-            ps.hoverable = true;
+            ps.Hoverable = true;
         }
     }
 
@@ -58,15 +67,15 @@ public class GardenPlot : MonoBehaviour
     {
         if (hovered)
         {
-            if (ps.mousePosGO.transform.childCount != 0)
+            if (ps.MousePosGO.transform.childCount != 0)
             {
                 // if mouse is holding a seed, plant a flower on this plot
-                ItemSeed mouseItemSeed = ps.mousePosGO.GetComponentInChildren<ItemSeed>();
+                ItemSeed mouseItemSeed = ps.MousePosGO.GetComponentInChildren<ItemSeed>();
                 if (mouseItemSeed != null)
                 {
                     if (gameObject.transform.childCount == 1)
                     {
-                        GameObject dropFlower = Instantiate(mouseItemSeed.flowerPlanted);
+                        GameObject dropFlower = Instantiate(mouseItemSeed.Prefab);
                         FlowerPlanted fp = dropFlower.GetComponent<FlowerPlanted>();
                         fp.SendToGardenPlot(gameObject);
                         mouseItemSeed.count--;
@@ -84,7 +93,7 @@ public class GardenPlot : MonoBehaviour
                 }
                 else // if mouse isnt holding a seed...
                 {
-                    Item itemRef = ps.mousePosGO.GetComponentInChildren<Item>();
+                    Item itemRef = ps.MousePosGO.GetComponentInChildren<Item>();
                     if (itemRef != null)
                     {
                         FlowerPlanted fp = GetComponentInChildren<FlowerPlanted>();
@@ -98,7 +107,7 @@ public class GardenPlot : MonoBehaviour
                         #region move flower
                         else if (itemRef.identifier == "Shovel") 
                         {
-                            ItemShovel itemShovel = ps.mousePosGO.GetComponentInChildren<ItemShovel>();
+                            ItemShovel itemShovel = ps.MousePosGO.GetComponentInChildren<ItemShovel>();
                             if (itemShovel.transform.childCount == 1 && transform.childCount > 1) // if the shovel isn't holding a flower
                             {
                                 Debug.Log("picked up flower");
@@ -123,7 +132,12 @@ public class GardenPlot : MonoBehaviour
 
     void UpdateContainedFlowerGrowth()
     {
-        if(transform.childCount > 1)
+        if (plant != null)
+        {
+            plant.Grow();
+        }
+
+        /*if(transform.childCount > 1)
         {
             FlowerPlanted fp = GetComponentInChildren<FlowerPlanted>();
             int plantGrowthDelta = 0;
@@ -157,7 +171,7 @@ public class GardenPlot : MonoBehaviour
             }
             fp.InitializeGrowth(plantGrowthDelta);
             #endregion
-        }
+        }*/
     }
 
 }

@@ -12,7 +12,7 @@ public class FlowerPlanted : MonoBehaviour
     public Sprite growth4;
 
     private SpriteRenderer sr;
-
+    private GameManager gameManager;
 
     [Header("Grow Effect")]
     public float growEffectTime;
@@ -50,6 +50,7 @@ public class FlowerPlanted : MonoBehaviour
     private void Awake()
     {
         sr = GetComponent<SpriteRenderer>();
+        gameManager = FindAnyObjectByType<GameManager>();
         growEffectEasing = Library.Instance.flowerGrow;
         growShakeEasing = Library.Instance.flowerPlaceShake;
         regressEffectEasing = Library.Instance.flowerRegress;
@@ -60,8 +61,8 @@ public class FlowerPlanted : MonoBehaviour
     {
         targetGrowth = currentGrowth + amount;
         remainingGrowth = targetGrowth - currentGrowth;
-        GameManager gm = GameManager.Instance;
-        timeUntilNextGrowth = Random.Range(gm.elapsedTime,gm.elapsedTime + (gm.dayLength - gm.elapsedTime)/ Mathf.Abs(remainingGrowth));
+        
+        timeUntilNextGrowth = Random.Range(gameManager.elapsedTime, gameManager.elapsedTime + (gameManager.dayLength - gameManager.elapsedTime)/ Mathf.Abs(remainingGrowth));
     }
 
     public void Grow(int amount)
@@ -82,28 +83,20 @@ public class FlowerPlanted : MonoBehaviour
             {
                 remainingGrowth += growDir;
                 if(!pickedUp) Grow(growDir);
-                GameManager gm = GameManager.Instance;
-                timeUntilNextGrowth = Random.Range(gm.elapsedTime, gm.elapsedTime + (gm.dayLength - gm.elapsedTime) / Mathf.Abs(remainingGrowth));
+                timeUntilNextGrowth = Random.Range(gameManager.elapsedTime, gameManager.elapsedTime + (gameManager.dayLength - gameManager.elapsedTime) / Mathf.Abs(remainingGrowth));
             }
         }
     }
 
     void UpdateGrowth()
     {
-        switch (currentGrowth)
+        sr.sprite = currentGrowth switch
         {
-            case 2:
-                sr.sprite = growth2;
-                break;
-            case 3:
-                sr.sprite = growth3;
-                break;
-            case 4: sr.sprite = growth4;
-                break;
-            default:
-                sr.sprite = growth1;
-                break;
-        }
+            2 => growth2,
+            3 => growth3,
+            4 => growth4,
+            _ => growth1,
+        };
     }
 
     public void SendToGardenPlot(GameObject targetContainer)
