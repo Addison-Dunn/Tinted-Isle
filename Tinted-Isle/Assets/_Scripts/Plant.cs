@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public enum Color
@@ -27,6 +28,13 @@ public class Plant : MonoBehaviour
     [SerializeField] GameObject plantItemPrefab;
     [SerializeField] int maxSeeds;
     [SerializeField] int maxFlowers;
+    [Header("Grow Effect")]
+    public float growEffectTime;
+    private AnimationCurve growEffectEasing;
+    private AnimationCurve growShakeEasing;
+    private AnimationCurve regressEffectEasing;
+    public float growShakeMag;
+    public float growShakeDur;
 
     public Color Color;
     public float MaxGrowth = 2;
@@ -43,10 +51,20 @@ public class Plant : MonoBehaviour
 
     private Plot lastPlot;
 
+    private void Awake()
+    {
+        Library library = FindFirstObjectByType<Library>();
+        growEffectEasing = library.flowerGrow;
+        growShakeEasing = library.flowerPlaceShake;
+        regressEffectEasing = library.flowerRegress;
+}
+
     public void SendToGardenPlot(GameObject targetContainer)
     {
         transform.parent = targetContainer.transform;
         transform.localPosition = Vector2.zero;
+        StartCoroutine(Shake(growShakeDur, growShakeMag));
+        StartCoroutine(RegressEffect());
     }
 
     public void Harvest()
@@ -62,6 +80,7 @@ public class Plant : MonoBehaviour
                 GameObject droppedFlower = Instantiate(plantItemPrefab, transform.position, Quaternion.identity);
                 Item item = droppedFlower.GetComponent<Item>();
                 item.droppedItem = true;
+                item.StartCoroutine(item.DropItem(1, 0.2f));
             }
 
             //drop seeds
@@ -70,6 +89,7 @@ public class Plant : MonoBehaviour
                 GameObject droppedSeed = Instantiate(seedItemPrefab, transform.position, Quaternion.identity);
                 Item item = droppedSeed.GetComponent<Item>();
                 item.droppedItem = true;
+                item.StartCoroutine(item.DropItem(1, 0.2f));
             }
         }
 
@@ -102,9 +122,10 @@ public class Plant : MonoBehaviour
     {
         DetermineGrowth();
         UpdateSprite();
+        StartCoroutine(GrowEffect());
     }
 
-    private protected virtual void DetermineGrowth()
+    private void DetermineGrowth()
     {
         int plantGrowthDelta = 0;
 
@@ -131,5 +152,57 @@ public class Plant : MonoBehaviour
             4 => stage4,
             _ => stage1
         };
+    }
+
+    public IEnumerator GrowEffect()
+    {
+        Vector3 scale = new Vector3(1.5f, 1.5f, 1.5f);
+        float elapsed = 0;
+        while (elapsed < growEffectTime)
+        {
+            elapsed += Time.deltaTime;
+            float t = elapsed / growEffectTime;
+            t = growEffectEasing.Evaluate(t);
+            transform.localScale = new Vector3(t, t, t);
+            //transform.localScale = Vector3.Lerp(scale, new Vector3(1, 1, 1), t);
+            yield return null;
+        }
+    }
+
+    public IEnumerator RegressEffect()
+    {
+        Vector3 scale = new Vector3(1.5f, 1.5f, 1.5f);
+        float elapsed = 0;
+        while (elapsed < growEffectTime)
+        {
+            elapsed += Time.deltaTime;
+            float t = elapsed / growEffectTime;
+            t = regressEffectEasing.Evaluate(t);
+            transform.localScale = new Vector3(t, t, t);
+            //transform.localScale = Vector3.Lerp(scale, new Vector3(1, 1, 1), t);
+            yield return null;
+        }
+    }
+
+    public IEnumerator Shake(float duration, float magnitude)
+    {
+        float elapsed = 0;
+        Vector3 originalLocalPos = transform.localPosition;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            float t = elapsed / duration;
+
+            Vector2 randomOffset = Random.insideUnitCircle * (magnitude * growShakeEasing.Evaluate(t));
+
+            Vector3 randomPos = new Vector3(randomOffset.x + originalLocalPos.x, randomOffset.y + originalLocalPos.y, originalLocalPos.z);
+            transform.localPosition = randomPos;
+
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        transform.localPosition = originalLocalPos;
     }
 }

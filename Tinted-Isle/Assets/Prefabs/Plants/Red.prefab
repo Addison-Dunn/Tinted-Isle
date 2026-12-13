@@ -179,6 +179,9 @@ MonoBehaviour:
   plantItemPrefab: {fileID: 4628318574684927228, guid: 8ba750ac32eed8b44a38cfcedf50f98d, type: 3}
   maxSeeds: 0
   maxFlowers: 0
+  growEffectTime: 0.25
+  growShakeMag: 1
+  growShakeDur: 0.25
   Color: 0
   MaxGrowth: 2
   Growth: 1
