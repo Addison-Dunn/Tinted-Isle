@@ -20,6 +20,8 @@ public class EffectShape
     [Tooltip("'Self' is already excluded from all other shapes")]
     [SerializeField] BasicShape[] shapeMasks;
     [SerializeField] bool filterForCrops;
+    [SerializeField] bool filterForTier;
+    [SerializeField] int tierToFilterFor;
     [SerializeField] bool randomInShape;
     [SerializeField] int howManyRandom;
 
@@ -34,14 +36,12 @@ public class EffectShape
 
         if (filterForCrops)
         {
-            for (int i = 0; i < plotResults.Count; i++)
-            {
-                Plot plot = plotResults[i];
-                if (plot.Plant == null)
-                {
-                    plotResults.Remove(plot);
-                }
-            }
+            FilterForCrops(ref plotResults);
+        }
+
+        if (filterForTier)
+        {
+            FilterForTier(ref plotResults);
         }
 
         if (randomInShape)
@@ -50,6 +50,33 @@ public class EffectShape
         }
 
         return plotResults;
+    }
+
+    private void FilterForCrops(ref List<Plot> plotResults)
+    {
+        for (int i = 0; i < plotResults.Count; i++)
+        {
+            Plot plot = plotResults[i];
+            if (plot.Plant == null)
+            {
+                plotResults.Remove(plot);
+            }
+        }
+    }
+
+    private void FilterForTier(ref List<Plot> plotResults)
+    {
+        for (int i = 0; i < plotResults.Count; i++)
+        {
+            Plot plot = plotResults[i];
+            if (plot.Plant != null)
+            {
+                if (plot.Plant.Tier != tierToFilterFor)
+                {
+                    plotResults.Remove(plot);
+                }
+            }
+        }
     }
 
     private List<Plot> GetRandomPlots(List<Plot> plots)
