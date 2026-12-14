@@ -113,7 +113,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Tools_0
+      name: HandPoint
       rect:
         serializedVersion: 2
         x: 0
@@ -135,7 +135,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tools_1
+      name: HandGrab
       rect:
         serializedVersion: 2
         x: 16
@@ -157,7 +157,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tools_2
+      name: WaterHold
       rect:
         serializedVersion: 2
         x: 32
@@ -179,7 +179,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tools_3
+      name: WaterUse
       rect:
         serializedVersion: 2
         x: 48
@@ -201,7 +201,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tools_4
+      name: WaterDrops
       rect:
         serializedVersion: 2
         x: 64
@@ -223,7 +223,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tools_5
+      name: Shovel
       rect:
         serializedVersion: 2
         x: 80
@@ -245,7 +245,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tools_6
+      name: ShearsOpen
       rect:
         serializedVersion: 2
         x: 96
@@ -267,7 +267,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tools_7
+      name: ShearsClosed
       rect:
         serializedVersion: 2
         x: 112
@@ -289,7 +289,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tools_8
+      name: Fertilizer
       rect:
         serializedVersion: 2
         x: 128
@@ -311,7 +311,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tools_9
+      name: FertilizerOpen
       rect:
         serializedVersion: 2
         x: 144
@@ -333,7 +333,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tools_10
+      name: FertilizerDrops
       rect:
         serializedVersion: 2
         x: 160
@@ -370,9 +370,14 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":16.0,"y":16.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Tools_0: 2860006914309871096
-      Tools_1: -1574512494
-      Tools_10: 650108907
+      Fertilizer: 1088446506
+      FertilizerDrops: 650108907
+      FertilizerOpen: -939922361
+      HandGrab: -1574512494
+      HandPoint: 2860006914309871096
+      ShearsClosed: -1948910029
+      ShearsOpen: 1750002866
+      Shovel: -89945771
       Tools_11: -1836443047
       Tools_12: -1343711128
       Tools_13: -1427070051
@@ -382,7 +387,6 @@ TextureImporter:
       Tools_17: -902332310
       Tools_18: 1099468564
       Tools_19: -711942210
-      Tools_2: 920905598
       Tools_20: 1720599694
       Tools_21: -1791654667
       Tools_22: 866717847
@@ -393,7 +397,6 @@ TextureImporter:
       Tools_27: 1098211776
       Tools_28: 203003353
       Tools_29: 1440717100
-      Tools_3: -141503272
       Tools_30: -1488108929
       Tools_31: -1064690533
       Tools_32: 892357716
@@ -404,7 +407,6 @@ TextureImporter:
       Tools_37: -357765547
       Tools_38: -1509769590
       Tools_39: 202205720
-      Tools_4: 1030213406
       Tools_40: 985812206
       Tools_41: -1832301989
       Tools_42: 626787644
@@ -415,16 +417,14 @@ TextureImporter:
       Tools_47: 1262078460
       Tools_48: -546635518
       Tools_49: -1449532191
-      Tools_5: -89945771
       Tools_50: 1891630294
       Tools_51: 1233879230
       Tools_52: 968509023
       Tools_53: -798864632
       Tools_54: 1643373284
-      Tools_6: 1750002866
-      Tools_7: -1948910029
-      Tools_8: 1088446506
-      Tools_9: -939922361
+      WaterDrops: 1030213406
+      WaterHold: 920905598
+      WaterUse: -141503272
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

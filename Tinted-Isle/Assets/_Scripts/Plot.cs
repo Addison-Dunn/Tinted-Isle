@@ -147,6 +147,7 @@ public class Plot : MonoBehaviour
                             else if (itemShovel.transform.childCount > 1 && Plant.PlantSO == null)// if shovel is holding a flower
                             {
                                 Plant heldFlower = itemShovel.gameObject.GetComponentInChildren<Plant>();
+                                Plant.gameObject.SetActive(true);
                                 heldFlower.SendToGardenPlot(gameObject, false, this);
                             }
                         }

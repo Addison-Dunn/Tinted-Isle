@@ -46,7 +46,7 @@ public class Plant : MonoBehaviour
     private float growthAdd;
     private int valueAdd;
 
-    private Plot lastPlot;
+    [SerializeField] Plot homePlot;
     [SerializeField] List<EffectGiver> effectGivers;
     private void Awake()
     {
@@ -55,10 +55,14 @@ public class Plant : MonoBehaviour
         growShakeEasing = library.flowerPlaceShake;
         regressEffectEasing = library.flowerRegress;
         effectGivers = new List<EffectGiver>(GetComponents<EffectGiver>());
+        homePlot = GetComponentInParent<Plot>();
     }
 
     public void InitializePlant(PlantSO plantSO)
     {
+        transform.parent = homePlot.transform;
+        transform.localPosition = Vector3.zero;
+
         PlantSO = plantSO;
         //Loading stats from ScriptableObject
         maxSeeds = PlantSO.maxSeeds;
@@ -79,7 +83,8 @@ public class Plant : MonoBehaviour
         growthAdd = 0;
         valueAdd = 0;
         Stage = 1;
-        lastPlot = null;
+
+        UpdateSprite();
     }
     public void InitializeEffectGivers()
     {
@@ -105,7 +110,9 @@ public class Plant : MonoBehaviour
     public void SendToGardenPlot(GameObject targetContainer, bool firstTimePlaced, Plot plot)
     {
         plot.Plant.InitializePlant(PlantSO);
-        if(this!=plot.Plant) {PlantSO = null;}
+        plot.Plant.Stage = Stage;
+        plot.Plant.UpdateSprite();
+        if (this != plot.Plant) PlantSO = null;
         StartCoroutine(plot.Plant.Shake(growShakeDur, growShakeMag));
         StartCoroutine(plot.Plant.RegressEffect());
 
@@ -117,6 +124,18 @@ public class Plant : MonoBehaviour
                 giverComponents[i].PlantPlaced(plot);
             }
         }
+
+        NullPlot();
+    }
+
+    public void NullPlot()
+    {
+        transform.parent = homePlot.transform;
+        transform.localPosition = Vector3.zero;
+        PlantSO = null;
+        Stage = 0;
+        spriteRenderer.sprite = null;
+        this.gameObject.SetActive(false);
     }
 
     public void Harvest()
@@ -147,9 +166,9 @@ public class Plant : MonoBehaviour
         PlantSO = null;
     }
 
-    public void PickUp(Plot lastPlot, GameObject parentTarget)
+    public void PickUp(Plot plot, GameObject parentTarget)
     {
-        this.lastPlot = lastPlot;
+        homePlot = plot;
         transform.parent = parentTarget.transform;
         transform.localPosition = new Vector3(-0.25f, -0.25f, -0.25f);
     }

@@ -83,7 +83,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 2605860590813161618, guid: 5fb6f9b5f0420dd43bf290eab6af0c79, type: 3}
+  m_Sprite: {fileID: 1750002866, guid: 5eb9e399ed127384389c7eb876d3ef14, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -121,6 +121,7 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   droppedItem: 0
+  held: 0
 --- !u!1 &9065835086243274280
 GameObject:
   m_ObjectHideFlags: 0

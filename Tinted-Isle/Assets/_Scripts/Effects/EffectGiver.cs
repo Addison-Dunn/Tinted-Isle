@@ -4,13 +4,13 @@ using UnityEngine;
 public class EffectGiver : MonoBehaviour
 {
     public EffectDefinition EffectDef;
-    [SerializeField] List<Plot> affectedPlots = new List<Plot>();
+    [SerializeField] List<Plot> affectedPlots = new();
 
     [SerializeField] Plot plot;
 
     public void DayStarted()
     {
-        if (effect.Activation == ActivationType.DayStart || effect.Activation == ActivationType.PlacementAndDayStart)
+        if (EffectDef.Activation == ActivationType.DayStart || EffectDef.Activation == ActivationType.PlacementAndDayStart)
         {
             TryToDoEffect();
         }
@@ -19,7 +19,7 @@ public class EffectGiver : MonoBehaviour
     public void PlantPlaced(Plot plotParent)
     {
         plot = plotParent;
-        if (effect.Activation == ActivationType.Placement || effect.Activation == ActivationType.PlacementAndDayStart)
+        if (EffectDef.Activation == ActivationType.Placement || EffectDef.Activation == ActivationType.PlacementAndDayStart)
         {
             TryToDoEffect();
         }
@@ -27,7 +27,7 @@ public class EffectGiver : MonoBehaviour
 
     private void Update()
     {
-        if (effect.Activation == ActivationType.Update)
+        if (EffectDef.Activation == ActivationType.Update)
         {
             TryToDoEffect();
         }
@@ -35,9 +35,9 @@ public class EffectGiver : MonoBehaviour
 
     private void TryToDoEffect()
     {
-        List<Plot> targetPlots = effect.Shape.GetPlotsInShape(plot.Coords);
+        List<Plot> targetPlots = EffectDef.Shape.GetPlotsInShape(plot.Coords);
 
-        if (effect.RemoveOutOfRange)
+        if (EffectDef.RemoveOutOfRange)
         {
             RemoveOutOfRangeAffectedPlots(targetPlots);
         }
@@ -46,11 +46,9 @@ public class EffectGiver : MonoBehaviour
         {
             Plot target = targetPlots[i];
 
-            bool conditionMet = effect.Condition.CheckCondition(target);
-            if (conditionMet && (!affectedPlots.Contains(target) || effect.CanApplyToPreviouslyAffected))
+            bool conditionMet = EffectDef.Condition.CheckCondition(target);
+            if (conditionMet && (!affectedPlots.Contains(target) || EffectDef.CanApplyToPreviouslyAffected))
             {
-                Plot target = targetPlots[i];
-                bool conditionMet = EffectDef.Condition.CheckCondition(target) && !affectedPlots.Contains(target);
                 if (conditionMet)
                 {
                     AddEffect(target);
@@ -84,7 +82,7 @@ public class EffectGiver : MonoBehaviour
     {
         if (CheckIfEffectIsPresent(target, out Effect effectAlreadyAttached))
         {
-            if (effect.CanStack)
+            if (EffectDef.CanStack)
             {
                 effectAlreadyAttached.AddStack();
                 affectedPlots.Add(target);
@@ -92,7 +90,7 @@ public class EffectGiver : MonoBehaviour
             return;
         }
 
-        target.gameObject.AddComponent<Effect>().Initialize(effect, target, plot);
+        target.gameObject.AddComponent<Effect>().Initialize(EffectDef, target, plot);
         affectedPlots.Add(target);
     }
 
