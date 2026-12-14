@@ -80,6 +80,12 @@ public class Plot : MonoBehaviour
         {
             Plant.Grow();
         }
+
+        EffectGiver[] giverComponents = GetComponentsInChildren<EffectGiver>();
+        for (int i = 0; i < giverComponents.Length; i++)
+        {
+            giverComponents[i].DayStarted();
+        }
     }
 
     void OnClick()
@@ -102,7 +108,7 @@ public class Plot : MonoBehaviour
                         Plant = plant;*/
                         Plant.gameObject.SetActive(true);
                         Plant.InitializePlant(mouseItemSeed.PlantSO);
-
+                        Plant.SendToGardenPlot(gameObject, true, this);
                         mouseItemSeed.count--;
                         mouseItemSeed.UpdateCountText();
 
@@ -141,7 +147,7 @@ public class Plot : MonoBehaviour
                             else if (itemShovel.transform.childCount > 1 && Plant.PlantSO == null)// if shovel is holding a flower
                             {
                                 Plant heldFlower = itemShovel.gameObject.GetComponentInChildren<Plant>();
-                                heldFlower.SendToGardenPlot(this);
+                                heldFlower.SendToGardenPlot(gameObject, false, this);
                             }
                         }
                         #endregion

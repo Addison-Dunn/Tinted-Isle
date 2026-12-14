@@ -12,15 +12,17 @@ public class Effect : MonoBehaviour
     private EffectDefinition effectDefinition;
     private EffectAction action;
     private Plot plot;
+    private Plot _effectOriginPlot;
 
     private bool applied;
-    private int stackCount;
+    [SerializeField][ReadOnly] int stackCount;
 
-    public void Initialize(EffectDefinition definition, Plot plot)
+    public void Initialize(EffectDefinition definition, Plot plot, Plot effectOriginPlot)
     {
         action = definition.Action;
         effectName = definition.Name;
         this.plot = plot;
+        _effectOriginPlot = effectOriginPlot;
         effectDefinition = definition;
 
         stackCount = 1;
@@ -68,6 +70,7 @@ public class Effect : MonoBehaviour
                 }
                 break;
             case ActionType.Spread:
+                Spread(plot);
                 break;
             case ActionType.Stage:
                 break;
@@ -93,8 +96,6 @@ public class Effect : MonoBehaviour
                 }
                 break;
             case ActionType.Value:
-                break;
-            case ActionType.Spread:
                 break;
             case ActionType.Stage:
                 break;
@@ -127,6 +128,11 @@ public class Effect : MonoBehaviour
     }
 
     private void Value(Plot plot, int valueChange)
+    {
+
+    }
+
+    private void Spread(Plot plot)
     {
 
     }

@@ -102,12 +102,21 @@ public class Plant : MonoBehaviour
             effectGivers[i].EffectDef = PlantSO.EffectList[i];
         }
     }
-    public void SendToGardenPlot(Plot plot)
+    public void SendToGardenPlot(GameObject targetContainer, bool firstTimePlaced, Plot plot)
     {
         plot.Plant.InitializePlant(PlantSO);
-        PlantSO = null;
+        if(this!=plot.Plant) {PlantSO = null;}
         StartCoroutine(plot.Plant.Shake(growShakeDur, growShakeMag));
         StartCoroutine(plot.Plant.RegressEffect());
+
+        if (firstTimePlaced)
+        {
+            EffectGiver[] giverComponents = GetComponents<EffectGiver>();
+            for (int i = 0; i < giverComponents.Length; i++)
+            {
+                giverComponents[i].PlantPlaced(plot);
+            }
+        }
     }
 
     public void Harvest()

@@ -7,7 +7,7 @@ public class EffectConditionPropertyDrawer : PropertyDrawer
     public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
     {
         SerializedProperty conditionEnum = property.FindPropertyRelative("Type");
-        EditorGUILayout.PropertyField(conditionEnum);
+        EditorGUILayout.PropertyField(conditionEnum, new GUIContent("Condition Category"));
         int enumIndex = conditionEnum.enumValueIndex;
 
         switch (enumIndex)

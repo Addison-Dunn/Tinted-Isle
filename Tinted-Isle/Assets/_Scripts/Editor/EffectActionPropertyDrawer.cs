@@ -7,7 +7,7 @@ public class EffectActionPropertyDrawer : PropertyDrawer
     public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
     {
         SerializedProperty actionEnum = property.FindPropertyRelative("Type");
-        EditorGUILayout.PropertyField(actionEnum);
+        EditorGUILayout.PropertyField(actionEnum, new GUIContent("Action Category"));
 
         int enumIndex = actionEnum.enumValueIndex;
         switch (enumIndex)

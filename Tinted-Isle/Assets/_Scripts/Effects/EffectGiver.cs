@@ -8,17 +8,46 @@ public class EffectGiver : MonoBehaviour
 
     [SerializeField] Plot plot;
 
-    private void Start()
+    public void DayStarted()
     {
-        plot = GetComponentInParent<Plot>();
+        if (effect.Activation == ActivationType.DayStart || effect.Activation == ActivationType.PlacementAndDayStart)
+        {
+            TryToDoEffect();
+        }
+    }
+
+    public void PlantPlaced(Plot plotParent)
+    {
+        plot = plotParent;
+        if (effect.Activation == ActivationType.Placement || effect.Activation == ActivationType.PlacementAndDayStart)
+        {
+            TryToDoEffect();
+        }
     }
 
     private void Update()
     {
-        if (EffectDef.Name != null && EffectDef.Name.Length > 0)
+        if (effect.Activation == ActivationType.Update)
         {
-            List<Plot> targetPlots = EffectDef.Shape.GetPlotsInShape(plot.Coords);
-            for (int i = 0; i < targetPlots.Count; i++)
+            TryToDoEffect();
+        }
+    }
+
+    private void TryToDoEffect()
+    {
+        List<Plot> targetPlots = effect.Shape.GetPlotsInShape(plot.Coords);
+
+        if (effect.RemoveOutOfRange)
+        {
+            RemoveOutOfRangeAffectedPlots(targetPlots);
+        }
+
+        for (int i = 0; i < targetPlots.Count; i++)
+        {
+            Plot target = targetPlots[i];
+
+            bool conditionMet = effect.Condition.CheckCondition(target);
+            if (conditionMet && (!affectedPlots.Contains(target) || effect.CanApplyToPreviouslyAffected))
             {
                 Plot target = targetPlots[i];
                 bool conditionMet = EffectDef.Condition.CheckCondition(target) && !affectedPlots.Contains(target);
@@ -30,7 +59,44 @@ public class EffectGiver : MonoBehaviour
         }
     }
 
+    private void RemoveOutOfRangeAffectedPlots(List<Plot> plotsInRange)
+    {
+        for (int a = 0; a < affectedPlots.Count; a++)
+        {
+            Plot affectedPlot = affectedPlots[a];
+            bool isWithinRange = false;
+            for (int i = 0; i < plotsInRange.Count; i++)
+            {
+                if (plotsInRange[i] == affectedPlot)
+                {
+                    isWithinRange = true;
+                    break;
+                }
+            }
+            if (!isWithinRange && CheckIfEffectIsPresent(affectedPlot, out Effect effectAlreadyAttached))
+            {
+                effectAlreadyAttached.RemoveStack();
+            }
+        }
+    }
+
     private void AddEffect(Plot target)
+    {
+        if (CheckIfEffectIsPresent(target, out Effect effectAlreadyAttached))
+        {
+            if (effect.CanStack)
+            {
+                effectAlreadyAttached.AddStack();
+                affectedPlots.Add(target);
+            }
+            return;
+        }
+
+        target.gameObject.AddComponent<Effect>().Initialize(effect, target, plot);
+        affectedPlots.Add(target);
+    }
+
+    private bool CheckIfEffectIsPresent(Plot target, out Effect effectAlreadyAttached)
     {
         Effect[] allCurrentlyAttachedEffects = target.GetComponents<Effect>();
         for (int i = 0; i < allCurrentlyAttachedEffects.Length; i++)
@@ -38,15 +104,11 @@ public class EffectGiver : MonoBehaviour
             Effect attachedEffect = allCurrentlyAttachedEffects[i];
             if (attachedEffect.IsEqual(EffectDef))
             {
-                if (EffectDef.CanStack)
-                {
-                    attachedEffect.AddStack();
-                    affectedPlots.Add(target);
-                }
-                return;
+                effectAlreadyAttached = attachedEffect;
+                return true;
             }
         }
-        target.gameObject.AddComponent<Effect>().Initialize(EffectDef, target);
-        affectedPlots.Add(target);
+        effectAlreadyAttached = null;
+        return false;
     }
 }
