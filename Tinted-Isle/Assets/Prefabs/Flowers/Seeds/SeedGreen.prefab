@@ -321,4 +321,4 @@ MonoBehaviour:
     m_RotationOrder: 4
   droppedItem: 0
   held: 0
-  Prefab: {fileID: 8236113677992962072, guid: 125609b9096db074abe75898f59631c3, type: 3}
+  PlantSO: {fileID: 11400000, guid: 9adbd758ca40bc642b62f46cca2a61f0, type: 2}

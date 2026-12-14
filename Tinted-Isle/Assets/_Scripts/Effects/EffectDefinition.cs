@@ -6,7 +6,8 @@ public enum ActivationType
     Update,
     Placement,
     DayStart,
-    PlacementAndDayStart
+    PlacementAndDayStart,
+    Movement
 }
 [System.Serializable]
 public struct EffectDefinition
@@ -20,4 +21,6 @@ public struct EffectDefinition
     public ActivationType Activation;
     public bool CanApplyToPreviouslyAffected;
     public bool RemoveOutOfRange;
+
+    public static EffectDefinition Empty;
 }

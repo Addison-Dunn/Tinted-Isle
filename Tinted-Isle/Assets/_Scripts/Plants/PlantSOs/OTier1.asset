@@ -65,6 +65,9 @@ MonoBehaviour:
       MoveLimit: 0
       GeodeLifespan: 0
       OvergrowthLifespan: 0
+    Activation: 1
+    CanApplyToPreviouslyAffected: 0
+    RemoveOutOfRange: 0
   - Name: Orange +growth
     CanStack: 0
     BaseRange: 1
@@ -97,3 +100,6 @@ MonoBehaviour:
       MoveLimit: 0
       GeodeLifespan: 0
       OvergrowthLifespan: 0
+    Activation: 0
+    CanApplyToPreviouslyAffected: 0
+    RemoveOutOfRange: 0

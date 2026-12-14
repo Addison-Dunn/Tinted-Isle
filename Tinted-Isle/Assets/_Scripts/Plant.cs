@@ -58,34 +58,6 @@ public class Plant : MonoBehaviour
         homePlot = GetComponentInParent<Plot>();
     }
 
-    public void InitializePlant(PlantSO plantSO)
-    {
-        transform.parent = homePlot.transform;
-        transform.localPosition = Vector3.zero;
-
-        PlantSO = plantSO;
-        //Loading stats from ScriptableObject
-        maxSeeds = PlantSO.maxSeeds;
-        maxFlowers = PlantSO.maxFlowers;
-        Colors = PlantSO.Colors;
-        MaxGrowth = PlantSO.MaxGrowth;
-        Growth = PlantSO.Growth;
-        Value = PlantSO.Value;
-        Tier = PlantSO.Tier;
-        CapMaxMoves = PlantSO.CapMaxMoves;
-        MaxMoves = PlantSO.MaxMoves;
-
-        InitializeEffectGivers();
-
-        //Reset per-plant stats
-        ChainConnections = 0;
-        timesMoved = 0;
-        growthAdd = 0;
-        valueAdd = 0;
-        Stage = 1;
-
-        UpdateSprite();
-    }
     public void InitializeEffectGivers()
     {
         effectGivers = new List<EffectGiver>(GetComponents<EffectGiver>()); //ensures the effectGivers list is accurate. currently redundant
@@ -107,25 +79,33 @@ public class Plant : MonoBehaviour
             effectGivers[i].EffectDef = PlantSO.EffectList[i];
         }
     }
-    public void SendToGardenPlot(GameObject targetContainer, bool firstTimePlaced, Plot plot)
+    public void SendToGardenPlot(GameObject targetContainer, bool firstTimePlaced, Plot plot, PlantSO plantSO)
     {
-        plot.Plant.InitializePlant(PlantSO);
+        plot.Plant.InitializePlant(plantSO);
         plot.Plant.Stage = Stage;
         plot.Plant.UpdateSprite();
-        if (this != plot.Plant) PlantSO = null;
-        StartCoroutine(plot.Plant.Shake(growShakeDur, growShakeMag));
-        StartCoroutine(plot.Plant.RegressEffect());
-
-        if (firstTimePlaced)
+        if (this != plot.Plant)
         {
-            EffectGiver[] giverComponents = GetComponents<EffectGiver>();
-            for (int i = 0; i < giverComponents.Length; i++)
+            NullPlot();
+        }
+        else
+        {
+            StartCoroutine(plot.Plant.Shake(growShakeDur, growShakeMag));
+            StartCoroutine(plot.Plant.RegressEffect());
+        }
+        
+        EffectGiver[] giverComponents = plot.Plant.GetComponents<EffectGiver>();
+        for (int i = 0; i < giverComponents.Length; i++)
+        {
+            if (firstTimePlaced)
             {
                 giverComponents[i].PlantPlaced(plot);
             }
+            else
+            {
+                giverComponents[i].PlantMoved(plot);
+            }
         }
-
-        NullPlot();
     }
 
     public void NullPlot()
@@ -135,6 +115,13 @@ public class Plant : MonoBehaviour
         PlantSO = null;
         Stage = 0;
         spriteRenderer.sprite = null;
+
+        EffectGiver[] giverComponents = GetComponents<EffectGiver>();
+        for (int i = 0; i < giverComponents.Length; i++)
+        {
+            giverComponents[i].DisableEffectGiver();
+        }
+
         this.gameObject.SetActive(false);
     }
 
@@ -163,7 +150,7 @@ public class Plant : MonoBehaviour
                 item.StartCoroutine(item.DropItem(1, 0.2f));
             }
         }
-        PlantSO = null;
+        NullPlot();
     }
 
     public void PickUp(Plot plot, GameObject parentTarget)
@@ -214,6 +201,35 @@ public class Plant : MonoBehaviour
         }
 
         Stage = Mathf.Clamp(Stage + plantGrowthDelta, 1, 4);
+    }
+
+    private void InitializePlant(PlantSO plantSO)
+    {
+        transform.parent = homePlot.transform;
+        transform.localPosition = Vector3.zero;
+
+        PlantSO = plantSO;
+        //Loading stats from ScriptableObject
+        maxSeeds = PlantSO.maxSeeds;
+        maxFlowers = PlantSO.maxFlowers;
+        Colors = PlantSO.Colors;
+        MaxGrowth = PlantSO.MaxGrowth;
+        Growth = PlantSO.Growth;
+        Value = PlantSO.Value;
+        Tier = PlantSO.Tier;
+        CapMaxMoves = PlantSO.CapMaxMoves;
+        MaxMoves = PlantSO.MaxMoves;
+
+        InitializeEffectGivers();
+
+        //Reset per-plant stats
+        ChainConnections = 0;
+        timesMoved = 0;
+        growthAdd = 0;
+        valueAdd = 0;
+        Stage = 1;
+
+        UpdateSprite();
     }
 
     private void UpdateSprite()

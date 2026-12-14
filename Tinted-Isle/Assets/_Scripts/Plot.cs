@@ -99,7 +99,6 @@ public class Plot : MonoBehaviour
                 ItemSeed mouseItemSeed = mouseObject.GetComponentInChildren<ItemSeed>();
                 if (mouseItemSeed != null)
                 {
-                    Debug.Log("player was holding a seed, planting now!");
                     if (Plant.PlantSO == null)
                     {
                         /*GameObject dropFlower = Instantiate(mouseItemSeed.Prefab);
@@ -107,8 +106,7 @@ public class Plot : MonoBehaviour
                         plant.SendToGardenPlot(gameObject);
                         Plant = plant;*/
                         Plant.gameObject.SetActive(true);
-                        Plant.InitializePlant(mouseItemSeed.PlantSO);
-                        Plant.SendToGardenPlot(gameObject, true, this);
+                        Plant.SendToGardenPlot(gameObject, true, this, mouseItemSeed.PlantSO);
                         mouseItemSeed.count--;
                         mouseItemSeed.UpdateCountText();
 
@@ -141,14 +139,13 @@ public class Plot : MonoBehaviour
                             ItemShovel itemShovel = mouseObject.GetComponentInChildren<ItemShovel>();
                             if (itemShovel.transform.childCount == 1 && Plant.PlantSO != null) // if the shovel isn't holding a flower
                             {
-                                Debug.Log("picked up flower");
                                 Plant.PickUp(this, itemShovel.gameObject);
                             }
                             else if (itemShovel.transform.childCount > 1 && Plant.PlantSO == null)// if shovel is holding a flower
                             {
                                 Plant heldFlower = itemShovel.gameObject.GetComponentInChildren<Plant>();
                                 Plant.gameObject.SetActive(true);
-                                heldFlower.SendToGardenPlot(gameObject, false, this);
+                                heldFlower.SendToGardenPlot(gameObject, false, this, heldFlower.PlantSO);
                             }
                         }
                         #endregion

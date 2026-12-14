@@ -8,6 +8,12 @@ public class EffectGiver : MonoBehaviour
 
     [SerializeField] Plot plot;
 
+    public void DisableEffectGiver()
+    {
+        EffectDef = EffectDefinition.Empty;
+        affectedPlots.Clear();
+    }
+
     public void DayStarted()
     {
         if (EffectDef.Activation == ActivationType.DayStart || EffectDef.Activation == ActivationType.PlacementAndDayStart)
@@ -20,6 +26,16 @@ public class EffectGiver : MonoBehaviour
     {
         plot = plotParent;
         if (EffectDef.Activation == ActivationType.Placement || EffectDef.Activation == ActivationType.PlacementAndDayStart)
+        {
+            TryToDoEffect();
+        }
+    }
+
+    public void PlantMoved(Plot plotParent)
+    {
+        plot = plotParent;
+        
+        if (EffectDef.Activation == ActivationType.Movement)
         {
             TryToDoEffect();
         }
