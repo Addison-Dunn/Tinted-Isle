@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 896cc38ce3062ab4ba6729a3054589e8, type: 3}
+  m_Name: GTier1
+  m_EditorClassIdentifier: Assembly-CSharp::PlantSO
+  stage1: {fileID: 0}
+  stage2: {fileID: 0}
+  stage3: {fileID: 0}
+  stage4: {fileID: 0}
+  seedItemPrefab: {fileID: 0}
+  plantItemPrefab: {fileID: 0}
+  maxSeeds: 0
+  maxFlowers: 0
+  Colors: 
+  MaxGrowth: 2
+  Growth: 0.5
+  Value: 0
+  Tier: 0
+  CapMaxMoves: 0
+  MaxMoves: 3
+  EffectList: []

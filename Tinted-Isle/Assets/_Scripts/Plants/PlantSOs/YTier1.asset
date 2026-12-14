@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 896cc38ce3062ab4ba6729a3054589e8, type: 3}
+  m_Name: YTier1
+  m_EditorClassIdentifier: Assembly-CSharp::PlantSO
+  stage1: {fileID: 3365857472248335254, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  stage2: {fileID: 2818887975088091370, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  stage3: {fileID: -5981771769347585550, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  stage4: {fileID: -4623013704069786145, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  seedItemPrefab: {fileID: 4628318574684927228, guid: 9f4a6680541107246a2b08d3cfe1f6bd, type: 3}
+  plantItemPrefab: {fileID: 4628318574684927228, guid: 10e07d10da1739943bbd29cbb80ec0d9, type: 3}
+  maxSeeds: 0
+  maxFlowers: 0
+  Colors: 02000000
+  MaxGrowth: 2
+  Growth: 0.5
+  Value: 0
+  Tier: 1
+  CapMaxMoves: 0
+  MaxMoves: 3
+  EffectList:
+  - Name: Yellow +value
+    CanStack: 1
+    BaseRange: 0
+    Shape:
+      shapes:
+      - Type: 5
+        Offset: {x: 0, y: 0}
+        Direction: {x: 0, y: 0}
+        Steps: 1
+        Radius: 0
+      shapeMasks: []
+      filterForCrops: 0
+      filterForTier: 0
+      tierToFilterFor: 0
+      randomInShape: 1
+      howManyRandom: 1
+    Condition:
+      Type: 0
+      validColors: 
+      validMoisture: 0
+      chance: 0
+      validGrowth: 0
+      validGrowthOrHigher: 0
+    Action:
+      Type: 2
+      GrowthChange: 0
+      MoistureChange: 0
+      ValueChange: 5
+      StageChange: 0
+      MoveLimit: 0
+      GeodeLifespan: 0
+      OvergrowthLifespan: 0
+    Activation: 3
+    CanApplyToPreviouslyAffected: 1
+    RemoveOutOfRange: 0
