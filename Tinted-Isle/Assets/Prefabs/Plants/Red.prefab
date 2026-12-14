@@ -187,6 +187,7 @@ MonoBehaviour:
   Growth: 1
   Value: 0
   Stage: 1
+  Tier: 1
   ChainConnections: 0
   CapMaxMoves: 0
   MaxMoves: 3

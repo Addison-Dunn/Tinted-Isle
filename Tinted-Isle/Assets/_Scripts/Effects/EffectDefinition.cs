@@ -1,6 +1,14 @@
 using System;
 using UnityEngine;
 
+public enum ActivationType
+{
+    Update,
+    Placement,
+    DayStart,
+    PlacementAndDayStart
+}
+
 [CreateAssetMenu(menuName = "Effect Definition")]
 public class EffectDefinition : ScriptableObject
 {
@@ -10,4 +18,7 @@ public class EffectDefinition : ScriptableObject
     public EffectShape Shape;
     public EffectCondition Condition;
     public EffectAction Action;
+    public ActivationType Activation;
+    public bool CanApplyToPreviouslyAffected;
+    public bool RemoveOutOfRange;
 }

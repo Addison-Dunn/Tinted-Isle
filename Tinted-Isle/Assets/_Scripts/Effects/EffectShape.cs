@@ -79,14 +79,14 @@ public class EffectShape
         }
     }
 
-    private List<Plot> GetRandomPlots(List<Plot> plots)
+    private List<Plot> GetRandomPlots(List<Plot> possiblePlots)
     {
         List<Plot> randomResults = new();
         for (int i = 0; i < howManyRandom; i++)
         {
-            int randomIndex = Random.Range(0, plots.Count);
-            randomResults.Add(plots[randomIndex]);
-            plots.Remove(plots[randomIndex]);
+            int randomIndex = Random.Range(0, possiblePlots.Count);
+            randomResults.Add(possiblePlots[randomIndex]);
+            possiblePlots.Remove(possiblePlots[randomIndex]);
         }
         return randomResults;
     }

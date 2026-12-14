@@ -60,12 +60,21 @@ public class Plant : MonoBehaviour
         regressEffectEasing = library.flowerRegress;
 }
 
-    public void SendToGardenPlot(GameObject targetContainer)
+    public void SendToGardenPlot(GameObject targetContainer, bool firstTimePlaced, Plot plot)
     {
         transform.parent = targetContainer.transform;
         transform.localPosition = Vector2.zero;
         StartCoroutine(Shake(growShakeDur, growShakeMag));
         StartCoroutine(RegressEffect());
+
+        if (firstTimePlaced)
+        {
+            EffectGiver[] giverComponents = GetComponents<EffectGiver>();
+            for (int i = 0; i < giverComponents.Length; i++)
+            {
+                giverComponents[i].PlantPlaced(plot);
+            }
+        }
     }
 
     public void Harvest()

@@ -9,7 +9,7 @@ public enum ConditionType
     Moisture,
     Chance,
     EffectiveGrowth,
-    Chain
+    Chain,
 }
 
 [Serializable]

@@ -8,7 +8,7 @@ public class BasicShapePropertyDrawer : PropertyDrawer
     {
         EditorGUI.BeginProperty(position, label, property);
 
-        EditorGUILayout.PropertyField(property.FindPropertyRelative("Type"));
+        EditorGUILayout.PropertyField(property.FindPropertyRelative("Type"), new GUIContent("Shape Category"));
         int enumIndex = property.FindPropertyRelative("Type").enumValueIndex;
 
         switch (enumIndex)
@@ -35,6 +35,7 @@ public class BasicShapePropertyDrawer : PropertyDrawer
             default:
                 break;
         }
+        EditorGUILayout.Space(5f);
 
         EditorGUI.EndProperty();
     }

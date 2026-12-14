@@ -12,17 +12,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: beb3864b02a7d5f4594584eef0e1f417, type: 3}
   m_Name: Yellow
   m_EditorClassIdentifier: Assembly-CSharp::EffectDefinition
-  Name: 
-  CanStack: 0
+  Name: Yellow +value
+  CanStack: 1
   BaseRange: 1
   Shape:
-    shapes: []
+    shapes:
+    - Type: 5
+      Offset: {x: 0, y: 0}
+      Direction: {x: 0, y: 0}
+      Steps: 1
+      Radius: 0
     shapeMasks: []
     filterForCrops: 0
     filterForTier: 0
     tierToFilterFor: 0
-    randomInShape: 0
-    howManyRandom: 0
+    randomInShape: 1
+    howManyRandom: 1
   Condition:
     Type: 0
     validColors: 
@@ -31,11 +36,14 @@ MonoBehaviour:
     validGrowth: 0
     validGrowthOrHigher: 0
   Action:
-    Type: 0
+    Type: 2
     GrowthChange: 0
     MoistureChange: 0
-    ValueChange: 0
+    ValueChange: 5
     StageChange: 0
     MoveLimit: 0
     GeodeLifespan: 0
     OvergrowthLifespan: 0
+  Activation: 3
+  CanApplyToPreviouslyAffected: 1
+  RemoveOutOfRange: 0

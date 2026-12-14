@@ -321,5 +321,4 @@ MonoBehaviour:
     m_RotationOrder: 4
   droppedItem: 0
   held: 0
-  flowerType: 1
-  flowerPlanted: {fileID: 2319650884898053496, guid: d86091bff4672bd4490a4efcaec854db, type: 3}
+  Prefab: {fileID: 8236113677992962072, guid: 125609b9096db074abe75898f59631c3, type: 3}

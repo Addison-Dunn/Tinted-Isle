@@ -133,6 +133,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6313377977509561746}
   - component: {fileID: 3787508149915308409}
+  - component: {fileID: -3381258084723745969}
   m_Layer: 0
   m_Name: Yellow
   m_TagString: Untagged
@@ -185,7 +186,21 @@ MonoBehaviour:
   Growth: 1
   Value: 0
   Stage: 1
-  Tier: 0
+  Tier: 1
   ChainConnections: 0
   CapMaxMoves: 0
   MaxMoves: 3
+--- !u!114 &-3381258084723745969
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8236113677992962072}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 412eec34f73088d408b3b4210c2640f8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EffectGiver
+  effect: {fileID: 11400000, guid: c563eb42a23a2db4bad2fb8a904edeec, type: 2}
+  affectedPlots: []

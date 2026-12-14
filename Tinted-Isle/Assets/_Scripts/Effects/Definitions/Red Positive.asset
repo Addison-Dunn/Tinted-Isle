@@ -24,6 +24,8 @@ MonoBehaviour:
       Radius: 0
     shapeMasks: []
     filterForCrops: 0
+    filterForTier: 0
+    tierToFilterFor: 0
     randomInShape: 0
     howManyRandom: 0
   Condition:
@@ -42,3 +44,6 @@ MonoBehaviour:
     MoveLimit: 0
     GeodeLifespan: 0
     OvergrowthLifespan: 0
+  Activation: 0
+  CanApplyToPreviouslyAffected: 0
+  RemoveOutOfRange: 1
