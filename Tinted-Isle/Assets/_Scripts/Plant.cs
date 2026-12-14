@@ -1,7 +1,9 @@
 using System.Collections;
+using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
-public enum Color
+public enum PlantColor
 {
     Red,
     Orange,
@@ -16,16 +18,10 @@ public enum Color
 
 public class Plant : MonoBehaviour
 {
-    [Header("Sprites")]
-    [SerializeField] Sprite stage1;
-    [SerializeField] Sprite stage2;
-    [SerializeField] Sprite stage3;
-    [SerializeField] Sprite stage4;
+    public PlantSO PlantSO;
     [Header("Renderer")]
     [SerializeField] SpriteRenderer spriteRenderer;
-    [Header("harvest")]
-    [SerializeField] GameObject seedItemPrefab;
-    [SerializeField] GameObject plantItemPrefab;
+    [Header("Harvest")]
     [SerializeField] int maxSeeds;
     [SerializeField] int maxFlowers;
     [Header("Grow Effect")]
@@ -36,36 +32,82 @@ public class Plant : MonoBehaviour
     public float growShakeMag;
     public float growShakeDur;
 
-    public Color Color;
-    public float MaxGrowth = 2;
-    public float Growth = 1;
+    public List<PlantColor> Colors;
+    public float MaxGrowth;
+    public float Growth;
     public int Value;
     public int Stage = 1;
     public int Tier;
     public int ChainConnections;
-    public bool CapMaxMoves;
-    public int MaxMoves = 3;
+    [DoNotSerialize] public bool CapMaxMoves;
+    public int MaxMoves;
 
     private int timesMoved;
     private float growthAdd;
     private int valueAdd;
 
     private Plot lastPlot;
-
+    [SerializeField] List<EffectGiver> effectGivers;
     private void Awake()
     {
         Library library = FindFirstObjectByType<Library>();
         growEffectEasing = library.flowerGrow;
         growShakeEasing = library.flowerPlaceShake;
         regressEffectEasing = library.flowerRegress;
-}
+        effectGivers = new List<EffectGiver>(GetComponents<EffectGiver>());
+    }
 
-    public void SendToGardenPlot(GameObject targetContainer)
+    public void InitializePlant(PlantSO plantSO)
     {
-        transform.parent = targetContainer.transform;
-        transform.localPosition = Vector2.zero;
-        StartCoroutine(Shake(growShakeDur, growShakeMag));
-        StartCoroutine(RegressEffect());
+        PlantSO = plantSO;
+        //Loading stats from ScriptableObject
+        maxSeeds = PlantSO.maxSeeds;
+        maxFlowers = PlantSO.maxFlowers;
+        Colors = PlantSO.Colors;
+        MaxGrowth = PlantSO.MaxGrowth;
+        Growth = PlantSO.Growth;
+        Value = PlantSO.Value;
+        Tier = PlantSO.Tier;
+        CapMaxMoves = PlantSO.CapMaxMoves;
+        MaxMoves = PlantSO.MaxMoves;
+
+        InitializeEffectGivers();
+
+        //Reset per-plant stats
+        ChainConnections = 0;
+        timesMoved = 0;
+        growthAdd = 0;
+        valueAdd = 0;
+        Stage = 1;
+        lastPlot = null;
+    }
+    public void InitializeEffectGivers()
+    {
+        effectGivers = new List<EffectGiver>(GetComponents<EffectGiver>()); //ensures the effectGivers list is accurate. currently redundant
+
+        if(effectGivers.Count > PlantSO.EffectList.Count)
+        {
+            effectGivers.RemoveRange(PlantSO.EffectList.Count, effectGivers.Count - PlantSO.EffectList.Count);
+        }
+        if(effectGivers.Count <  PlantSO.EffectList.Count)
+        {
+            for (int i = 0; i <= PlantSO.EffectList.Count - effectGivers.Count; i++)
+            {
+                EffectGiver newGiver = this.gameObject.AddComponent<EffectGiver>();
+                effectGivers.Add(newGiver);
+            }
+        }
+        for(int i = 0; i < effectGivers.Count; i++)
+        {
+            effectGivers[i].EffectDef = PlantSO.EffectList[i];
+        }
+    }
+    public void SendToGardenPlot(Plot plot)
+    {
+        plot.Plant.InitializePlant(PlantSO);
+        PlantSO = null;
+        StartCoroutine(plot.Plant.Shake(growShakeDur, growShakeMag));
+        StartCoroutine(plot.Plant.RegressEffect());
     }
 
     public void Harvest()
@@ -78,7 +120,7 @@ public class Plant : MonoBehaviour
             //drop flowers
             for (int i = 0; i < flowersAmount; i++)
             {
-                GameObject droppedFlower = Instantiate(plantItemPrefab, transform.position, Quaternion.identity);
+                GameObject droppedFlower = Instantiate(PlantSO.plantItemPrefab, transform.position, Quaternion.identity);
                 Item item = droppedFlower.GetComponent<Item>();
                 item.droppedItem = true;
                 item.StartCoroutine(item.DropItem(1, 0.2f));
@@ -87,14 +129,13 @@ public class Plant : MonoBehaviour
             //drop seeds
             for (int i = 0; i < seedsAmount; i++)
             {
-                GameObject droppedSeed = Instantiate(seedItemPrefab, transform.position, Quaternion.identity);
+                GameObject droppedSeed = Instantiate(PlantSO.seedItemPrefab, transform.position, Quaternion.identity);
                 Item item = droppedSeed.GetComponent<Item>();
                 item.droppedItem = true;
                 item.StartCoroutine(item.DropItem(1, 0.2f));
             }
         }
-
-        Destroy(gameObject);
+        PlantSO = null;
     }
 
     public void PickUp(Plot lastPlot, GameObject parentTarget)
@@ -121,9 +162,12 @@ public class Plant : MonoBehaviour
 
     public void Grow()
     {
-        DetermineGrowth();
-        UpdateSprite();
-        StartCoroutine(GrowEffect());
+        if (PlantSO != null)
+        {
+            DetermineGrowth();
+            UpdateSprite();
+            StartCoroutine(GrowEffect());
+        }
     }
 
     private void DetermineGrowth()
@@ -148,10 +192,10 @@ public class Plant : MonoBehaviour
     {
         spriteRenderer.sprite = Stage switch
         {
-            2 => stage2,
-            3 => stage3,
-            4 => stage4,
-            _ => stage1
+            2 => PlantSO.stage2,
+            3 => PlantSO.stage3,
+            4 => PlantSO.stage4,
+            _ => PlantSO.stage1
         };
     }
 

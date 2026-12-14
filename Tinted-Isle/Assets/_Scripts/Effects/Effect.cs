@@ -42,7 +42,7 @@ public class Effect : MonoBehaviour
 
     public bool IsEqual(EffectDefinition definition)
     {
-        return definition == effectDefinition;
+        return definition.Name == effectDefinition.Name;
     }
 
     private void Update()

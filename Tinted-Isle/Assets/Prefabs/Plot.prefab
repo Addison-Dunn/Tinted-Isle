@@ -33,6 +33,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 6169791524277534774}
   - {fileID: 423001507279567512}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -57,7 +58,7 @@ MonoBehaviour:
   marsh: {fileID: -664799996, guid: 09377800af0575647ad87f01569d862c, type: 3}
   moisture: 2
   Purchased: 1
-  Plant: {fileID: 0}
+  Plant: {fileID: 3931064103919244509}
 --- !u!114 &2777065208520815272
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -70,10 +71,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3245027ad83cb0946ac387a416d6c348, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PointSensor
-  mousePosGO: {fileID: 0}
-  bc: {fileID: 4568928996714447360}
-  hovered: 0
-  hoverable: 1
+  MousePosGO: {fileID: 0}
+  Hovered: 0
+  Hoverable: 0
 --- !u!212 &7006809192659209514
 SpriteRenderer:
   serializedVersion: 2
@@ -270,3 +270,80 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1001 &144712643477505444
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 783385746129695079}
+    m_Modifications:
+    - target: {fileID: 6313377977509561746, guid: d75d11bbde4ff3a42acbfd5cf1ce728f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6313377977509561746, guid: d75d11bbde4ff3a42acbfd5cf1ce728f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6313377977509561746, guid: d75d11bbde4ff3a42acbfd5cf1ce728f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6313377977509561746, guid: d75d11bbde4ff3a42acbfd5cf1ce728f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6313377977509561746, guid: d75d11bbde4ff3a42acbfd5cf1ce728f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6313377977509561746, guid: d75d11bbde4ff3a42acbfd5cf1ce728f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6313377977509561746, guid: d75d11bbde4ff3a42acbfd5cf1ce728f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6313377977509561746, guid: d75d11bbde4ff3a42acbfd5cf1ce728f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6313377977509561746, guid: d75d11bbde4ff3a42acbfd5cf1ce728f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6313377977509561746, guid: d75d11bbde4ff3a42acbfd5cf1ce728f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8236113677992962072, guid: d75d11bbde4ff3a42acbfd5cf1ce728f, type: 3}
+      propertyPath: m_Name
+      value: Plant
+      objectReference: {fileID: 0}
+    - target: {fileID: 8236113677992962072, guid: d75d11bbde4ff3a42acbfd5cf1ce728f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d75d11bbde4ff3a42acbfd5cf1ce728f, type: 3}
+--- !u!114 &3931064103919244509 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3787508149915308409, guid: d75d11bbde4ff3a42acbfd5cf1ce728f, type: 3}
+  m_PrefabInstance: {fileID: 144712643477505444}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57d88227aa4696b4695f69c070437c60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Plant
+--- !u!4 &6169791524277534774 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6313377977509561746, guid: d75d11bbde4ff3a42acbfd5cf1ce728f, type: 3}
+  m_PrefabInstance: {fileID: 144712643477505444}
+  m_PrefabAsset: {fileID: 0}

@@ -1,0 +1,94 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 896cc38ce3062ab4ba6729a3054589e8, type: 3}
+  m_Name: RTier1
+  m_EditorClassIdentifier: Assembly-CSharp::PlantSO
+  stage1: {fileID: -5591110471779827135, guid: 2c087d0db0fcbf447afd38c9742eb9f6, type: 3}
+  stage2: {fileID: 5987199001427247722, guid: 2c087d0db0fcbf447afd38c9742eb9f6, type: 3}
+  stage3: {fileID: -8788648779033318295, guid: 2c087d0db0fcbf447afd38c9742eb9f6, type: 3}
+  stage4: {fileID: 4305090391987615540, guid: 2c087d0db0fcbf447afd38c9742eb9f6, type: 3}
+  seedItemPrefab: {fileID: 4628318574684927228, guid: 832835f2d53dee6408b9624649089cb7, type: 3}
+  plantItemPrefab: {fileID: 4628318574684927228, guid: 8ba750ac32eed8b44a38cfcedf50f98d, type: 3}
+  maxSeeds: 0
+  maxFlowers: 0
+  Colors: 00000000
+  MaxGrowth: 2
+  Growth: 0.5
+  Value: 1
+  Tier: 1
+  CapMaxMoves: 0
+  MaxMoves: 3
+  EffectList:
+  - Name: Red +growth
+    CanStack: 1
+    BaseRange: 1
+    Shape:
+      shapes:
+      - Type: 3
+        Offset: {x: 0, y: 0}
+        Direction: {x: 0, y: 0}
+        Steps: 1
+        Radius: 0
+      shapeMasks: []
+      filterForCrops: 0
+      filterForTier: 0
+      tierToFilterFor: 0
+      randomInShape: 0
+      howManyRandom: 0
+    Condition:
+      Type: 1
+      validColors: 00000000
+      validMoisture: 0
+      chance: 0
+      validGrowth: 0
+      validGrowthOrHigher: 0
+    Action:
+      Type: 0
+      GrowthChange: 0.3
+      MoistureChange: 0
+      ValueChange: 0
+      StageChange: 0
+      MoveLimit: 0
+      GeodeLifespan: 0
+      OvergrowthLifespan: 0
+  - Name: Red -growth
+    CanStack: 1
+    BaseRange: 1
+    Shape:
+      shapes:
+      - Type: 4
+        Offset: {x: 0, y: 0}
+        Direction: {x: 0, y: 0}
+        Steps: 1
+        Radius: 0
+      shapeMasks: []
+      filterForCrops: 0
+      filterForTier: 0
+      tierToFilterFor: 0
+      randomInShape: 0
+      howManyRandom: 0
+    Condition:
+      Type: 1
+      validColors: 00000000
+      validMoisture: 0
+      chance: 0
+      validGrowth: 0
+      validGrowthOrHigher: 0
+    Action:
+      Type: 0
+      GrowthChange: -0.3
+      MoistureChange: 0
+      ValueChange: 0
+      StageChange: 0
+      MoveLimit: 0
+      GeodeLifespan: 0
+      OvergrowthLifespan: 0

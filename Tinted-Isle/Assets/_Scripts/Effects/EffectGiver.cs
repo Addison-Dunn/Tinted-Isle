@@ -3,10 +3,10 @@ using UnityEngine;
 
 public class EffectGiver : MonoBehaviour
 {
-    [SerializeField] EffectDefinition effect;
-    [SerializeField] List<Plot> affectedPlots;
+    public EffectDefinition EffectDef;
+    [SerializeField] List<Plot> affectedPlots = new List<Plot>();
 
-    private Plot plot;
+    [SerializeField] Plot plot;
 
     private void Start()
     {
@@ -15,15 +15,17 @@ public class EffectGiver : MonoBehaviour
 
     private void Update()
     {
-        List<Plot> targetPlots = effect.Shape.GetPlotsInShape(plot.Coords);
-        for (int i = 0; i < targetPlots.Count; i++)
+        if (EffectDef.Name != null && EffectDef.Name.Length > 0)
         {
-            Plot target = targetPlots[i];
-
-            bool conditionMet = effect.Condition.CheckCondition(target) && !affectedPlots.Contains(target);
-            if (conditionMet)
+            List<Plot> targetPlots = EffectDef.Shape.GetPlotsInShape(plot.Coords);
+            for (int i = 0; i < targetPlots.Count; i++)
             {
-                AddEffect(target);
+                Plot target = targetPlots[i];
+                bool conditionMet = EffectDef.Condition.CheckCondition(target) && !affectedPlots.Contains(target);
+                if (conditionMet)
+                {
+                    AddEffect(target);
+                }
             }
         }
     }
@@ -34,9 +36,9 @@ public class EffectGiver : MonoBehaviour
         for (int i = 0; i < allCurrentlyAttachedEffects.Length; i++)
         {
             Effect attachedEffect = allCurrentlyAttachedEffects[i];
-            if (attachedEffect.IsEqual(effect))
+            if (attachedEffect.IsEqual(EffectDef))
             {
-                if (effect.CanStack)
+                if (EffectDef.CanStack)
                 {
                     attachedEffect.AddStack();
                     affectedPlots.Add(target);
@@ -44,7 +46,7 @@ public class EffectGiver : MonoBehaviour
                 return;
             }
         }
-        target.gameObject.AddComponent<Effect>().Initialize(effect, target);
+        target.gameObject.AddComponent<Effect>().Initialize(EffectDef, target);
         affectedPlots.Add(target);
     }
 }

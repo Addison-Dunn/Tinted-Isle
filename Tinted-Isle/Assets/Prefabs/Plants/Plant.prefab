@@ -81,7 +81,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 6265985343954676645, guid: 2c087d0db0fcbf447afd38c9742eb9f6, type: 3}
+  m_Sprite: {fileID: -6376021489006587410, guid: 5fb6f9b5f0420dd43bf290eab6af0c79, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -133,10 +133,8 @@ GameObject:
   m_Component:
   - component: {fileID: 6313377977509561746}
   - component: {fileID: 3787508149915308409}
-  - component: {fileID: -4072822823360287466}
-  - component: {fileID: -4074452731219245191}
   m_Layer: 0
-  m_Name: Orange
+  m_Name: Plant
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -170,51 +168,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 57d88227aa4696b4695f69c070437c60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Plant
-  stage1: {fileID: 6265985343954676645, guid: 2c087d0db0fcbf447afd38c9742eb9f6, type: 3}
-  stage2: {fileID: 3921348027233671552, guid: 2c087d0db0fcbf447afd38c9742eb9f6, type: 3}
-  stage3: {fileID: 3087931288242352081, guid: 2c087d0db0fcbf447afd38c9742eb9f6, type: 3}
-  stage4: {fileID: -6254140609256255877, guid: 2c087d0db0fcbf447afd38c9742eb9f6, type: 3}
+  PlantSO: {fileID: 0}
   spriteRenderer: {fileID: 9045024984614726017}
-  seedItemPrefab: {fileID: 4628318574684927228, guid: 8c52a407bc0e80548989a4aba2e3f9af, type: 3}
-  plantItemPrefab: {fileID: 4628318574684927228, guid: 0667f18b0e244ac41884d86b58f979d4, type: 3}
   maxSeeds: 0
   maxFlowers: 0
   growEffectTime: 0.25
   growShakeMag: 1
   growShakeDur: 0.25
-  Color: 1
+  Colors: 
   MaxGrowth: 2
   Growth: 1
   Value: 0
   Stage: 1
+  Tier: 0
   ChainConnections: 0
   CapMaxMoves: 0
   MaxMoves: 3
---- !u!114 &-4072822823360287466
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8236113677992962072}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 412eec34f73088d408b3b4210c2640f8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EffectGiver
-  effect: {fileID: 11400000, guid: 43c8f3ee97fe1934fafc3c4adb450f7a, type: 2}
-  affectedPlots: []
---- !u!114 &-4074452731219245191
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8236113677992962072}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 412eec34f73088d408b3b4210c2640f8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EffectGiver
-  effect: {fileID: 11400000, guid: e8721472613e4ed4885774cf2da0c686, type: 2}
-  affectedPlots: []

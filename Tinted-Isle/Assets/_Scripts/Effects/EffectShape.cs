@@ -16,7 +16,7 @@ public enum ShapeType
 [Serializable]
 public class EffectShape
 {
-    [SerializeField] BasicShape[] shapes;
+    [SerializeField] public BasicShape[] shapes;
     [Tooltip("'Self' is already excluded from all other shapes")]
     [SerializeField] BasicShape[] shapeMasks;
     [SerializeField] bool filterForCrops;

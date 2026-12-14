@@ -1,4 +1,4 @@
-using UnityEngine;
+/*using UnityEngine;
 using UnityEditor;
 
 [CustomEditor(typeof(EffectDefinition))]
@@ -35,4 +35,4 @@ public class EffectDefinitionEditor : Editor
 
         serializedObject.ApplyModifiedProperties();
     }
-}
+}*/

@@ -93,12 +93,16 @@ public class Plot : MonoBehaviour
                 ItemSeed mouseItemSeed = mouseObject.GetComponentInChildren<ItemSeed>();
                 if (mouseItemSeed != null)
                 {
-                    if (gameObject.transform.childCount == 1)
+                    Debug.Log("player was holding a seed, planting now!");
+                    if (Plant.PlantSO == null)
                     {
-                        GameObject dropFlower = Instantiate(mouseItemSeed.Prefab);
+                        /*GameObject dropFlower = Instantiate(mouseItemSeed.Prefab);
                         Plant plant = dropFlower.GetComponent<Plant>();
                         plant.SendToGardenPlot(gameObject);
-                        Plant = plant;
+                        Plant = plant;*/
+                        Plant.gameObject.SetActive(true);
+                        Plant.InitializePlant(mouseItemSeed.PlantSO);
+
                         mouseItemSeed.count--;
                         mouseItemSeed.UpdateCountText();
 
@@ -117,11 +121,11 @@ public class Plot : MonoBehaviour
                     Item itemRef = mouseObject.GetComponentInChildren<Item>();
                     if (itemRef != null)
                     {
-                        Plant plant = GetComponentInChildren<Plant>();
                         #region harvest flower
                         if (itemRef.identifier == "Shears" && transform.childCount > 1) //if mouse is holding snips, harvest the flower
                         {
-                            plant.Harvest();
+                            Plant.Harvest();
+                            Plant.gameObject.SetActive(false);
                         }
                         #endregion
 
@@ -129,16 +133,15 @@ public class Plot : MonoBehaviour
                         else if (itemRef.identifier == "Shovel")
                         {
                             ItemShovel itemShovel = mouseObject.GetComponentInChildren<ItemShovel>();
-                            if (itemShovel.transform.childCount == 1 && transform.childCount > 1) // if the shovel isn't holding a flower
+                            if (itemShovel.transform.childCount == 1 && Plant.PlantSO != null) // if the shovel isn't holding a flower
                             {
                                 Debug.Log("picked up flower");
-                                plant.PickUp(this, itemShovel.gameObject);
+                                Plant.PickUp(this, itemShovel.gameObject);
                             }
-                            else if (itemShovel.transform.childCount > 1 && transform.childCount == 1)// if shovel is holding a flower
+                            else if (itemShovel.transform.childCount > 1 && Plant.PlantSO == null)// if shovel is holding a flower
                             {
                                 Plant heldFlower = itemShovel.gameObject.GetComponentInChildren<Plant>();
-                                heldFlower.SendToGardenPlot(gameObject);
-                                Plant = plant;
+                                heldFlower.SendToGardenPlot(this);
                             }
                         }
                         #endregion

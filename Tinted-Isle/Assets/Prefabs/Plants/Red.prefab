@@ -133,8 +133,6 @@ GameObject:
   m_Component:
   - component: {fileID: 6313377977509561746}
   - component: {fileID: 3787508149915308409}
-  - component: {fileID: 7291822743353886665}
-  - component: {fileID: 5780354266269511011}
   m_Layer: 0
   m_Name: Red
   m_TagString: Untagged
@@ -170,13 +168,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 57d88227aa4696b4695f69c070437c60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Plant
-  stage1: {fileID: -5591110471779827135, guid: 2c087d0db0fcbf447afd38c9742eb9f6, type: 3}
-  stage2: {fileID: 5987199001427247722, guid: 2c087d0db0fcbf447afd38c9742eb9f6, type: 3}
-  stage3: {fileID: -8788648779033318295, guid: 2c087d0db0fcbf447afd38c9742eb9f6, type: 3}
-  stage4: {fileID: 4305090391987615540, guid: 2c087d0db0fcbf447afd38c9742eb9f6, type: 3}
+  PlantSO: {fileID: 0}
   spriteRenderer: {fileID: 9045024984614726017}
-  seedItemPrefab: {fileID: 4628318574684927228, guid: 832835f2d53dee6408b9624649089cb7, type: 3}
-  plantItemPrefab: {fileID: 4628318574684927228, guid: 8ba750ac32eed8b44a38cfcedf50f98d, type: 3}
   maxSeeds: 0
   maxFlowers: 0
   growEffectTime: 0.25
@@ -187,34 +180,7 @@ MonoBehaviour:
   Growth: 1
   Value: 0
   Stage: 1
+  Tier: 0
   ChainConnections: 0
   CapMaxMoves: 0
   MaxMoves: 3
---- !u!114 &7291822743353886665
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8236113677992962072}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 412eec34f73088d408b3b4210c2640f8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EffectGiver
-  effect: {fileID: 11400000, guid: 7270aa6c69b57f54faebe0df9beddb56, type: 2}
-  affectedPlots: []
---- !u!114 &5780354266269511011
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8236113677992962072}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 412eec34f73088d408b3b4210c2640f8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EffectGiver
-  effect: {fileID: 11400000, guid: 3bc5243bfd6f4684a8c2a5dfec8084a9, type: 2}
-  affectedPlots: []

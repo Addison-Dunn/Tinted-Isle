@@ -16,7 +16,7 @@ public enum ConditionType
 public class EffectCondition
 {
     [SerializeField] ConditionType Type;
-    [SerializeField] Color[] validColors;
+    [SerializeField] PlantColor[] validColors;
     [SerializeField] Moisture validMoisture;
     [SerializeField] float chance;
     [SerializeField] float validGrowth;
@@ -45,7 +45,7 @@ public class EffectCondition
 
         for (int i = 0; i < validColors.Length; i++)
         {
-            if (plant.Color == validColors[i])
+            if (plant.Colors.Contains(validColors[i]))
             {
                 return true;
             }
