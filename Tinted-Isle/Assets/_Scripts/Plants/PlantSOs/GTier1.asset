@@ -12,15 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 896cc38ce3062ab4ba6729a3054589e8, type: 3}
   m_Name: GTier1
   m_EditorClassIdentifier: Assembly-CSharp::PlantSO
-  stage1: {fileID: 0}
-  stage2: {fileID: 0}
-  stage3: {fileID: 0}
-  stage4: {fileID: 0}
-  seedItemPrefab: {fileID: 0}
-  plantItemPrefab: {fileID: 0}
+  seed: {fileID: -7155205528536916930, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  stage1: {fileID: -854724729293753505, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  stage2: {fileID: 1382702579413758816, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  stage3: {fileID: 3771794143540122796, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  stage4: {fileID: -3293256711928181663, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  flower: {fileID: 2033892117, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  seedItemPrefab: {fileID: 4628318574684927228, guid: 921a28dc47263f24f85b5acb6bd081aa, type: 3}
+  plantItemPrefab: {fileID: 4628318574684927228, guid: eb9b8d85cd2a5c14f99c003c5a9d2443, type: 3}
   maxSeeds: 0
   maxFlowers: 0
-  Colors: 
+  Colors: 03000000
   MaxGrowth: 2
   Growth: 0.5
   Value: 0

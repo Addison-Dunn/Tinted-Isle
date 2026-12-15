@@ -29,7 +29,7 @@ public abstract class Item : MonoBehaviour
 
     public bool held;
 
-    private void Start()
+    virtual protected void Start()
     {
         unMaskedFont = Library.Instance.unMaskedFont;
         maskedFont = Library.Instance.maskedFont;

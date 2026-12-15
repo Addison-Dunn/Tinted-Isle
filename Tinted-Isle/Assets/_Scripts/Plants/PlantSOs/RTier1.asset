@@ -12,12 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 896cc38ce3062ab4ba6729a3054589e8, type: 3}
   m_Name: RTier1
   m_EditorClassIdentifier: Assembly-CSharp::PlantSO
-  stage1: {fileID: -5591110471779827135, guid: 2c087d0db0fcbf447afd38c9742eb9f6, type: 3}
-  stage2: {fileID: 5987199001427247722, guid: 2c087d0db0fcbf447afd38c9742eb9f6, type: 3}
-  stage3: {fileID: -8788648779033318295, guid: 2c087d0db0fcbf447afd38c9742eb9f6, type: 3}
-  stage4: {fileID: 4305090391987615540, guid: 2c087d0db0fcbf447afd38c9742eb9f6, type: 3}
-  seedItemPrefab: {fileID: 4628318574684927228, guid: 832835f2d53dee6408b9624649089cb7, type: 3}
-  plantItemPrefab: {fileID: 4628318574684927228, guid: 8ba750ac32eed8b44a38cfcedf50f98d, type: 3}
+  seed: {fileID: -2873419383981771206, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  stage1: {fileID: -1268064389544249124, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  stage2: {fileID: -4881008103234269068, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  stage3: {fileID: 1352955200029874055, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  stage4: {fileID: -7391759607893831176, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  flower: {fileID: 1385158478, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  seedItemPrefab: {fileID: 4628318574684927228, guid: 921a28dc47263f24f85b5acb6bd081aa, type: 3}
+  plantItemPrefab: {fileID: 4628318574684927228, guid: eb9b8d85cd2a5c14f99c003c5a9d2443, type: 3}
   maxSeeds: 0
   maxFlowers: 0
   Colors: 00000000
@@ -60,6 +62,9 @@ MonoBehaviour:
       MoveLimit: 0
       GeodeLifespan: 0
       OvergrowthLifespan: 0
+    Activation: 0
+    CanApplyToPreviouslyAffected: 0
+    RemoveOutOfRange: 0
   - Name: Red -growth
     CanStack: 1
     BaseRange: 1
@@ -92,3 +97,6 @@ MonoBehaviour:
       MoveLimit: 0
       GeodeLifespan: 0
       OvergrowthLifespan: 0
+    Activation: 0
+    CanApplyToPreviouslyAffected: 0
+    RemoveOutOfRange: 0

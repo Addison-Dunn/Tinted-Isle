@@ -6,10 +6,12 @@ using UnityEngine;
 public class PlantSO : ScriptableObject 
 {
     [Header("Sprites")]
+    public Sprite seed;
     public Sprite stage1;
     public Sprite stage2;
     public Sprite stage3;
     public Sprite stage4;
+    public Sprite flower;
     [Header("harvest")]
     public GameObject seedItemPrefab;
     public GameObject plantItemPrefab;

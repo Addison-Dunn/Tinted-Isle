@@ -12,12 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 896cc38ce3062ab4ba6729a3054589e8, type: 3}
   m_Name: YTier1
   m_EditorClassIdentifier: Assembly-CSharp::PlantSO
+  seed: {fileID: 2469693042209497120, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
   stage1: {fileID: 3365857472248335254, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
   stage2: {fileID: 2818887975088091370, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
   stage3: {fileID: -5981771769347585550, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
   stage4: {fileID: -4623013704069786145, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
-  seedItemPrefab: {fileID: 4628318574684927228, guid: 9f4a6680541107246a2b08d3cfe1f6bd, type: 3}
-  plantItemPrefab: {fileID: 4628318574684927228, guid: 10e07d10da1739943bbd29cbb80ec0d9, type: 3}
+  flower: {fileID: -1574800092, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  seedItemPrefab: {fileID: 4628318574684927228, guid: 921a28dc47263f24f85b5acb6bd081aa, type: 3}
+  plantItemPrefab: {fileID: 4628318574684927228, guid: eb9b8d85cd2a5c14f99c003c5a9d2443, type: 3}
   maxSeeds: 0
   maxFlowers: 0
   Colors: 02000000

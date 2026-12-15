@@ -136,8 +136,10 @@ public class Plant : MonoBehaviour
             for (int i = 0; i < flowersAmount; i++)
             {
                 GameObject droppedFlower = Instantiate(PlantSO.plantItemPrefab, transform.position, Quaternion.identity);
-                Item item = droppedFlower.GetComponent<Item>();
+                ItemFlower item = droppedFlower.GetComponent<ItemFlower>();
                 item.droppedItem = true;
+                item.PlantSO = PlantSO;
+                item.Value += valueAdd;
                 item.StartCoroutine(item.DropItem(1, 0.2f));
             }
 
@@ -145,8 +147,9 @@ public class Plant : MonoBehaviour
             for (int i = 0; i < seedsAmount; i++)
             {
                 GameObject droppedSeed = Instantiate(PlantSO.seedItemPrefab, transform.position, Quaternion.identity);
-                Item item = droppedSeed.GetComponent<Item>();
+                ItemSeed item = droppedSeed.GetComponent<ItemSeed>();
                 item.droppedItem = true;
+                item.PlantSO = PlantSO;
                 item.StartCoroutine(item.DropItem(1, 0.2f));
             }
         }
