@@ -1,6 +1,6 @@
 using Unity.VisualScripting;
 using UnityEngine;
-
+using UnityEngine.EventSystems;
 
 public class HotbarSlot : MonoBehaviour
 {
@@ -10,6 +10,9 @@ public class HotbarSlot : MonoBehaviour
 
     public bool inventorySlot;
     public Item queuedItem;
+
+    private EventSystem eventSys;
+
     private void Awake()
     {
         pointAndClick = FindFirstObjectByType<PointAndClick>();
@@ -29,6 +32,7 @@ public class HotbarSlot : MonoBehaviour
 
     void OnClick()
     {
+
         // pickup out of slot
         if (ps.MousePosGO.transform.childCount == 0)
         {
