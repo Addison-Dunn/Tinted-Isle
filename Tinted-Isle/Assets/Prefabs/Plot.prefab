@@ -50,12 +50,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Plot
   spriteRenderer: {fileID: 5997889648004941372}
-  covered: {fileID: 524187384, guid: 0a17385f739c144498c134132a211b55, type: 3}
-  desert: {fileID: 1698631749, guid: 0a17385f739c144498c134132a211b55, type: 3}
-  dry: {fileID: -1563324113, guid: 0a17385f739c144498c134132a211b55, type: 3}
-  normal: {fileID: -1831820196, guid: 0a17385f739c144498c134132a211b55, type: 3}
-  wet: {fileID: 980311423, guid: 0a17385f739c144498c134132a211b55, type: 3}
-  marsh: {fileID: 1424685845, guid: 0a17385f739c144498c134132a211b55, type: 3}
+  plotPosition: 4
   moisture: 2
   Purchased: 1
   Plant: {fileID: 3931064103919244509}

@@ -1,11 +1,14 @@
 using System.Collections.Generic;
 using UnityEngine;
-
+[RequireComponent(typeof(PlotSpriteRef))]
 public class PlotGrid : MonoBehaviour
 {
     public static PlotGrid Instance;
 
     private Plot[] allPlots;
+
+    public PlotSpriteRef spriteRef;
+
     private void Awake()
     {
         if (Instance == null)
@@ -16,6 +19,8 @@ public class PlotGrid : MonoBehaviour
         {
             Destroy(this);
         }
+
+        spriteRef = GetComponent<PlotSpriteRef>();
 
         InitializeArray();
     }

@@ -1,3 +1,4 @@
+using NUnit.Framework;
 using UnityEngine;
 
 public enum Moisture
@@ -8,16 +9,23 @@ public enum Moisture
     Wet,
     Marsh
 }
-
+public enum PlotPosition
+{
+    Down,
+    DownLeft,
+    DownRight,
+    Left,
+    Middle,
+    Right,
+    Up,
+    UpLeft,
+    UpRight
+}
 public class Plot : MonoBehaviour
 {
     [SerializeField] SpriteRenderer spriteRenderer;
-    [SerializeField] Sprite covered;
-    [SerializeField] Sprite desert;
-    [SerializeField] Sprite dry;
-    [SerializeField] Sprite normal;
-    [SerializeField] Sprite wet;
-    [SerializeField] Sprite marsh;
+
+    [SerializeField] PlotPosition plotPosition;
 
     public Moisture Moisture { get => moisture; set { moisture = value; UpdateSprite(); } }
     [SerializeField] Moisture moisture;
@@ -163,17 +171,17 @@ public class Plot : MonoBehaviour
     {
         if (!Purchased)
         {
-            spriteRenderer.sprite = covered;
+            spriteRenderer.sprite = PlotGrid.Instance.spriteRef.CoveredPlots[(int)plotPosition];
             return;
         }
 
         spriteRenderer.sprite = Moisture switch
         {
-            Moisture.Desert => desert,
-            Moisture.Dry => dry,
-            Moisture.Wet => wet,
-            Moisture.Marsh => marsh,
-            _ => normal
+            Moisture.Desert => PlotGrid.Instance.spriteRef.Dry2Plots[(int)plotPosition],
+            Moisture.Dry => PlotGrid.Instance.spriteRef.Dry1Plots[(int)plotPosition],
+            Moisture.Wet => PlotGrid.Instance.spriteRef.Wet1Plots[(int)plotPosition],
+            Moisture.Marsh => PlotGrid.Instance.spriteRef.Wet2Plots[(int)plotPosition],
+            _ => PlotGrid.Instance.spriteRef.NormalPlots[(int)plotPosition]
         };
     }
 
