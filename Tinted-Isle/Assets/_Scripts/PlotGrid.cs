@@ -6,7 +6,6 @@ public class PlotGrid : MonoBehaviour
     public static PlotGrid Instance;
 
     private Plot[] allPlots;
-
     private void Awake()
     {
         if (Instance == null)
