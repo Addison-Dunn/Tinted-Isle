@@ -24,6 +24,7 @@ public class EffectShape
     [SerializeField] bool filterForColor;
     [Tooltip("Will filter out any plant that doesn't share the exact color identity as the source")]
     [SerializeField] bool sameColorAsSource;
+    [SerializeField] bool everythingOtherThanSource;
     [SerializeField] List<PlantColor> _colorsToFilterFor;
     [SerializeField] bool filterForTier;
     [SerializeField] int tierToFilterFor;

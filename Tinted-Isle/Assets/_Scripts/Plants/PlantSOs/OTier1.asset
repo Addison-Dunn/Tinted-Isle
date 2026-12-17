@@ -45,6 +45,9 @@ MonoBehaviour:
         Radius: 0
       shapeMasks: []
       filterForCrops: 0
+      filterForColor: 0
+      sameColorAsSource: 0
+      _colorsToFilterFor: 
       filterForTier: 0
       tierToFilterFor: 0
       randomInShape: 0
@@ -80,6 +83,9 @@ MonoBehaviour:
         Radius: 0
       shapeMasks: []
       filterForCrops: 0
+      filterForColor: 0
+      sameColorAsSource: 0
+      _colorsToFilterFor: 
       filterForTier: 0
       tierToFilterFor: 0
       randomInShape: 0
@@ -102,4 +108,4 @@ MonoBehaviour:
       OvergrowthLifespan: 0
     Activation: 0
     CanApplyToPreviouslyAffected: 0
-    RemoveOutOfRange: 0
+    RemoveOutOfRange: 1
