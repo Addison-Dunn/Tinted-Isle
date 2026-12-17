@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: -4143218718345399994}
   - component: {fileID: 3186263549624766361}
   m_Layer: 0
-  m_Name: HotbarSlot
+  m_Name: HotbarSlot_old
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

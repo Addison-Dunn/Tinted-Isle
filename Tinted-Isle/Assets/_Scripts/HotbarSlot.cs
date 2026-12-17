@@ -1,4 +1,3 @@
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -52,60 +51,55 @@ public class HotbarSlot : MonoBehaviour
                 containedItem.lastContainer = this.gameObject;
                 containedItem.sr.maskInteraction = SpriteMaskInteraction.None;
                 containedItem.countText.font = containedItem.unMaskedFont;
-                containedItem = null;
             }
         }
-        else 
+        else if (hovered && ps.MousePosGO.transform.childCount != 0) // drop into slot
         {
-            // drop into slot
-            if (hovered && ps.MousePosGO.transform.childCount != 0)
+            Item mouseItem = ps.MousePosGO.GetComponentInChildren<Item>();
+            mouseItem.held = false;
+            // if this container is empty
+            if (gameObject.transform.childCount == 0)
             {
-                Item mouseItem = ps.MousePosGO.GetComponentInChildren<Item>();
-                mouseItem.held = false;
-                // if this container is empty
-                if (gameObject.transform.childCount == 0)
-                {
-                    mouseItem.SendToContainer(this.gameObject);
-                }
-                else // if this container is not empty
-                {
-                    Item containedItem = GetComponentInChildren<Item>();
+                mouseItem.SendToContainer(this.gameObject);
+            }
+            else // if this container is not empty
+            {
+                Item containedItem = GetComponentInChildren<Item>();
 
-                    if (containedItem.identifier == mouseItem.identifier) // if this container's item is the same as the held item
+                if (containedItem.identifier == mouseItem.identifier) // if this container's item is the same as the held item
+                {
+                    if ((containedItem.count + mouseItem.count) > containedItem.maxCount) // if this container's item's count is less than its max count
                     {
-                        if ((containedItem.count + mouseItem.count) > containedItem.maxCount) // if this container's item's count is less than its max count
-                        {
-                            mouseItem.count = (containedItem.count + mouseItem.count) - containedItem.maxCount;
+                        mouseItem.count = (containedItem.count + mouseItem.count) - containedItem.maxCount;
 
-                            containedItem.count = containedItem.maxCount;
+                        containedItem.count = containedItem.maxCount;
 
-                            mouseItem.SendToContainer(mouseItem.lastContainer);
-                            containedItem.UpdateCountText();
-                            mouseItem.UpdateCountText();
-                        }
-                        else
-                        {
-                            containedItem.count += mouseItem.count;
-                            containedItem.UpdateCountText();
-                            Destroy(mouseItem.gameObject);
-                        }
+                        mouseItem.SendToContainer(mouseItem.lastContainer);
+                        containedItem.UpdateCountText();
+                        mouseItem.UpdateCountText();
                     }
                     else
                     {
-                        if(mouseItem.lastContainer != null)
-                        {
-                            containedItem.SendToContainer(mouseItem.lastContainer);
-                            mouseItem.SendToContainer(this.gameObject);
-                        }
-                        else
-                        {
-                            mouseItem.SendToContainer(mouseItem.lastContainer);
-                        }
+                        containedItem.count += mouseItem.count;
+                        containedItem.UpdateCountText();
+                        Destroy(mouseItem.gameObject);
                     }
                 }
-                mouseItem.lastContainer.TryGetComponent<HotbarSlot>(out HotbarSlot hotbarSlot);
-                if (hotbarSlot != null) hotbarSlot.queuedItem = null;
+                else
+                {
+                    if (mouseItem.lastContainer != null)
+                    {
+                        containedItem.SendToContainer(mouseItem.lastContainer);
+                        mouseItem.SendToContainer(this.gameObject);
+                    }
+                    else
+                    {
+                        mouseItem.SendToContainer(mouseItem.lastContainer);
+                    }
+                }
             }
+            mouseItem.lastContainer.TryGetComponent<HotbarSlot>(out HotbarSlot hotbarSlot);
+            if (hotbarSlot != null) hotbarSlot.queuedItem = null;
         }
     }
 

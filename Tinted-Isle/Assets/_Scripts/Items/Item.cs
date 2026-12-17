@@ -1,10 +1,11 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Identifiers;
-using UnityEngine.UIElements;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
-public abstract class Item : MonoBehaviour
+public abstract class Item : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
     [Header("Inherited")]
     public string identifier;
@@ -29,13 +30,42 @@ public abstract class Item : MonoBehaviour
 
     public bool held;
 
+
+    private InputAction _pointerDelta;
+    private InputAction _pointerPos;
+
+    public Image Image;
+    public Transform ParentAfterDrag;
+
     private void Start()
     {
         unMaskedFont = Library.Instance.unMaskedFont;
         maskedFont = Library.Instance.maskedFont;
         if (transform.parent != null) lastContainer = transform.parent.gameObject;
         UpdateCountText();
+
+        _pointerDelta = InputSystem.actions.FindAction("PointerDelta");
+        _pointerPos = InputSystem.actions.FindAction("PointerPos");
     }
+
+    public void OnBeginDrag(PointerEventData eventData)
+    {
+        Image.raycastTarget = false;
+        ParentAfterDrag = transform.parent;
+        transform.SetParent(transform.root);
+    }
+
+    public void OnDrag(PointerEventData eventData)
+    {
+        transform.position = _pointerPos.ReadValue<Vector2>();
+    }
+
+    public void OnEndDrag(PointerEventData eventData)
+    {
+        Image.raycastTarget = true;
+        transform.SetParent(ParentAfterDrag);
+    }
+
     public virtual void SendToContainer(GameObject targetContainer)
     {
         transform.parent = targetContainer.transform;
@@ -245,5 +275,4 @@ public abstract class Item : MonoBehaviour
 
         if (destroyAtEnd) Destroy(gameObject);
     }
-
 }
