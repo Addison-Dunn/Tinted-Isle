@@ -57,10 +57,6 @@ public class EffectGiver : MonoBehaviour
         }
 
         List<Plot> targetPlots = EffectDef.Shape.GetPlotsInShape(plot.Coords);
-        if (EffectDef.Name == "Spread")
-        {
-            Debug.Log("targetPlots.Count: " + targetPlots.Count);
-        }
 
         if (EffectDef.RemoveOutOfRange)
         {
@@ -72,10 +68,6 @@ public class EffectGiver : MonoBehaviour
             Plot target = targetPlots[i];
 
             bool conditionMet = EffectDef.Condition.CheckCondition(target);
-            if (EffectDef.Name == "Spread")
-            {
-                Debug.Log("condition met: " + conditionMet);
-            }
             if (conditionMet && (!affectedPlots.Contains(target) || EffectDef.CanApplyToPreviouslyAffected))
             {
                 if (conditionMet)
