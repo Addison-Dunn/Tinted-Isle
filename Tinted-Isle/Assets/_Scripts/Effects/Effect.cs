@@ -132,6 +132,7 @@ public class Effect : MonoBehaviour
 
     private void Spread(Plot plot)
     {
+        Debug.Log("attempted spread");
         if (TryGetPlant(plot, out Plant plant))
         {
             plant.PlantSO = plot.Plant.PlantSO;

@@ -44,7 +44,7 @@ public class EffectShape
             TierFilter(ref plotResults);
         }
 
-        if (randomInShape)
+        if (randomInShape && plotResults.Count > 0)
         {
             return GetRandomPlots(plotResults);
         }
@@ -54,27 +54,30 @@ public class EffectShape
 
     private void CropFilter(ref List<Plot> plotResults)
     {
-        for (int i = 0; i < plotResults.Count; i++)
+        int checkCount = plotResults.Count;
+        for (int i = 0; i < checkCount; i++)
         {
             Plot plot = plotResults[i];
             if (!plot.HasPlant)
             {
                 plotResults.Remove(plot);
+                CropFilter(ref plotResults);
+                break;
             }
         }
     }
 
     private void TierFilter(ref List<Plot> plotResults)
     {
-        for (int i = 0; i < plotResults.Count; i++)
+        int checkCount = plotResults.Count;
+        for (int i = 0; i < checkCount; i++)
         {
             Plot plot = plotResults[i];
-            if (plot.Plant != null)
+            if (plot.HasPlant && plot.Plant.Tier != tierToFilterFor)
             {
-                if (plot.Plant.Tier != tierToFilterFor)
-                {
-                    plotResults.Remove(plot);
-                }
+                plotResults.Remove(plot);
+                TierFilter(ref plotResults);
+                break;
             }
         }
     }
