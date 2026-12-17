@@ -12,19 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 896cc38ce3062ab4ba6729a3054589e8, type: 3}
   m_Name: GTier1
   m_EditorClassIdentifier: Assembly-CSharp::PlantSO
-  stage1: {fileID: 0}
-  stage2: {fileID: 0}
-  stage3: {fileID: 0}
-  stage4: {fileID: 0}
-  seedItemPrefab: {fileID: 0}
-  plantItemPrefab: {fileID: 0}
+  stage1: {fileID: -3444520378966938331, guid: 2c087d0db0fcbf447afd38c9742eb9f6, type: 3}
+  stage2: {fileID: 2524102033711708762, guid: 2c087d0db0fcbf447afd38c9742eb9f6, type: 3}
+  stage3: {fileID: 6851646432024030172, guid: 2c087d0db0fcbf447afd38c9742eb9f6, type: 3}
+  stage4: {fileID: -3581864312126171682, guid: 2c087d0db0fcbf447afd38c9742eb9f6, type: 3}
+  seedItemPrefab: {fileID: 4628318574684927228, guid: 7faa240525ba37b45a3ce87b28f8a775, type: 3}
+  plantItemPrefab: {fileID: 4628318574684927228, guid: 7f571c8efbf078346a149de9fab17e79, type: 3}
   maxSeeds: 0
   maxFlowers: 0
   Colors: 
   MaxGrowth: 2
   Growth: 0.5
   Value: 0
-  Tier: 0
+  Tier: 1
   CapMaxMoves: 0
   MaxMoves: 3
   EffectList: []

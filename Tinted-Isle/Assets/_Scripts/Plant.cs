@@ -186,6 +186,17 @@ public class Plant : MonoBehaviour
         }
     }
 
+    public void UpdateSprite()
+    {
+        spriteRenderer.sprite = Stage switch
+        {
+            2 => PlantSO.stage2,
+            3 => PlantSO.stage3,
+            4 => PlantSO.stage4,
+            _ => PlantSO.stage1
+        };
+    }
+
     private void DetermineGrowth()
     {
         int plantGrowthDelta = 0;
@@ -231,17 +242,6 @@ public class Plant : MonoBehaviour
         Stage = 1;
 
         UpdateSprite();
-    }
-
-    private void UpdateSprite()
-    {
-        spriteRenderer.sprite = Stage switch
-        {
-            2 => PlantSO.stage2,
-            3 => PlantSO.stage3,
-            4 => PlantSO.stage4,
-            _ => PlantSO.stage1
-        };
     }
 
     public IEnumerator GrowEffect()

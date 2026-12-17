@@ -16,6 +16,18 @@ public class EffectShapePropertyDrawer : PropertyDrawer
         EditorGUI.indentLevel = 1;
         EditorGUILayout.PropertyField(property.FindPropertyRelative("filterForCrops"));
 
+        SerializedProperty colorFilterBool = property.FindPropertyRelative("filterForColor");
+        EditorGUILayout.PropertyField(colorFilterBool);
+        if (colorFilterBool.boolValue)
+        {
+            SerializedProperty sameColorBool = property.FindPropertyRelative("sameColorAsSource");
+            EditorGUILayout.PropertyField(sameColorBool);
+            if (!sameColorBool.boolValue)
+            {
+                EditorGUILayout.PropertyField(property.FindPropertyRelative("_colorsToFilterFor"));
+            }
+        }
+
         SerializedProperty tierFilterBool = property.FindPropertyRelative("filterForTier");
         EditorGUILayout.PropertyField(tierFilterBool);
         if (tierFilterBool.boolValue)
