@@ -57,7 +57,7 @@ public class EffectShape
         for (int i = 0; i < plotResults.Count; i++)
         {
             Plot plot = plotResults[i];
-            if (plot.Plant == null)
+            if (!plot.HasPlant)
             {
                 plotResults.Remove(plot);
             }

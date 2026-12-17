@@ -11,11 +11,12 @@ public class HotbarSlot : MonoBehaviour
     public bool inventorySlot;
     public Item queuedItem;
 
-    private EventSystem eventSys;
+    private EventSystem eventSystem;
 
     private void Awake()
     {
         pointAndClick = FindFirstObjectByType<PointAndClick>();
+        eventSystem = GameObject.Find("EventSystem").GetComponent<EventSystem>();
     }
 
     private void OnEnable()
@@ -30,7 +31,7 @@ public class HotbarSlot : MonoBehaviour
         pointAndClick.onClickRelease.RemoveListener(OnClickRelease);
     }
 
-    void OnClick()
+    public void OnClick()
     {
 
         // pickup out of slot

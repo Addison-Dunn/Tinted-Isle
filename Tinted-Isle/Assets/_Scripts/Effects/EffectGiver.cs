@@ -106,7 +106,7 @@ public class EffectGiver : MonoBehaviour
             return;
         }
 
-        target.gameObject.AddComponent<Effect>().Initialize(EffectDef, target, plot);
+        target.gameObject.AddComponent<Effect>().Initialize(EffectDef, target);
         affectedPlots.Add(target);
     }
 

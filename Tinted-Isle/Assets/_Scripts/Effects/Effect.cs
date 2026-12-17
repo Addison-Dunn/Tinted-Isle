@@ -12,17 +12,15 @@ public class Effect : MonoBehaviour
     private EffectDefinition effectDefinition;
     private EffectAction action;
     private Plot plot;
-    private Plot _effectOriginPlot;
 
     private bool applied;
     [SerializeField][ReadOnly] int stackCount;
 
-    public void Initialize(EffectDefinition definition, Plot plot, Plot effectOriginPlot)
+    public void Initialize(EffectDefinition definition, Plot plot)
     {
         action = definition.Action;
         effectName = definition.Name;
         this.plot = plot;
-        _effectOriginPlot = effectOriginPlot;
         effectDefinition = definition;
 
         stackCount = 1;
@@ -134,12 +132,15 @@ public class Effect : MonoBehaviour
 
     private void Spread(Plot plot)
     {
-
+        if (TryGetPlant(plot, out Plant plant))
+        {
+            plant.PlantSO = plot.Plant.PlantSO;
+        }
     }
 
     private bool TryGetPlant(Plot plot, out Plant plant)
     {
         plant = plot.Plant;
-        return plant != null;
+        return plot.HasPlant;
     }
 }

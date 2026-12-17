@@ -68,8 +68,10 @@ public class Plant : MonoBehaviour
         }
         if(effectGivers.Count <  PlantSO.EffectList.Count)
         {
-            for (int i = 0; i <= PlantSO.EffectList.Count - effectGivers.Count; i++)
+            int addEffectCount = PlantSO.EffectList.Count - effectGivers.Count;
+            for (int i = 0; i < addEffectCount; i++)
             {
+                Debug.Log("addEffectCount: " + (addEffectCount));
                 EffectGiver newGiver = this.gameObject.AddComponent<EffectGiver>();
                 effectGivers.Add(newGiver);
             }
