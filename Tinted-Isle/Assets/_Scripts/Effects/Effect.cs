@@ -137,8 +137,7 @@ public class Effect : MonoBehaviour
         Debug.Log("attempted spread");
         if (TryGetPlant(plot, out Plant plant))
         {
-            plant.PlantSO = _originPlot.Plant.PlantSO;
-            plant.UpdateSprite();
+            plant.GiveNewSOWithoutResettingValues(_originPlot.Plant.PlantSO);
             Destroy(this);
         }
     }

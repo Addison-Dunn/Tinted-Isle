@@ -774,7 +774,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   startDayOnAwake: 1
-  dayLength: 5
+  dayLength: 1
   Garden: {fileID: 1234617703}
   clockPointer: {fileID: 1715994798}
   pointerStartPos: {x: -1.312494, y: -0.4999981}
@@ -11971,6 +11971,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 102846250}
     m_Modifications:
+    - target: {fileID: 2489456507327137840, guid: 832835f2d53dee6408b9624649089cb7, type: 3}
+      propertyPath: count
+      value: 64
+      objectReference: {fileID: 0}
     - target: {fileID: 2523981170889784871, guid: 832835f2d53dee6408b9624649089cb7, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

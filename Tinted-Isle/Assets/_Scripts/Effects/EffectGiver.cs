@@ -51,6 +51,11 @@ public class EffectGiver : MonoBehaviour
 
     private void TryToDoEffect()
     {
+        if (plot == null)
+        {
+            plot = GetComponentInParent<Plot>();
+        }
+
         List<Plot> targetPlots = EffectDef.Shape.GetPlotsInShape(plot.Coords);
         if (EffectDef.Name == "Spread")
         {

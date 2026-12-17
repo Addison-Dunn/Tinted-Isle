@@ -21,7 +21,7 @@ public class EffectShapePropertyDrawer : PropertyDrawer
         if (colorFilterBool.boolValue)
         {
             SerializedProperty sameColorBool = property.FindPropertyRelative("sameColorAsSource");
-            SerializedProperty oppositeColorBool = property.FindPropertyRelative("everythingOtherThanSource");
+            SerializedProperty oppositeColorBool = property.FindPropertyRelative("_everyColorOtherThanSource");
             if (!sameColorBool.boolValue && !oppositeColorBool.boolValue)
             {
                 EditorGUILayout.PropertyField(property.FindPropertyRelative("_colorsToFilterFor"));

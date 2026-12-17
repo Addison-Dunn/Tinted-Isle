@@ -24,7 +24,7 @@ public class EffectShape
     [SerializeField] bool filterForColor;
     [Tooltip("Will filter out any plant that doesn't share the exact color identity as the source")]
     [SerializeField] bool sameColorAsSource;
-    [SerializeField] bool everythingOtherThanSource;
+    [SerializeField] bool _everyColorOtherThanSource;
     [SerializeField] List<PlantColor> _colorsToFilterFor;
     [SerializeField] bool filterForTier;
     [SerializeField] int tierToFilterFor;
@@ -96,10 +96,20 @@ public class EffectShape
             Plot plot = plotResults[i];
             if (plot.HasPlant)
             {
+                Plot sourcePlot = PlotGrid.Instance.GetPlotAt(origin);
                 if (sameColorAsSource)
                 {
-                    Plot sourcePlot = PlotGrid.Instance.GetPlotAt(origin);
                     if (plot.Plant.Colors != sourcePlot.Plant.Colors)
+                    {
+                        plotResults.Remove(plot);
+                        i--;
+                    }
+                    continue;
+                }
+
+                if (_everyColorOtherThanSource)
+                {
+                    if (plot.Plant.Colors == sourcePlot.Plant.Colors)
                     {
                         plotResults.Remove(plot);
                         i--;
@@ -142,7 +152,7 @@ public class EffectShape
         int steps = shape.Steps;
 
         #region Only one plot
-        /*Plot singlePlot = shape.Type switch
+        Plot singlePlot = shape.Type switch
         {
             ShapeType.Self => PlotGrid.Instance.GetPlotAt(origin),
             ShapeType.Dot => PlotGrid.Instance.GetPlotAt(origin + offset),
@@ -156,13 +166,11 @@ public class EffectShape
                 singlePlot
             };
             return singlePlotList;
-        }*/
+        }
         #endregion
 
-        return shape.Type switch
+        List<Plot>plotsInShape = shape.Type switch
         {
-            ShapeType.Self => new List<Plot>((IEnumerable<Plot>)PlotGrid.Instance.GetPlotAt(origin)),
-            ShapeType.Dot => new List<Plot>((IEnumerable<Plot>)PlotGrid.Instance.GetPlotAt(origin + offset)),
             ShapeType.Line => PlotGrid.Instance.GetPlotsInDirection(origin + offset, shape.Direction, steps),
             ShapeType.Orthogonal => PlotGrid.Instance.GetPlotsOrthogonally(origin + offset, steps),
             ShapeType.Diagonal => PlotGrid.Instance.GetPlotsDiagonally(origin + offset, steps),
@@ -170,6 +178,18 @@ public class EffectShape
             ShapeType.Radius => PlotGrid.Instance.GetPlotsInRadius(origin + offset, shape.Radius),
             _ => null
         }; ;
+
+        for (int i = 0; i < plotsInShape.Count; i++) // clean up null plots
+        {
+            Plot plot = plotsInShape[i];
+            if (plot == null)
+            {
+                plotsInShape.Remove(plot);
+                i--;
+            }
+        }
+
+        return plotsInShape;
     }
 
     [Serializable]

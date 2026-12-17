@@ -58,28 +58,14 @@ public class Plant : MonoBehaviour
         homePlot = GetComponentInParent<Plot>();
     }
 
-    public void InitializeEffectGivers()
+    public void GiveNewSOWithoutResettingValues(PlantSO plantSO)
     {
-        effectGivers = new List<EffectGiver>(GetComponents<EffectGiver>()); //ensures the effectGivers list is accurate. currently redundant
-
-        if(effectGivers.Count > PlantSO.EffectList.Count)
-        {
-            effectGivers.RemoveRange(PlantSO.EffectList.Count, effectGivers.Count - PlantSO.EffectList.Count);
-        }
-        if(effectGivers.Count <  PlantSO.EffectList.Count)
-        {
-            int addEffectCount = PlantSO.EffectList.Count - effectGivers.Count;
-            for (int i = 0; i < addEffectCount; i++)
-            {
-                EffectGiver newGiver = this.gameObject.AddComponent<EffectGiver>();
-                effectGivers.Add(newGiver);
-            }
-        }
-        for(int i = 0; i < effectGivers.Count; i++)
-        {
-            effectGivers[i].EffectDef = PlantSO.EffectList[i];
-        }
+        PlantSO = plantSO;
+        LoadSOBaseStats();
+        InitializeEffectGivers();
+        UpdateSprite();
     }
+
     public void SendToGardenPlot(GameObject targetContainer, bool firstTimePlaced, Plot plot, PlantSO plantSO)
     {
         plot.Plant.InitializePlant(plantSO);
@@ -186,17 +172,6 @@ public class Plant : MonoBehaviour
         }
     }
 
-    public void UpdateSprite()
-    {
-        spriteRenderer.sprite = Stage switch
-        {
-            2 => PlantSO.stage2,
-            3 => PlantSO.stage3,
-            4 => PlantSO.stage4,
-            _ => PlantSO.stage1
-        };
-    }
-
     private void DetermineGrowth()
     {
         int plantGrowthDelta = 0;
@@ -222,6 +197,45 @@ public class Plant : MonoBehaviour
 
         PlantSO = plantSO;
         //Loading stats from ScriptableObject
+        LoadSOBaseStats();
+        InitializeEffectGivers();
+
+        //Reset per-plant stats
+        ResetStats();
+
+        UpdateSprite();
+    }
+
+    private void InitializeEffectGivers()
+    {
+        effectGivers = new List<EffectGiver>(GetComponents<EffectGiver>()); //ensures the effectGivers list is accurate. currently redundant
+
+        int effectGiversDifference = (effectGivers.Count - PlantSO.EffectList.Count);
+        if (effectGiversDifference > 0)
+        {
+            for (int i = 0; i < effectGiversDifference; i++)
+            {
+                Destroy(effectGivers[^1]);
+                effectGivers.RemoveAt(effectGivers.Count - 1);
+            }
+        }
+        if (effectGiversDifference < 0)
+        {
+            for (int i = 0; i < Mathf.Abs(effectGiversDifference); i++)
+            {
+                EffectGiver newGiver = this.gameObject.AddComponent<EffectGiver>();
+                effectGivers.Add(newGiver);
+            }
+        }
+
+        for (int i = 0; i < effectGivers.Count; i++)
+        {
+            effectGivers[i].EffectDef = PlantSO.EffectList[i];
+        }
+    }
+
+    private void LoadSOBaseStats()
+    {
         maxSeeds = PlantSO.maxSeeds;
         maxFlowers = PlantSO.maxFlowers;
         Colors = PlantSO.Colors;
@@ -231,20 +245,29 @@ public class Plant : MonoBehaviour
         Tier = PlantSO.Tier;
         CapMaxMoves = PlantSO.CapMaxMoves;
         MaxMoves = PlantSO.MaxMoves;
+    }
 
-        InitializeEffectGivers();
-
-        //Reset per-plant stats
+    private void ResetStats()
+    {
         ChainConnections = 0;
         timesMoved = 0;
         growthAdd = 0;
         valueAdd = 0;
         Stage = 1;
-
-        UpdateSprite();
     }
 
-    public IEnumerator GrowEffect()
+    private void UpdateSprite()
+    {
+        spriteRenderer.sprite = Stage switch
+        {
+            2 => PlantSO.stage2,
+            3 => PlantSO.stage3,
+            4 => PlantSO.stage4,
+            _ => PlantSO.stage1
+        };
+    }
+
+    private IEnumerator GrowEffect()
     {
         Vector3 scale = new Vector3(1.5f, 1.5f, 1.5f);
         float elapsed = 0;
@@ -259,7 +282,7 @@ public class Plant : MonoBehaviour
         }
     }
 
-    public IEnumerator RegressEffect()
+    private IEnumerator RegressEffect()
     {
         Vector3 scale = new Vector3(1.5f, 1.5f, 1.5f);
         float elapsed = 0;
@@ -274,7 +297,7 @@ public class Plant : MonoBehaviour
         }
     }
 
-    public IEnumerator Shake(float duration, float magnitude)
+    private IEnumerator Shake(float duration, float magnitude)
     {
         float elapsed = 0;
         Vector3 originalLocalPos = transform.localPosition;

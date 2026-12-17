@@ -42,7 +42,7 @@ MonoBehaviour:
       filterForCrops: 1
       filterForColor: 0
       sameColorAsSource: 0
-      everythingOtherThanSource: 0
+      _everyColorOtherThanSource: 0
       _colorsToFilterFor: 
       filterForTier: 0
       tierToFilterFor: 0
@@ -81,7 +81,7 @@ MonoBehaviour:
       filterForCrops: 1
       filterForColor: 0
       sameColorAsSource: 0
-      everythingOtherThanSource: 0
+      _everyColorOtherThanSource: 0
       _colorsToFilterFor: 
       filterForTier: 0
       tierToFilterFor: 0
@@ -120,7 +120,7 @@ MonoBehaviour:
       filterForCrops: 1
       filterForColor: 1
       sameColorAsSource: 0
-      everythingOtherThanSource: 1
+      _everyColorOtherThanSource: 1
       _colorsToFilterFor: 
       filterForTier: 1
       tierToFilterFor: 1
@@ -130,7 +130,7 @@ MonoBehaviour:
       Type: 3
       validColors: 
       validMoisture: 0
-      chance: 0.5
+      chance: 1
       validGrowth: 0
       validGrowthOrHigher: 0
     Action:
