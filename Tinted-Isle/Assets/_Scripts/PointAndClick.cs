@@ -30,8 +30,8 @@ public class PointAndClick : MonoBehaviour
     }
     private void Start()
     {
-        clickAction = InputSystem.actions.FindAction("Click");
-        rightClickAction = InputSystem.actions.FindAction("RightClick");
+        clickAction = InputSystem.actions.FindAction("Select");
+        rightClickAction = InputSystem.actions.FindAction("SecondarySelect");
     }
     private void Update()
     {

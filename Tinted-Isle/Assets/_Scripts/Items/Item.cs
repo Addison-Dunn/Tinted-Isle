@@ -5,7 +5,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-public abstract class Item : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
+public abstract class Item : MonoBehaviour
 {
     [Header("Inherited")]
     public string identifier;
@@ -31,39 +31,12 @@ public abstract class Item : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
     public bool held;
 
 
-    private InputAction _pointerDelta;
-    private InputAction _pointerPos;
-
-    public Image Image;
-    public Transform ParentAfterDrag;
-
     private void Start()
     {
         unMaskedFont = Library.Instance.unMaskedFont;
         maskedFont = Library.Instance.maskedFont;
         if (transform.parent != null) lastContainer = transform.parent.gameObject;
         UpdateCountText();
-
-        _pointerDelta = InputSystem.actions.FindAction("PointerDelta");
-        _pointerPos = InputSystem.actions.FindAction("PointerPos");
-    }
-
-    public void OnBeginDrag(PointerEventData eventData)
-    {
-        Image.raycastTarget = false;
-        ParentAfterDrag = transform.parent;
-        transform.SetParent(transform.root);
-    }
-
-    public void OnDrag(PointerEventData eventData)
-    {
-        transform.position = _pointerPos.ReadValue<Vector2>();
-    }
-
-    public void OnEndDrag(PointerEventData eventData)
-    {
-        Image.raycastTarget = true;
-        transform.SetParent(ParentAfterDrag);
     }
 
     public virtual void SendToContainer(GameObject targetContainer)
