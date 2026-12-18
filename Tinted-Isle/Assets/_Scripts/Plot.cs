@@ -76,7 +76,7 @@ public class Plot : MonoBehaviour
 
     private void Update()
     {
-        pointSensor.Hoverable = !buttonInventory.open;
+        //pointSensor.Hoverable = !buttonInventory.open;
     }
 
     private void WhenGrowthHappens()
