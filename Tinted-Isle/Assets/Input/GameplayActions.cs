@@ -136,6 +136,123 @@ public partial class @GameplayActions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Pause"",
+                    ""type"": ""Button"",
+                    ""id"": ""ba839df7-eefd-410c-836b-f8a1b108b39e"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""MoveRightSlot"",
+                    ""type"": ""Button"",
+                    ""id"": ""13ee16c2-e67c-4ee4-9fc6-7f9fa9d2837e"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""MoveLeftSlot"",
+                    ""type"": ""Button"",
+                    ""id"": ""d0342bc1-ed6a-49aa-8c13-82b1c7063064"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Num1"",
+                    ""type"": ""Button"",
+                    ""id"": ""20c20069-7eee-4ab2-9350-464e3e07e6a2"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Num2"",
+                    ""type"": ""Button"",
+                    ""id"": ""bc3aa552-7bd0-4b10-9fa4-db14353d5ac0"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Num3"",
+                    ""type"": ""Button"",
+                    ""id"": ""5209019a-ff8d-421f-b9b0-726340bae793"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Num4"",
+                    ""type"": ""Button"",
+                    ""id"": ""6eecaf4d-549f-42ae-8c91-4bb138bd4479"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Num5"",
+                    ""type"": ""Button"",
+                    ""id"": ""7ebca97a-b576-41b0-86c5-66b1ac5dce13"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Num6"",
+                    ""type"": ""Button"",
+                    ""id"": ""8fa6109d-f4aa-4699-ae0b-8655c86362ea"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Num7"",
+                    ""type"": ""Button"",
+                    ""id"": ""193f5da7-a62a-405f-b1ac-1a3f362d2259"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Num8"",
+                    ""type"": ""Button"",
+                    ""id"": ""b723e31e-5558-4f2c-bb9e-d0855b9176f6"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Num9"",
+                    ""type"": ""Button"",
+                    ""id"": ""f4547a69-738e-4f7a-86f7-012f7b04bb4c"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Num0"",
+                    ""type"": ""Button"",
+                    ""id"": ""3d5a80d5-0527-404b-9d50-360a91db25d7"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -237,6 +354,160 @@ public partial class @GameplayActions: IInputActionCollection2, IDisposable
                     ""action"": ""SecondarySelect"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""67dc4478-3430-4505-9414-eb55480da657"",
+                    ""path"": ""<Keyboard>/escape"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Pause"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""5e13902e-be92-4aeb-a7d0-0413c33fc485"",
+                    ""path"": ""<Gamepad>/start"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Pause"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""f3c3e20e-d562-454a-b19b-bd619d5705a0"",
+                    ""path"": ""<Keyboard>/1"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Num1"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""9cbf4e2e-9f04-45f2-a484-47679af782b6"",
+                    ""path"": ""<Keyboard>/2"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Num2"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""dcff51fa-f3c9-4636-ae05-13b434752c20"",
+                    ""path"": ""<Keyboard>/3"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Num3"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""81cffa65-8597-4515-bfb8-0f3abe8882d5"",
+                    ""path"": ""<Keyboard>/4"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Num4"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""7cd4c7bc-d615-4462-81da-063a643bf911"",
+                    ""path"": ""<Keyboard>/5"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Num5"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""042c1214-4b5d-4dd2-90da-97d7263ec741"",
+                    ""path"": ""<Keyboard>/6"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Num6"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""ea36ddd7-cf7a-43b6-8eed-3694144493a6"",
+                    ""path"": ""<Keyboard>/7"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Num7"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""a9862123-1dc3-48c7-8f22-f35a65123da4"",
+                    ""path"": ""<Keyboard>/8"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Num8"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""16cfa880-e938-410a-a3bf-4c333a5ed855"",
+                    ""path"": ""<Keyboard>/9"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Num9"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""2bb19acd-efed-4bf4-b572-b2faae111af7"",
+                    ""path"": ""<Keyboard>/0"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Num0"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""c51a9a31-5686-4a13-af4e-445649b31bab"",
+                    ""path"": ""<Gamepad>/rightShoulder"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MoveRightSlot"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""b6c25f29-94a7-42de-9bc5-cd8386fdd111"",
+                    ""path"": ""<Gamepad>/leftShoulder"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MoveLeftSlot"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -250,6 +521,19 @@ public partial class @GameplayActions: IInputActionCollection2, IDisposable
         m_Controls_Select = m_Controls.FindAction("Select", throwIfNotFound: true);
         m_Controls_SecondarySelect = m_Controls.FindAction("SecondarySelect", throwIfNotFound: true);
         m_Controls_ExpandInventory = m_Controls.FindAction("ExpandInventory", throwIfNotFound: true);
+        m_Controls_Pause = m_Controls.FindAction("Pause", throwIfNotFound: true);
+        m_Controls_MoveRightSlot = m_Controls.FindAction("MoveRightSlot", throwIfNotFound: true);
+        m_Controls_MoveLeftSlot = m_Controls.FindAction("MoveLeftSlot", throwIfNotFound: true);
+        m_Controls_Num1 = m_Controls.FindAction("Num1", throwIfNotFound: true);
+        m_Controls_Num2 = m_Controls.FindAction("Num2", throwIfNotFound: true);
+        m_Controls_Num3 = m_Controls.FindAction("Num3", throwIfNotFound: true);
+        m_Controls_Num4 = m_Controls.FindAction("Num4", throwIfNotFound: true);
+        m_Controls_Num5 = m_Controls.FindAction("Num5", throwIfNotFound: true);
+        m_Controls_Num6 = m_Controls.FindAction("Num6", throwIfNotFound: true);
+        m_Controls_Num7 = m_Controls.FindAction("Num7", throwIfNotFound: true);
+        m_Controls_Num8 = m_Controls.FindAction("Num8", throwIfNotFound: true);
+        m_Controls_Num9 = m_Controls.FindAction("Num9", throwIfNotFound: true);
+        m_Controls_Num0 = m_Controls.FindAction("Num0", throwIfNotFound: true);
     }
 
     ~@GameplayActions()
@@ -335,6 +619,19 @@ public partial class @GameplayActions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Controls_Select;
     private readonly InputAction m_Controls_SecondarySelect;
     private readonly InputAction m_Controls_ExpandInventory;
+    private readonly InputAction m_Controls_Pause;
+    private readonly InputAction m_Controls_MoveRightSlot;
+    private readonly InputAction m_Controls_MoveLeftSlot;
+    private readonly InputAction m_Controls_Num1;
+    private readonly InputAction m_Controls_Num2;
+    private readonly InputAction m_Controls_Num3;
+    private readonly InputAction m_Controls_Num4;
+    private readonly InputAction m_Controls_Num5;
+    private readonly InputAction m_Controls_Num6;
+    private readonly InputAction m_Controls_Num7;
+    private readonly InputAction m_Controls_Num8;
+    private readonly InputAction m_Controls_Num9;
+    private readonly InputAction m_Controls_Num0;
     /// <summary>
     /// Provides access to input actions defined in input action map "Controls".
     /// </summary>
@@ -366,6 +663,58 @@ public partial class @GameplayActions: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Controls/ExpandInventory".
         /// </summary>
         public InputAction @ExpandInventory => m_Wrapper.m_Controls_ExpandInventory;
+        /// <summary>
+        /// Provides access to the underlying input action "Controls/Pause".
+        /// </summary>
+        public InputAction @Pause => m_Wrapper.m_Controls_Pause;
+        /// <summary>
+        /// Provides access to the underlying input action "Controls/MoveRightSlot".
+        /// </summary>
+        public InputAction @MoveRightSlot => m_Wrapper.m_Controls_MoveRightSlot;
+        /// <summary>
+        /// Provides access to the underlying input action "Controls/MoveLeftSlot".
+        /// </summary>
+        public InputAction @MoveLeftSlot => m_Wrapper.m_Controls_MoveLeftSlot;
+        /// <summary>
+        /// Provides access to the underlying input action "Controls/Num1".
+        /// </summary>
+        public InputAction @Num1 => m_Wrapper.m_Controls_Num1;
+        /// <summary>
+        /// Provides access to the underlying input action "Controls/Num2".
+        /// </summary>
+        public InputAction @Num2 => m_Wrapper.m_Controls_Num2;
+        /// <summary>
+        /// Provides access to the underlying input action "Controls/Num3".
+        /// </summary>
+        public InputAction @Num3 => m_Wrapper.m_Controls_Num3;
+        /// <summary>
+        /// Provides access to the underlying input action "Controls/Num4".
+        /// </summary>
+        public InputAction @Num4 => m_Wrapper.m_Controls_Num4;
+        /// <summary>
+        /// Provides access to the underlying input action "Controls/Num5".
+        /// </summary>
+        public InputAction @Num5 => m_Wrapper.m_Controls_Num5;
+        /// <summary>
+        /// Provides access to the underlying input action "Controls/Num6".
+        /// </summary>
+        public InputAction @Num6 => m_Wrapper.m_Controls_Num6;
+        /// <summary>
+        /// Provides access to the underlying input action "Controls/Num7".
+        /// </summary>
+        public InputAction @Num7 => m_Wrapper.m_Controls_Num7;
+        /// <summary>
+        /// Provides access to the underlying input action "Controls/Num8".
+        /// </summary>
+        public InputAction @Num8 => m_Wrapper.m_Controls_Num8;
+        /// <summary>
+        /// Provides access to the underlying input action "Controls/Num9".
+        /// </summary>
+        public InputAction @Num9 => m_Wrapper.m_Controls_Num9;
+        /// <summary>
+        /// Provides access to the underlying input action "Controls/Num0".
+        /// </summary>
+        public InputAction @Num0 => m_Wrapper.m_Controls_Num0;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -407,6 +756,45 @@ public partial class @GameplayActions: IInputActionCollection2, IDisposable
             @ExpandInventory.started += instance.OnExpandInventory;
             @ExpandInventory.performed += instance.OnExpandInventory;
             @ExpandInventory.canceled += instance.OnExpandInventory;
+            @Pause.started += instance.OnPause;
+            @Pause.performed += instance.OnPause;
+            @Pause.canceled += instance.OnPause;
+            @MoveRightSlot.started += instance.OnMoveRightSlot;
+            @MoveRightSlot.performed += instance.OnMoveRightSlot;
+            @MoveRightSlot.canceled += instance.OnMoveRightSlot;
+            @MoveLeftSlot.started += instance.OnMoveLeftSlot;
+            @MoveLeftSlot.performed += instance.OnMoveLeftSlot;
+            @MoveLeftSlot.canceled += instance.OnMoveLeftSlot;
+            @Num1.started += instance.OnNum1;
+            @Num1.performed += instance.OnNum1;
+            @Num1.canceled += instance.OnNum1;
+            @Num2.started += instance.OnNum2;
+            @Num2.performed += instance.OnNum2;
+            @Num2.canceled += instance.OnNum2;
+            @Num3.started += instance.OnNum3;
+            @Num3.performed += instance.OnNum3;
+            @Num3.canceled += instance.OnNum3;
+            @Num4.started += instance.OnNum4;
+            @Num4.performed += instance.OnNum4;
+            @Num4.canceled += instance.OnNum4;
+            @Num5.started += instance.OnNum5;
+            @Num5.performed += instance.OnNum5;
+            @Num5.canceled += instance.OnNum5;
+            @Num6.started += instance.OnNum6;
+            @Num6.performed += instance.OnNum6;
+            @Num6.canceled += instance.OnNum6;
+            @Num7.started += instance.OnNum7;
+            @Num7.performed += instance.OnNum7;
+            @Num7.canceled += instance.OnNum7;
+            @Num8.started += instance.OnNum8;
+            @Num8.performed += instance.OnNum8;
+            @Num8.canceled += instance.OnNum8;
+            @Num9.started += instance.OnNum9;
+            @Num9.performed += instance.OnNum9;
+            @Num9.canceled += instance.OnNum9;
+            @Num0.started += instance.OnNum0;
+            @Num0.performed += instance.OnNum0;
+            @Num0.canceled += instance.OnNum0;
         }
 
         /// <summary>
@@ -433,6 +821,45 @@ public partial class @GameplayActions: IInputActionCollection2, IDisposable
             @ExpandInventory.started -= instance.OnExpandInventory;
             @ExpandInventory.performed -= instance.OnExpandInventory;
             @ExpandInventory.canceled -= instance.OnExpandInventory;
+            @Pause.started -= instance.OnPause;
+            @Pause.performed -= instance.OnPause;
+            @Pause.canceled -= instance.OnPause;
+            @MoveRightSlot.started -= instance.OnMoveRightSlot;
+            @MoveRightSlot.performed -= instance.OnMoveRightSlot;
+            @MoveRightSlot.canceled -= instance.OnMoveRightSlot;
+            @MoveLeftSlot.started -= instance.OnMoveLeftSlot;
+            @MoveLeftSlot.performed -= instance.OnMoveLeftSlot;
+            @MoveLeftSlot.canceled -= instance.OnMoveLeftSlot;
+            @Num1.started -= instance.OnNum1;
+            @Num1.performed -= instance.OnNum1;
+            @Num1.canceled -= instance.OnNum1;
+            @Num2.started -= instance.OnNum2;
+            @Num2.performed -= instance.OnNum2;
+            @Num2.canceled -= instance.OnNum2;
+            @Num3.started -= instance.OnNum3;
+            @Num3.performed -= instance.OnNum3;
+            @Num3.canceled -= instance.OnNum3;
+            @Num4.started -= instance.OnNum4;
+            @Num4.performed -= instance.OnNum4;
+            @Num4.canceled -= instance.OnNum4;
+            @Num5.started -= instance.OnNum5;
+            @Num5.performed -= instance.OnNum5;
+            @Num5.canceled -= instance.OnNum5;
+            @Num6.started -= instance.OnNum6;
+            @Num6.performed -= instance.OnNum6;
+            @Num6.canceled -= instance.OnNum6;
+            @Num7.started -= instance.OnNum7;
+            @Num7.performed -= instance.OnNum7;
+            @Num7.canceled -= instance.OnNum7;
+            @Num8.started -= instance.OnNum8;
+            @Num8.performed -= instance.OnNum8;
+            @Num8.canceled -= instance.OnNum8;
+            @Num9.started -= instance.OnNum9;
+            @Num9.performed -= instance.OnNum9;
+            @Num9.canceled -= instance.OnNum9;
+            @Num0.started -= instance.OnNum0;
+            @Num0.performed -= instance.OnNum0;
+            @Num0.canceled -= instance.OnNum0;
         }
 
         /// <summary>
@@ -508,5 +935,96 @@ public partial class @GameplayActions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnExpandInventory(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Pause" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnPause(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "MoveRightSlot" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnMoveRightSlot(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "MoveLeftSlot" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnMoveLeftSlot(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Num1" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnNum1(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Num2" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnNum2(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Num3" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnNum3(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Num4" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnNum4(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Num5" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnNum5(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Num6" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnNum6(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Num7" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnNum7(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Num8" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnNum8(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Num9" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnNum9(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Num0" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnNum0(InputAction.CallbackContext context);
     }
 }

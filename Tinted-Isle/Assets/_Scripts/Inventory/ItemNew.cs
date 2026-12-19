@@ -13,5 +13,7 @@ public class ItemNew : ScriptableObject
 {
     public Sprite Sprite;
     public ItemType Type;
+    public PlantSO PlantSO;
     public bool IsStackable;
+    public int MaxStacks;
 }
