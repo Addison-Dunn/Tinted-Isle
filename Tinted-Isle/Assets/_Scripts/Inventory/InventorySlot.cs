@@ -1,36 +1,43 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class InventorySlot : MonoBehaviour, IPointerClickHandler
+public class InventorySlot : MonoBehaviour, IPointerDownHandler
 {
     public bool IsEmpty => _inventoryItem.IsEmpty;
+    public ItemInfo ItemInfo => _inventoryItem.Info;
 
     [SerializeField] InventoryItem _inventoryItem;
 
     private InventoryManager _inventoryManager => _inventoryItem.InventoryManager;
 
-    public void GiveItem(ItemNew item)
+    public void ItemInSlotWasUsed()
+    {
+        _inventoryItem.RemoveStack();
+    }
+
+    public void GiveItemToThisSlot(ItemInfo item)
     {
         _inventoryItem.AddItem(item);
     }
 
-    /*public void OnDrop(PointerEventData eventData)
+    public void OnPointerDown(PointerEventData eventData)
     {
-        if (IsEmpty)
+        if (!_inventoryManager.IsInventoryOpen)
         {
-            InventoryItem item = eventData.pointerDrag.GetComponent<InventoryItem>();
-            GiveItem(item.TakeItem());
+            _inventoryManager.SetSelectedSlot(this);
+            return;
         }
-    }*/
 
-    public void OnPointerClick(PointerEventData eventData)
-    {
-        if (_inventoryManager.CarriedItem == null)// || _inventoryItem.IsFull)
+        InventoryItem itemBeingGiven = _inventoryManager.CarriedItem;
+        if (itemBeingGiven == null)
         {
             return;
         }
 
-        GiveItem(_inventoryManager.CarriedItem.TakeItem());
-        _inventoryManager.CarriedItem = null;
+        if (IsEmpty || itemBeingGiven == _inventoryItem)
+        {
+            _inventoryItem.AddItem(itemBeingGiven.TakeItem(), itemBeingGiven.Stacks);
+            _inventoryManager.SetCarriedItem(null);
+        }
     }
 }

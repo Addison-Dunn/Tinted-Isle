@@ -37,6 +37,14 @@ public class Plot : MonoBehaviour
     {
         Moisture = (Moisture)Mathf.Clamp((float)Moisture + delta, 0, 4);
     }
+
+    public void PlantCrop(PlantSO plantSO)
+    {
+        HasPlant = true;
+        Plant.gameObject.SetActive(true);
+        Plant.SendToGardenPlot(gameObject, true, this, plantSO);
+    }
+
     private void Awake()
     {
         gameManager = FindFirstObjectByType<GameManager>();
@@ -63,7 +71,6 @@ public class Plot : MonoBehaviour
         gameManager.UpdateGrowth.AddListener(WhenGrowthHappens);
 
         pointAndClick.onClickPush.AddListener(OnClick);
-        pointAndClick.onClickRelease.AddListener(OnClickRelease);
     }
 
     private void OnDisable()
@@ -71,7 +78,6 @@ public class Plot : MonoBehaviour
         gameManager.UpdateGrowth.RemoveListener(WhenGrowthHappens);
 
         pointAndClick.onClickPush.RemoveListener(OnClick);
-        pointAndClick.onClickRelease.RemoveListener(OnClickRelease);
     }
 
     private void Update()
@@ -158,10 +164,6 @@ public class Plot : MonoBehaviour
                 }
             }
         }
-    }
-    void OnClickRelease()
-    {
-
     }
 
     private void UpdateSprite()

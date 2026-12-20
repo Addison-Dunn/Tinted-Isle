@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4680b886782a24f4ea9308ccbf6eaec8, type: 3}
   m_Name: Test Item
   m_EditorClassIdentifier: Assembly-CSharp::ItemNew
+  Name: Test
   Sprite: {fileID: -6977799265050867761, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
   Type: 0
+  PlantSO: {fileID: 11400000, guid: d5348ff2997368142a30d176e43c66ef, type: 2}
   IsStackable: 1
+  MaxStacks: 16
