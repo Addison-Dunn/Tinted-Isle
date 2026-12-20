@@ -11,6 +11,8 @@ public class PlantSO : ScriptableObject
     public Sprite stage3;
     public Sprite stage4;
     [Header("harvest")]
+    public ItemInfo SeedItemInfo;
+    public ItemInfo FlowerItemInfo;
     public GameObject seedItemPrefab;
     public GameObject plantItemPrefab;
     public int maxSeeds;

@@ -3,21 +3,64 @@ using UnityEngine.EventSystems;
 
 public class InventorySlot : MonoBehaviour, IPointerDownHandler
 {
-    public bool IsEmpty => _inventoryItem.IsEmpty;
-    public ItemInfo ItemInfo => _inventoryItem.Info;
+    public bool IsEmpty => Item.IsEmpty;
+    public ItemInfo ItemInfo => Item.Info;
 
-    [SerializeField] InventoryItem _inventoryItem;
+    public InventoryItem Item;
 
-    private InventoryManager _inventoryManager => _inventoryItem.InventoryManager;
+    private InventoryManager _inventoryManager => Item.InventoryManager;
 
-    public void ItemInSlotWasUsed()
+    public void ReserveItemSpace(int stacksToReserve, string reservedItemName = "")
     {
-        _inventoryItem.RemoveStack();
+        Item.ReservedStacks += stacksToReserve;
+        Item.ReservedItemName = reservedItemName;
+    }
+
+    public bool CanItemBeAdded(InventoryItem itemToAdd)
+    {
+        if (!IsEmpty)
+        {
+            if (itemToAdd.Info.ID == Item.Info.ID && Item.Info.IsStackable)
+            {
+                int difference = (itemToAdd.Stacks + Item.Stacks + Item.ReservedStacks) - ItemInfo.MaxStacks;
+                bool canStack = difference <= 0;
+                return canStack;
+            }
+            return false;
+        }
+
+        if (Item.ReservedItemName == "")
+        {
+            return true;
+        }
+        if (itemToAdd.Info.ID == Item.ReservedItemName)
+        {
+            return true;
+        }
+        return false;
+    }
+
+    public void ItemWasUsed()
+    {
+        Item.ItemWasUsed();
     }
 
     public void GiveItemToThisSlot(ItemInfo item)
     {
-        _inventoryItem.AddItem(item);
+        Item.AddItem(item);
+    }
+
+    public void GiveItemToThisSlot(InventoryItem item)
+    {
+        if (IsEmpty)
+        {
+            Item.AddItem(item.Info, item.Stacks);
+        }
+        else if (CanItemBeAdded(item))
+        {
+            Item.AddStack(item.Stacks);
+            item.TakeItem();
+        }
     }
 
     public void OnPointerDown(PointerEventData eventData)
@@ -29,15 +72,37 @@ public class InventorySlot : MonoBehaviour, IPointerDownHandler
         }
 
         InventoryItem itemBeingGiven = _inventoryManager.CarriedItem;
-        if (itemBeingGiven == null)
+        if (itemBeingGiven.IsEmpty)
         {
             return;
         }
 
-        if (IsEmpty || itemBeingGiven == _inventoryItem)
+        if (eventData.button == PointerEventData.InputButton.Left)
         {
-            _inventoryItem.AddItem(itemBeingGiven.TakeItem(), itemBeingGiven.Stacks);
-            _inventoryManager.SetCarriedItem(null);
+            LeftCLicking(itemBeingGiven);
+        }
+        else if (eventData.button == PointerEventData.InputButton.Right)
+        {
+            RightClicking(itemBeingGiven);
+        }
+    }
+
+    private void LeftCLicking(InventoryItem itemBeingGiven)
+    {
+        int stacks = itemBeingGiven.Stacks;
+        Item.AddItem(itemBeingGiven.TakeItem(), stacks);
+    }
+
+    private void RightClicking(InventoryItem itemBeingGiven)
+    {
+        if (itemBeingGiven.Info.IsStackable && itemBeingGiven.Stacks > 1)
+        {
+            Item.AddItem(itemBeingGiven.Info);
+            itemBeingGiven.RemoveStack();
+        }
+        else
+        {
+            Item.AddItem(itemBeingGiven.TakeItem());
         }
     }
 }

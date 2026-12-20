@@ -16,6 +16,8 @@ MonoBehaviour:
   stage2: {fileID: 3921348027233671552, guid: 2c087d0db0fcbf447afd38c9742eb9f6, type: 3}
   stage3: {fileID: 3087931288242352081, guid: 2c087d0db0fcbf447afd38c9742eb9f6, type: 3}
   stage4: {fileID: -6254140609256255877, guid: 2c087d0db0fcbf447afd38c9742eb9f6, type: 3}
+  SeedItemInfo: {fileID: 11400000, guid: 4215a74cd8774414b84ba4e95b5b66a3, type: 2}
+  FlowerItemInfo: {fileID: 11400000, guid: 7711ed73feaa609468fa5fc8ab650874, type: 2}
   seedItemPrefab: {fileID: 4628318574684927228, guid: 8c52a407bc0e80548989a4aba2e3f9af, type: 3}
   plantItemPrefab: {fileID: 4628318574684927228, guid: 0667f18b0e244ac41884d86b58f979d4, type: 3}
   maxSeeds: 0
@@ -47,6 +49,7 @@ MonoBehaviour:
       filterForCrops: 0
       filterForColor: 0
       sameColorAsSource: 0
+      _everyColorOtherThanSource: 0
       _colorsToFilterFor: 
       filterForTier: 0
       tierToFilterFor: 0
@@ -85,6 +88,7 @@ MonoBehaviour:
       filterForCrops: 0
       filterForColor: 0
       sameColorAsSource: 0
+      _everyColorOtherThanSource: 0
       _colorsToFilterFor: 
       filterForTier: 0
       tierToFilterFor: 0

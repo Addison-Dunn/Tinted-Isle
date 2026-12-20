@@ -1,9 +1,12 @@
 using System;
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using UnityEngine.UIElements.Experimental;
+using Random = UnityEngine.Random;
 
 public class InventoryItem : MonoBehaviour, IPointerDownHandler
 {
@@ -13,6 +16,8 @@ public class InventoryItem : MonoBehaviour, IPointerDownHandler
     public bool IsEmpty => Info == null;
     public bool IsFull => !Info.IsStackable || _stacks >= Info.MaxStacks;
     public int Stacks => _stacks;
+    public int ReservedStacks; // when an item is dropped, it'll reserve stacks during the pickup animation
+    public string ReservedItemName;
     [NonSerialized] public InventoryManager InventoryManager;
 
     [SerializeField] int _stacks;
@@ -21,7 +26,6 @@ public class InventoryItem : MonoBehaviour, IPointerDownHandler
     private InputAction _pointerPos;
 
     private Transform _originalParent;
-    private InventorySlot _slot;
     
     private void Start()
     {
@@ -31,12 +35,20 @@ public class InventoryItem : MonoBehaviour, IPointerDownHandler
         InventoryManager = FindAnyObjectByType<InventoryManager>();
 
         _originalParent = transform.parent;
-        _slot = _originalParent.GetComponent<InventorySlot>();
 
         if (!IsEmpty)
         {
             AddItem(Info, Mathf.Max(_stacks, 1));
         }
+    }
+
+    public void ItemWasUsed()
+    {
+        if (Info.IsStackable)
+        {
+            RemoveStack();
+        }
+        // Add something later if we have items that use durability/some other system
     }
 
     public void RemoveStack(int removeStackCount = 1)
@@ -71,17 +83,12 @@ public class InventoryItem : MonoBehaviour, IPointerDownHandler
         ItemInfo removedItem = Info;
         Info = null;
 
-        _image.raycastTarget = true;
         _image.gameObject.SetActive(false);
 
         transform.SetParent(_originalParent);
 
         _textObj.text = "";
-
-        if (InventoryManager.CarriedItem == this)
-        {
-            InventoryManager.SetCarriedItem(null);
-        }
+        _stacks = 0;
 
         return removedItem;
     }
@@ -94,43 +101,59 @@ public class InventoryItem : MonoBehaviour, IPointerDownHandler
             return;
         }
 
+        InventoryItem itemBeingGiven = InventoryManager.CarriedItem;
         if (eventData.button == PointerEventData.InputButton.Left)
         {
-            LeftClicking();
+            LeftClicking(itemBeingGiven);
         }
         else if (eventData.button == PointerEventData.InputButton.Right)
         {
-            RightClicking();
+            RightClicking(itemBeingGiven);
         }
     }
 
-    private void LeftClicking()
+    private void LeftClicking(InventoryItem itemBeingGiven)
     {
-        if (InventoryManager.CarriedItem == null) // Make this the carried item
+        if (InventoryManager.CarriedItem.IsEmpty) // Make this the carried item
         {
-            _image.raycastTarget = false;
-            InventoryManager.SetCarriedItem(this);
+            InventoryManager.SetCarriedItem(this, _stacks);
+            TakeItem();
             return;
         }
 
-        InventoryItem itemBeingGiven = InventoryManager.CarriedItem;
-        if (itemBeingGiven.Info.Name == Info.Name && Info.IsStackable)
+        if (itemBeingGiven.Info.ID == Info.ID && Info.IsStackable)
         {
             Stacking(itemBeingGiven);
         }
-        else if (itemBeingGiven.Info.Name != Info.Name || !Info.IsStackable)
+        else if (itemBeingGiven.Info.ID != Info.ID || !Info.IsStackable)
         {
             Swapping(itemBeingGiven);
         }
     }
 
-    private void RightClicking()
+    private void RightClicking(InventoryItem itemBeingGiven)
     {
-        if (InventoryManager.CarriedItem == null)
+        if (InventoryManager.CarriedItem.IsEmpty)
         {
-            _image.raycastTarget = false;
-            InventoryManager.SetCarriedItem(this);
-            return;
+            if (!Info.IsStackable || Stacks == 1)
+            {
+                InventoryManager.SetCarriedItem(this, _stacks);
+                TakeItem();
+            }
+            else
+            {
+                int halfStacks = Stacks / 2;
+                InventoryManager.SetCarriedItem(this, halfStacks);
+                RemoveStack(halfStacks);
+            }
+        }
+        else if (itemBeingGiven.Info.ID == Info.ID)
+        {
+            if (itemBeingGiven.Info.IsStackable && !IsFull)
+            {
+                AddStack();
+                itemBeingGiven.RemoveStack();
+            }
         }
     }
 
@@ -169,5 +192,94 @@ public class InventoryItem : MonoBehaviour, IPointerDownHandler
             itemCountText = _stacks.ToString();
         }
         _textObj.text = itemCountText;
+    }
+
+
+    // ANIMATIONS
+
+    public IEnumerator DropItem(float magnitude, float duration)
+    {
+        Vector2 startPos = transform.position;
+        Vector2 endPos = startPos + Random.insideUnitCircle * magnitude;
+
+        float elapsed = 0;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            float t = elapsed / duration;
+            t = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f).Evaluate(t);
+
+            transform.position = Vector2.Lerp(startPos, endPos, t);
+            yield return null;
+        }
+        transform.position = endPos;
+        yield return new WaitForSeconds(0.2f);
+
+        if (InventoryManager.Instance.CanItemFitIntoInventory(this, out InventorySlot targetSlot))
+        {
+            targetSlot.ReserveItemSpace(_stacks, Info.ID);
+            StartCoroutine(SendToContainerLerped(targetSlot, 0.5f));
+        }
+    }
+
+    public IEnumerator SendToContainerLerped(InventorySlot targetSlot, float duration)
+    {
+        transform.position = new Vector3(transform.position.x, transform.position.y, -3);
+        Vector3 startPos = transform.position;
+        Vector3 endPos = targetSlot.transform.position;
+
+        InventoryManager inventory = InventoryManager.Instance;
+
+        bool sendingToHotbarSlot = inventory.IsSlotAHotbarSlot(targetSlot);
+        if (!inventory.IsInventoryOpen && !sendingToHotbarSlot)
+        {
+            endPos = inventory.SendToHiddenInventoryPos;
+        }
+        startPos.z = -2.25f;
+        endPos.z = -2.25f;
+
+        float elapsed = 0;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            float t = elapsed / duration;
+            t = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f).Evaluate(t);
+
+            transform.position = Vector3.Lerp(startPos, endPos, t);
+            yield return null;
+        }
+        transform.position = endPos;
+
+        targetSlot.ReserveItemSpace(-_stacks);
+        targetSlot.GiveItemToThisSlot(this);
+
+        yield return StartCoroutine(SendItemToInventoryEffect(gameObject, 0.3f, sendingToHotbarSlot));
+    }
+
+    public IEnumerator SendItemToInventoryEffect(GameObject targetItem, float duration, bool targetIsHotbar)
+    {
+        float elapsed = 0;
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            float t = elapsed / duration;
+            float scale;
+            if (!InventoryManager.Instance.IsInventoryOpen && !targetIsHotbar)
+            {
+                scale = Library.Instance.itemShrink.Evaluate(t);
+            }
+            else
+            {
+                scale = Library.Instance.itemBounce.Evaluate(t);
+            }
+            targetItem.transform.localScale = new Vector3(scale, scale, scale);
+            yield return null;
+        }
+
+        targetItem.transform.localScale = new Vector3(1, 1, 1);
+
+        Destroy(gameObject);
     }
 }

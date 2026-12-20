@@ -122,19 +122,23 @@ public class Plant : MonoBehaviour
             //drop flowers
             for (int i = 0; i < flowersAmount; i++)
             {
-                GameObject droppedFlower = Instantiate(PlantSO.plantItemPrefab, transform.position, Quaternion.identity);
+                InventoryManager.Instance.DropItemForPickup(PlantSO.FlowerItemInfo, transform.position);
+
+                /*GameObject droppedFlower = Instantiate(PlantSO.plantItemPrefab, transform.position, Quaternion.identity);
                 Item item = droppedFlower.GetComponent<Item>();
                 item.droppedItem = true;
-                item.StartCoroutine(item.DropItem(1, 0.2f));
+                item.StartCoroutine(item.DropItem(1, 0.2f));*/
             }
 
             //drop seeds
             for (int i = 0; i < seedsAmount; i++)
             {
-                GameObject droppedSeed = Instantiate(PlantSO.seedItemPrefab, transform.position, Quaternion.identity);
+                InventoryManager.Instance.DropItemForPickup(PlantSO.SeedItemInfo, transform.position);
+
+                /*GameObject droppedSeed = Instantiate(PlantSO.seedItemPrefab, transform.position, Quaternion.identity);
                 Item item = droppedSeed.GetComponent<Item>();
                 item.droppedItem = true;
-                item.StartCoroutine(item.DropItem(1, 0.2f));
+                item.StartCoroutine(item.DropItem(1, 0.2f));*/
             }
         }
         NullPlot();

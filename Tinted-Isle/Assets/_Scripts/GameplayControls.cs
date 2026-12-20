@@ -47,6 +47,7 @@ public class GameplayControls : MonoBehaviour
                     HandleUsingSeedItem(itemInUse, plot);
                     break;
                 case ItemType.Tool:
+                    HandleUsingTool(itemInUse, plot);
                     break;
                 case ItemType.Flower:
                     break;
@@ -56,17 +57,24 @@ public class GameplayControls : MonoBehaviour
         }
     }
 
+    private void HandleUsingTool(ItemInfo item, Plot plot)
+    {
+        if (item.ID == "Shears")
+        {
+            if (plot.HasPlant)
+            {
+                plot.HarvestCrop();
+                _inventoryManager.SelectedSlotWasUsed();
+            }
+        }
+    }
+
     private void HandleUsingSeedItem(ItemInfo item, Plot plot)
     {
         if (!plot.HasPlant)
         {
             plot.PlantCrop(item.PlantSO);
-            UsedItemInSelectedSlot();
+            _inventoryManager.SelectedSlotWasUsed();
         }
-    }
-
-    private void UsedItemInSelectedSlot()
-    {
-        _inventoryManager.SelectedSlot.ItemInSlotWasUsed();
     }
 }

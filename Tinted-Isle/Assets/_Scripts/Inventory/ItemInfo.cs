@@ -11,7 +11,7 @@ public enum ItemType
 [CreateAssetMenu(menuName = "Item")]
 public class ItemInfo : ScriptableObject
 {
-    public string Name;
+    public string ID;
     public Sprite Sprite;
     public ItemType Type;
     public PlantSO PlantSO;

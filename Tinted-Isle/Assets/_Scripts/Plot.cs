@@ -45,6 +45,13 @@ public class Plot : MonoBehaviour
         Plant.SendToGardenPlot(gameObject, true, this, plantSO);
     }
 
+    public void HarvestCrop()
+    {
+        HasPlant = false;
+        Plant.Harvest();
+        Plant.gameObject.SetActive(false);
+    }
+
     private void Awake()
     {
         gameManager = FindFirstObjectByType<GameManager>();

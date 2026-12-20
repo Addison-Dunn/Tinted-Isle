@@ -1,15 +1,23 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using static UnityEditor.Progress;
 
 public class InventoryManager : MonoBehaviour
 {
+    public static InventoryManager Instance;
+
     public InventoryItem CarriedItem;
     public bool IsInventoryOpen; // ExpandInventoryControls is responsible for setting this
     public InventorySlot SelectedSlot => _allSlots[_selectedSlot];
+    public Vector3 SendToHiddenInventoryPos => _expandInventoryButtonTransform.position;
 
     [SerializeField] InventorySlot[] _allSlots;
     [SerializeField] Transform _carryItemTransform;
     [SerializeField] Transform _hotbarSelectionTransform;
+    [SerializeField] Vector2 _carriedItemOffset;
+    [SerializeField] GameObject _inventoryItemPrefab;
+    [SerializeField] Transform _expandInventoryButtonTransform;
+    [SerializeField] Transform _droppedItemContainer;
 
     #region binds
     private InputAction _pointerPos;
@@ -30,6 +38,28 @@ public class InventoryManager : MonoBehaviour
     #endregion
 
     private int _selectedSlot;
+
+    public bool IsSlotAHotbarSlot(InventorySlot slot)
+    {
+        for (int i = 0; i < 10; i++)
+        {
+            if (slot == _allSlots[i])
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public void DropItemForPickup(ItemInfo itemInfo, Vector3 spawnPosition)
+    {
+        spawnPosition = Camera.main.WorldToScreenPoint(spawnPosition);
+        GameObject droppedObject = Instantiate(_inventoryItemPrefab, spawnPosition, Quaternion.identity, _droppedItemContainer);
+
+        InventoryItem droppedItem = droppedObject.GetComponent<InventoryItem>();
+        droppedItem.AddItem(itemInfo);
+        droppedItem.StartCoroutine(droppedItem.DropItem(1, 0.2f));
+    }
 
     public void SetSelectedSlot(int slotNum)
     {
@@ -52,27 +82,64 @@ public class InventoryManager : MonoBehaviour
         }
     }
 
-    public void SetCarriedItem(InventoryItem item)
+    public void SetCarriedItem(InventoryItem item, int stacks)
     {
-        CarriedItem = item;
-        if (item != null)
+        if (item == null)
         {
-            item.transform.SetParent(_carryItemTransform);
+            CarriedItem.TakeItem();
+            return;
         }
+        CarriedItem.AddItem(item.Info, stacks);
     }
 
-    public bool AddToInventory(ItemInfo itemInfo)
+    public void SelectedSlotWasUsed()
+    {
+        SelectedSlot.ItemWasUsed();
+    }
+
+    public bool CanItemFitIntoInventory(InventoryItem item, out InventorySlot slotToSendItemTo)
+    {
+        slotToSendItemTo = null;
+        for (int i = 0; i < _allSlots.Length; i++)
+        {
+            InventorySlot slot = _allSlots[i];
+            if (slot.CanItemBeAdded(item))
+            {
+                slotToSendItemTo = slot;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public bool AddToInventory(InventoryItem item)
     {
         for (int i = 0; i < _allSlots.Length; i++)
         {
             InventorySlot slot = _allSlots[i];
             if (slot.IsEmpty)
             {
-                AddNewItem(itemInfo, slot);
+                slot.GiveItemToThisSlot(item);
+                return true;
+            }
+            else if (slot.CanItemBeAdded(item))
+            {
                 return true;
             }
         }
         return false;
+    }
+
+    private void Awake()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else if (Instance != this)
+        {
+            Destroy(this);
+        }
     }
 
     private void Start()
@@ -117,16 +184,11 @@ public class InventoryManager : MonoBehaviour
 
     private void HandleCarriedItem()
     {
-        if (CarriedItem == null)
+        if (CarriedItem.IsEmpty)
         {
             return;
         }
 
-        CarriedItem.transform.position = _pointerPos.ReadValue<Vector2>();
-    }
-
-    private void AddNewItem(ItemInfo itemInfo, InventorySlot slot)
-    {
-        slot.GiveItemToThisSlot(itemInfo);
+        CarriedItem.transform.position = _pointerPos.ReadValue<Vector2>() + _carriedItemOffset;
     }
 }
