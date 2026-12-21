@@ -12,21 +12,138 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 896cc38ce3062ab4ba6729a3054589e8, type: 3}
   m_Name: GTier1
   m_EditorClassIdentifier: Assembly-CSharp::PlantSO
-  seed: {fileID: -7155205528536916930, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
-  stage1: {fileID: -854724729293753505, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
-  stage2: {fileID: 1382702579413758816, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
-  stage3: {fileID: 3771794143540122796, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
-  stage4: {fileID: -3293256711928181663, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
-  flower: {fileID: 2033892117, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
-  seedItemPrefab: {fileID: 4628318574684927228, guid: 921a28dc47263f24f85b5acb6bd081aa, type: 3}
-  plantItemPrefab: {fileID: 4628318574684927228, guid: eb9b8d85cd2a5c14f99c003c5a9d2443, type: 3}
-  maxSeeds: 0
-  maxFlowers: 0
+  Seed: {fileID: -7155205528536916930, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  Stage1: {fileID: -854724729293753505, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  Stage2: {fileID: 1382702579413758816, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  Stage3: {fileID: 3771794143540122796, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  Stage4: {fileID: -3293256711928181663, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  Flower: {fileID: 2033892117, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  SeedItemInfo: {fileID: 11400000, guid: c18d32d59a8aa6d4d9c55db76c962519, type: 2}
+  FlowerItemInfo: {fileID: 11400000, guid: 638b51b1340cac0408651a1d1c44c946, type: 2}
+  MaxSeeds: 0
+  MaxFlowers: 0
   Colors: 03000000
   MaxGrowth: 2
   Growth: 0.5
-  Value: 0
-  Tier: 0
+  Value: 2
+  Tier: 1
   CapMaxMoves: 0
   MaxMoves: 3
-  EffectList: []
+  EffectList:
+  - Name: Green -growth
+    CanStack: 1
+    BaseRange: 0
+    Shape:
+      shapes:
+      - Type: 5
+        Offset: {x: 0, y: 0}
+        Direction: {x: 0, y: 0}
+        Steps: 1
+        Radius: 0
+      shapeMasks: []
+      filterForCrops: 1
+      filterForColor: 0
+      sameColorAsSource: 0
+      _everyColorOtherThanSource: 0
+      _colorsToFilterFor: 
+      filterForTier: 0
+      tierToFilterFor: 0
+      randomInShape: 0
+      howManyRandom: 0
+    Condition:
+      Type: 0
+      validColors: 
+      validMoisture: 0
+      chance: 0
+      validGrowth: 0
+      validGrowthOrHigher: 0
+    Action:
+      Type: 0
+      GrowthChange: -0.4
+      MoistureChange: 0
+      ValueChange: 0
+      StageChange: 0
+      MoveLimit: 0
+      GeodeLifespan: 0
+      OvergrowthLifespan: 0
+    Activation: 0
+    CanApplyToPreviouslyAffected: 0
+    RemoveOutOfRange: 1
+  - Name: Green +value
+    CanStack: 1
+    BaseRange: 0
+    Shape:
+      shapes:
+      - Type: 5
+        Offset: {x: 0, y: 0}
+        Direction: {x: 0, y: 0}
+        Steps: 1
+        Radius: 0
+      shapeMasks: []
+      filterForCrops: 1
+      filterForColor: 0
+      sameColorAsSource: 0
+      _everyColorOtherThanSource: 0
+      _colorsToFilterFor: 
+      filterForTier: 0
+      tierToFilterFor: 0
+      randomInShape: 0
+      howManyRandom: 0
+    Condition:
+      Type: 0
+      validColors: 
+      validMoisture: 0
+      chance: 0
+      validGrowth: 0
+      validGrowthOrHigher: 0
+    Action:
+      Type: 2
+      GrowthChange: -0.4
+      MoistureChange: 0
+      ValueChange: 4
+      StageChange: 0
+      MoveLimit: 0
+      GeodeLifespan: 0
+      OvergrowthLifespan: 0
+    Activation: 0
+    CanApplyToPreviouslyAffected: 0
+    RemoveOutOfRange: 1
+  - Name: Spread
+    CanStack: 0
+    BaseRange: 0
+    Shape:
+      shapes:
+      - Type: 5
+        Offset: {x: 0, y: 0}
+        Direction: {x: 0, y: 0}
+        Steps: 1
+        Radius: 0
+      shapeMasks: []
+      filterForCrops: 1
+      filterForColor: 1
+      sameColorAsSource: 0
+      _everyColorOtherThanSource: 1
+      _colorsToFilterFor: 
+      filterForTier: 1
+      tierToFilterFor: 1
+      randomInShape: 1
+      howManyRandom: 1
+    Condition:
+      Type: 3
+      validColors: 
+      validMoisture: 0
+      chance: 1
+      validGrowth: 0
+      validGrowthOrHigher: 0
+    Action:
+      Type: 3
+      GrowthChange: -0.4
+      MoistureChange: 0
+      ValueChange: 4
+      StageChange: 0
+      MoveLimit: 0
+      GeodeLifespan: 0
+      OvergrowthLifespan: 0
+    Activation: 2
+    CanApplyToPreviouslyAffected: 1
+    RemoveOutOfRange: 0

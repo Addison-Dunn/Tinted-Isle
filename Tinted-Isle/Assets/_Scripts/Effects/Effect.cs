@@ -11,19 +11,19 @@ public class Effect : MonoBehaviour
 
     private EffectDefinition effectDefinition;
     private EffectAction action;
-    private Plot plot;
-    private Plot _effectOriginPlot;
+    private Plot _plot;
+    private Plot _originPlot;
 
     private bool applied;
     [SerializeField][ReadOnly] int stackCount;
 
-    public void Initialize(EffectDefinition definition, Plot plot, Plot effectOriginPlot)
+    public void Initialize(EffectDefinition definition, Plot plot, Plot originPlot)
     {
         action = definition.Action;
         effectName = definition.Name;
-        this.plot = plot;
-        _effectOriginPlot = effectOriginPlot;
+        _plot = plot;
         effectDefinition = definition;
+        _originPlot = originPlot;
 
         stackCount = 1;
     }
@@ -54,13 +54,13 @@ public class Effect : MonoBehaviour
             case ActionType.Growth:
                 if (!applied)
                 {
-                    Growth(plot, action.GrowthChange);
+                    Growth(_plot, action.GrowthChange);
                 }
                 break;
             case ActionType.Moisture:
                 if (!applied)
                 {
-                    Moisture(plot, action.MoistureChange);
+                    Moisture(_plot, action.MoistureChange);
                 }
                 break;
             case ActionType.Value:
@@ -70,7 +70,7 @@ public class Effect : MonoBehaviour
                 }
                 break;
             case ActionType.Spread:
-                Spread(plot);
+                Spread(_plot);
                 break;
             case ActionType.Stage:
                 break;
@@ -92,7 +92,7 @@ public class Effect : MonoBehaviour
             case ActionType.Growth:
                 if (applied)
                 {
-                    Growth(plot, -action.GrowthChange);
+                    Growth(_plot, -action.GrowthChange);
                 }
                 break;
             case ActionType.Value:
@@ -134,12 +134,16 @@ public class Effect : MonoBehaviour
 
     private void Spread(Plot plot)
     {
-
+        if (TryGetPlant(plot, out Plant plant))
+        {
+            plant.GiveNewSOWithoutResettingValues(_originPlot.Plant.PlantSO);
+            Destroy(this);
+        }
     }
 
     private bool TryGetPlant(Plot plot, out Plant plant)
     {
         plant = plot.Plant;
-        return plant != null;
+        return plot.HasPlant;
     }
 }

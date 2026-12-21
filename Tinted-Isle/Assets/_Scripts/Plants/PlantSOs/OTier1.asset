@@ -12,16 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 896cc38ce3062ab4ba6729a3054589e8, type: 3}
   m_Name: OTier1
   m_EditorClassIdentifier: Assembly-CSharp::PlantSO
-  seed: {fileID: -6977799265050867761, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
-  stage1: {fileID: -5840972274582744104, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
-  stage2: {fileID: 3442116038242085032, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
-  stage3: {fileID: 8635903978712429406, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
-  stage4: {fileID: 6612842843856697754, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
-  flower: {fileID: 1021054703, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
-  seedItemPrefab: {fileID: 4628318574684927228, guid: 921a28dc47263f24f85b5acb6bd081aa, type: 3}
-  plantItemPrefab: {fileID: 4628318574684927228, guid: eb9b8d85cd2a5c14f99c003c5a9d2443, type: 3}
-  maxSeeds: 0
-  maxFlowers: 0
+  Seed: {fileID: -6977799265050867761, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  Stage1: {fileID: -5840972274582744104, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  Stage2: {fileID: 3442116038242085032, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  Stage3: {fileID: 8635903978712429406, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  Stage4: {fileID: 6612842843856697754, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  Flower: {fileID: 1021054703, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  SeedItemInfo: {fileID: 11400000, guid: 4215a74cd8774414b84ba4e95b5b66a3, type: 2}
+  FlowerItemInfo: {fileID: 11400000, guid: 7711ed73feaa609468fa5fc8ab650874, type: 2}
+  MaxSeeds: 0
+  MaxFlowers: 0
   Colors: 01000000
   MaxGrowth: 2
   Growth: 0.5
@@ -47,6 +47,10 @@ MonoBehaviour:
         Radius: 0
       shapeMasks: []
       filterForCrops: 0
+      filterForColor: 0
+      sameColorAsSource: 0
+      _everyColorOtherThanSource: 0
+      _colorsToFilterFor: 
       filterForTier: 0
       tierToFilterFor: 0
       randomInShape: 0
@@ -82,6 +86,10 @@ MonoBehaviour:
         Radius: 0
       shapeMasks: []
       filterForCrops: 0
+      filterForColor: 0
+      sameColorAsSource: 0
+      _everyColorOtherThanSource: 0
+      _colorsToFilterFor: 
       filterForTier: 0
       tierToFilterFor: 0
       randomInShape: 0
@@ -104,4 +112,4 @@ MonoBehaviour:
       OvergrowthLifespan: 0
     Activation: 0
     CanApplyToPreviouslyAffected: 0
-    RemoveOutOfRange: 0
+    RemoveOutOfRange: 1

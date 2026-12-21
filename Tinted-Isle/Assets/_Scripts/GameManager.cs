@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.Events;
-using System.Collections.Generic;
 public class GameManager : MonoBehaviour
 {
     [HideInInspector]public UnityEvent UpdateGrowth;
@@ -18,29 +17,9 @@ public class GameManager : MonoBehaviour
     public float growthTickRate;
     public float elapsedTime;
 
-    [Header("Inventory")]
-    public List<Transform> rows = new List<Transform>();
-    public List<HotbarSlot> slots = new List<HotbarSlot>();
-
     [Header("Garden")]
     public Transform gardenParent;
-    
-    [Header("Mouse pos GO")]
-    public GameObject mousePosGO;
 
-    private void Awake()
-    {
-        Cursor.visible = false;
-        
-        foreach (Transform row in rows)
-        {
-            HotbarSlot[] childSlots = row.GetComponentsInChildren<HotbarSlot>();
-            foreach (HotbarSlot hotbarSlot in childSlots)
-            {
-                slots.Add(hotbarSlot);
-            }
-        }
-    }
     private void Start()
     {
         if (startDayOnAwake)
@@ -62,12 +41,6 @@ public class GameManager : MonoBehaviour
                 DayStart();
             }
         }
-
-        //if(elapsedTime >= growthTickRate)
-        //{
-        //    elapsedTime = 0;
-        //    updateGrowth?.Invoke();
-        //}
     }
     void DayStart()
     {

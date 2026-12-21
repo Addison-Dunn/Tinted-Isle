@@ -12,16 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 896cc38ce3062ab4ba6729a3054589e8, type: 3}
   m_Name: YTier1
   m_EditorClassIdentifier: Assembly-CSharp::PlantSO
-  seed: {fileID: 2469693042209497120, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
-  stage1: {fileID: 3365857472248335254, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
-  stage2: {fileID: 2818887975088091370, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
-  stage3: {fileID: -5981771769347585550, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
-  stage4: {fileID: -4623013704069786145, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
-  flower: {fileID: -1574800092, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
-  seedItemPrefab: {fileID: 4628318574684927228, guid: 921a28dc47263f24f85b5acb6bd081aa, type: 3}
-  plantItemPrefab: {fileID: 4628318574684927228, guid: eb9b8d85cd2a5c14f99c003c5a9d2443, type: 3}
-  maxSeeds: 0
-  maxFlowers: 0
+  Seed: {fileID: 2469693042209497120, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  Stage1: {fileID: 3365857472248335254, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  Stage2: {fileID: 2818887975088091370, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  Stage3: {fileID: -5981771769347585550, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  Stage4: {fileID: -4623013704069786145, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  Flower: {fileID: -1574800092, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  SeedItemInfo: {fileID: 11400000, guid: ad5e7427e4add704ebadc801cb04fd0d, type: 2}
+  FlowerItemInfo: {fileID: 11400000, guid: cfe495cd63147414cb099738cbd3db07, type: 2}
+  MaxSeeds: 0
+  MaxFlowers: 0
   Colors: 02000000
   MaxGrowth: 2
   Growth: 0.5
@@ -42,6 +42,10 @@ MonoBehaviour:
         Radius: 0
       shapeMasks: []
       filterForCrops: 0
+      filterForColor: 0
+      sameColorAsSource: 0
+      _everyColorOtherThanSource: 0
+      _colorsToFilterFor: 
       filterForTier: 0
       tierToFilterFor: 0
       randomInShape: 1
