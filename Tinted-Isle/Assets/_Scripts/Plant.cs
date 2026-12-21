@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using static UnityEditor.Progress;
 
 public enum PlantColor
 {
@@ -114,12 +115,28 @@ public class Plant : MonoBehaviour
 
             for (int i = 0; i < flowersAmount; i++)
             {
-                InventoryManager.Instance.DropItemForPickup(PlantSO.FlowerItemInfo, transform.position);
+                ItemInfo item = ScriptableObject.CreateInstance<ItemInfo>();
+                item.PlantSO = PlantSO;
+                item.ID = "Flower_" + PlantSO.name;
+                item.Type = ItemType.Flower;
+                item.AddedValue = valueAdd;
+                item.Sprite = PlantSO.Flower;
+                item.IsStackable = true;
+                item.MaxStacks = 8;
+                InventoryManager.Instance.DropItemForPickup(item, transform.position);
             }
 
             for (int i = 0; i < seedsAmount; i++)
             {
-                InventoryManager.Instance.DropItemForPickup(PlantSO.SeedItemInfo, transform.position);
+                ItemInfo item = ScriptableObject.CreateInstance<ItemInfo>();
+                item.PlantSO = PlantSO;
+                item.ID = "Seed_" + PlantSO.name;
+                item.Type = ItemType.Seed;
+                item.AddedValue = valueAdd;
+                item.Sprite = PlantSO.Seed;
+                item.IsStackable = true;
+                item.MaxStacks = 16;
+                InventoryManager.Instance.DropItemForPickup(item, transform.position);
             }
         }
         NullPlot();

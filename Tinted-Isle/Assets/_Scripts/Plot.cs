@@ -65,6 +65,7 @@ public class Plot : MonoBehaviour
             }
         }
         FindFirstObjectByType<GameManager>().UpdateGrowth.AddListener(WhenGrowthHappens);
+        UpdateSprite();
     }
 
     private void WhenGrowthHappens()
