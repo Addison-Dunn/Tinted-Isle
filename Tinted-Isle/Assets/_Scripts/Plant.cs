@@ -221,8 +221,8 @@ public class Plant : MonoBehaviour
 
     private void LoadSOBaseStats()
     {
-        maxSeeds = PlantSO.maxSeeds;
-        maxFlowers = PlantSO.maxFlowers;
+        maxSeeds = PlantSO.MaxSeeds;
+        maxFlowers = PlantSO.MaxFlowers;
         Colors = PlantSO.Colors;
         MaxGrowth = PlantSO.MaxGrowth;
         Growth = PlantSO.Growth;
@@ -245,10 +245,10 @@ public class Plant : MonoBehaviour
     {
         spriteRenderer.sprite = Stage switch
         {
-            2 => PlantSO.stage2,
-            3 => PlantSO.stage3,
-            4 => PlantSO.stage4,
-            _ => PlantSO.stage1
+            2 => PlantSO.Stage2,
+            3 => PlantSO.Stage3,
+            4 => PlantSO.Stage4,
+            _ => PlantSO.Stage1
         };
     }
 }

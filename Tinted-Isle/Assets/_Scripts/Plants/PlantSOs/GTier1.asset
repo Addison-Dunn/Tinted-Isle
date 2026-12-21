@@ -12,15 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 896cc38ce3062ab4ba6729a3054589e8, type: 3}
   m_Name: GTier1
   m_EditorClassIdentifier: Assembly-CSharp::PlantSO
-  stage1: {fileID: -3444520378966938331, guid: 2c087d0db0fcbf447afd38c9742eb9f6, type: 3}
-  stage2: {fileID: 2524102033711708762, guid: 2c087d0db0fcbf447afd38c9742eb9f6, type: 3}
-  stage3: {fileID: 6851646432024030172, guid: 2c087d0db0fcbf447afd38c9742eb9f6, type: 3}
-  stage4: {fileID: -3581864312126171682, guid: 2c087d0db0fcbf447afd38c9742eb9f6, type: 3}
-  seedItemPrefab: {fileID: 4628318574684927228, guid: 7faa240525ba37b45a3ce87b28f8a775, type: 3}
-  plantItemPrefab: {fileID: 4628318574684927228, guid: 7f571c8efbf078346a149de9fab17e79, type: 3}
-  maxSeeds: 0
-  maxFlowers: 0
-  Colors: 
+  Stage1: {fileID: -854724729293753505, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  Stage2: {fileID: 1382702579413758816, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  Stage3: {fileID: 3771794143540122796, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  Stage4: {fileID: -3293256711928181663, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  SeedItemInfo: {fileID: 11400000, guid: c18d32d59a8aa6d4d9c55db76c962519, type: 2}
+  FlowerItemInfo: {fileID: 11400000, guid: 638b51b1340cac0408651a1d1c44c946, type: 2}
+  MaxSeeds: 0
+  MaxFlowers: 0
+  Colors: 03000000
   MaxGrowth: 2
   Growth: 0.5
   Value: 2

@@ -6,17 +6,15 @@ using UnityEngine;
 public class PlantSO : ScriptableObject 
 {
     [Header("Sprites")]
-    public Sprite stage1;
-    public Sprite stage2;
-    public Sprite stage3;
-    public Sprite stage4;
+    public Sprite Stage1;
+    public Sprite Stage2;
+    public Sprite Stage3;
+    public Sprite Stage4;
     [Header("harvest")]
     public ItemInfo SeedItemInfo;
     public ItemInfo FlowerItemInfo;
-    public GameObject seedItemPrefab;
-    public GameObject plantItemPrefab;
-    public int maxSeeds;
-    public int maxFlowers;
+    public int MaxSeeds;
+    public int MaxFlowers;
 
     public List<PlantColor> Colors;
     public float MaxGrowth = 2;
