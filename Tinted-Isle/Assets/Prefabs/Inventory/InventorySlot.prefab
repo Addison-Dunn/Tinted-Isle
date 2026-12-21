@@ -114,7 +114,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dcaaabd463fbe6f4397c4f944fbb8743, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventorySlot
-  Item: {fileID: 3952439591621749730}
+  _item: {fileID: 3952439591621749730}
 --- !u!1001 &3097492626004283709
 PrefabInstance:
   m_ObjectHideFlags: 0

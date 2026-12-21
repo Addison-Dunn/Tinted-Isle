@@ -79,6 +79,15 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "Scroll",
+                    "type": "Value",
+                    "id": "c1fd8970-58a7-49b8-84a9-2a137732f84c",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
+                },
+                {
                     "name": "Num1",
                     "type": "Button",
                     "id": "20c20069-7eee-4ab2-9350-464e3e07e6a2",
@@ -420,6 +429,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "MoveLeftSlot",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "f4dae1db-f5cd-482d-9d16-2043ed6ef550",
+                    "path": "<Mouse>/scroll",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Scroll",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

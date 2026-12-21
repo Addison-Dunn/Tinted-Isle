@@ -1,12 +1,11 @@
-using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class ExpandInventoryControls : MonoBehaviour
 {
+    public bool IsInventoryOpen;
     [SerializeField] GameObject _expandedInventory;
-
-    private InventoryManager _inventoryManager;
+    [SerializeField] ExpandInventoryAnimation _animation;
 
     private InputAction _toggleInventoryBind;
     private InputAction _pauseButtonBind;
@@ -18,7 +17,8 @@ public class ExpandInventoryControls : MonoBehaviour
     public void ToggleExpandedInventory()
     {
         _expandedInventory.SetActive(!_expandedInventory.activeSelf);
-        _inventoryManager.IsInventoryOpen = _expandedInventory.activeSelf;
+        IsInventoryOpen = _expandedInventory.activeSelf;
+        _animation.OnClick(IsInventoryOpen);
     }
 
     private void Awake()
@@ -29,8 +29,7 @@ public class ExpandInventoryControls : MonoBehaviour
 
     private void Start()
     {
-        _inventoryManager = FindAnyObjectByType<InventoryManager>();
-        _inventoryManager.IsInventoryOpen = _expandedInventory.activeSelf;
+        IsInventoryOpen = _expandedInventory.activeSelf;
     }
 
     private void OnEnable()

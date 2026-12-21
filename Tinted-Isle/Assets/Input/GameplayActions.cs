@@ -165,6 +165,15 @@ public partial class @GameplayActions: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
+                    ""name"": ""Scroll"",
+                    ""type"": ""Value"",
+                    ""id"": ""c1fd8970-58a7-49b8-84a9-2a137732f84c"",
+                    ""expectedControlType"": ""Vector2"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true
+                },
+                {
                     ""name"": ""Num1"",
                     ""type"": ""Button"",
                     ""id"": ""20c20069-7eee-4ab2-9350-464e3e07e6a2"",
@@ -508,6 +517,17 @@ public partial class @GameplayActions: IInputActionCollection2, IDisposable
                     ""action"": ""MoveLeftSlot"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""f4dae1db-f5cd-482d-9d16-2043ed6ef550"",
+                    ""path"": ""<Mouse>/scroll"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Scroll"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -524,6 +544,7 @@ public partial class @GameplayActions: IInputActionCollection2, IDisposable
         m_Controls_Pause = m_Controls.FindAction("Pause", throwIfNotFound: true);
         m_Controls_MoveRightSlot = m_Controls.FindAction("MoveRightSlot", throwIfNotFound: true);
         m_Controls_MoveLeftSlot = m_Controls.FindAction("MoveLeftSlot", throwIfNotFound: true);
+        m_Controls_Scroll = m_Controls.FindAction("Scroll", throwIfNotFound: true);
         m_Controls_Num1 = m_Controls.FindAction("Num1", throwIfNotFound: true);
         m_Controls_Num2 = m_Controls.FindAction("Num2", throwIfNotFound: true);
         m_Controls_Num3 = m_Controls.FindAction("Num3", throwIfNotFound: true);
@@ -622,6 +643,7 @@ public partial class @GameplayActions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Controls_Pause;
     private readonly InputAction m_Controls_MoveRightSlot;
     private readonly InputAction m_Controls_MoveLeftSlot;
+    private readonly InputAction m_Controls_Scroll;
     private readonly InputAction m_Controls_Num1;
     private readonly InputAction m_Controls_Num2;
     private readonly InputAction m_Controls_Num3;
@@ -675,6 +697,10 @@ public partial class @GameplayActions: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Controls/MoveLeftSlot".
         /// </summary>
         public InputAction @MoveLeftSlot => m_Wrapper.m_Controls_MoveLeftSlot;
+        /// <summary>
+        /// Provides access to the underlying input action "Controls/Scroll".
+        /// </summary>
+        public InputAction @Scroll => m_Wrapper.m_Controls_Scroll;
         /// <summary>
         /// Provides access to the underlying input action "Controls/Num1".
         /// </summary>
@@ -765,6 +791,9 @@ public partial class @GameplayActions: IInputActionCollection2, IDisposable
             @MoveLeftSlot.started += instance.OnMoveLeftSlot;
             @MoveLeftSlot.performed += instance.OnMoveLeftSlot;
             @MoveLeftSlot.canceled += instance.OnMoveLeftSlot;
+            @Scroll.started += instance.OnScroll;
+            @Scroll.performed += instance.OnScroll;
+            @Scroll.canceled += instance.OnScroll;
             @Num1.started += instance.OnNum1;
             @Num1.performed += instance.OnNum1;
             @Num1.canceled += instance.OnNum1;
@@ -830,6 +859,9 @@ public partial class @GameplayActions: IInputActionCollection2, IDisposable
             @MoveLeftSlot.started -= instance.OnMoveLeftSlot;
             @MoveLeftSlot.performed -= instance.OnMoveLeftSlot;
             @MoveLeftSlot.canceled -= instance.OnMoveLeftSlot;
+            @Scroll.started -= instance.OnScroll;
+            @Scroll.performed -= instance.OnScroll;
+            @Scroll.canceled -= instance.OnScroll;
             @Num1.started -= instance.OnNum1;
             @Num1.performed -= instance.OnNum1;
             @Num1.canceled -= instance.OnNum1;
@@ -956,6 +988,13 @@ public partial class @GameplayActions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnMoveLeftSlot(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Scroll" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnScroll(InputAction.CallbackContext context);
         /// <summary>
         /// Method invoked when associated input action "Num1" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>

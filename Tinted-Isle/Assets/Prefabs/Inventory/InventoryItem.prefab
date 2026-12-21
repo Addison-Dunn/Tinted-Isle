@@ -59,7 +59,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -223,6 +223,7 @@ GameObject:
   - component: {fileID: 8212511366213009606}
   - component: {fileID: 2573855476475390839}
   - component: {fileID: 2028137157518785247}
+  - component: {fileID: 4921147717692332341}
   m_Layer: 5
   m_Name: InventoryItem
   m_TagString: Untagged
@@ -271,7 +272,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ff96926814533f4ebcd0670901b9dfb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventoryItem
-  Info: {fileID: 0}
   _image: {fileID: 8230367171473836133}
   _textObj: {fileID: 6597699088968722730}
+  _animations: {fileID: 4921147717692332341}
+  Info: {fileID: 0}
+  ReservedStacks: 0
+  ReservedItemName: 
   _stacks: 0
+--- !u!114 &4921147717692332341
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8396945129673637876}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce6bf81dba418b54b8f0eaca9061b2fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ItemAnimations
