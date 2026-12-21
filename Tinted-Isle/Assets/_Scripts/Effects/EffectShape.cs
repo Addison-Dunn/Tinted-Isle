@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System;
 using UnityEngine;
 using Random = UnityEngine.Random;
+using TMPro.EditorUtilities;
 
 public enum ShapeType
 {
@@ -20,6 +21,11 @@ public class EffectShape
     [Tooltip("'Self' is already excluded from all other shapes")]
     [SerializeField] BasicShape[] shapeMasks;
     [SerializeField] bool filterForCrops;
+    [SerializeField] bool filterForColor;
+    [Tooltip("Will filter out any plant that doesn't share the exact color identity as the source")]
+    [SerializeField] bool sameColorAsSource;
+    [SerializeField] bool _everyColorOtherThanSource;
+    [SerializeField] List<PlantColor> _colorsToFilterFor;
     [SerializeField] bool filterForTier;
     [SerializeField] int tierToFilterFor;
     [SerializeField] bool randomInShape;
@@ -44,7 +50,12 @@ public class EffectShape
             TierFilter(ref plotResults);
         }
 
-        if (randomInShape)
+        if (filterForColor)
+        {
+            ColorFilter(ref plotResults, origin);
+        }
+
+        if (randomInShape && plotResults.Count > 0)
         {
             return GetRandomPlots(plotResults);
         }
@@ -57,9 +68,10 @@ public class EffectShape
         for (int i = 0; i < plotResults.Count; i++)
         {
             Plot plot = plotResults[i];
-            if (plot.Plant == null)
+            if (!plot.HasPlant)
             {
                 plotResults.Remove(plot);
+                i--;
             }
         }
     }
@@ -69,11 +81,54 @@ public class EffectShape
         for (int i = 0; i < plotResults.Count; i++)
         {
             Plot plot = plotResults[i];
-            if (plot.Plant != null)
+            if (plot.HasPlant && plot.Plant.Tier != tierToFilterFor)
             {
-                if (plot.Plant.Tier != tierToFilterFor)
+                plotResults.Remove(plot);
+                i--;
+            }
+        }
+    }
+
+    private void ColorFilter(ref List<Plot> plotResults, Vector2Int origin)
+    {
+        for (int i = 0; i < plotResults.Count; i++)
+        {
+            Plot plot = plotResults[i];
+            if (plot.HasPlant)
+            {
+                Plot sourcePlot = PlotGrid.Instance.GetPlotAt(origin);
+                if (sameColorAsSource)
+                {
+                    if (plot.Plant.Colors != sourcePlot.Plant.Colors)
+                    {
+                        plotResults.Remove(plot);
+                        i--;
+                    }
+                    continue;
+                }
+
+                if (_everyColorOtherThanSource)
+                {
+                    if (plot.Plant.Colors == sourcePlot.Plant.Colors)
+                    {
+                        plotResults.Remove(plot);
+                        i--;
+                    }
+                    continue;
+                }
+
+                bool colorIsPresent = false;
+                for (int c = 0; c < _colorsToFilterFor.Count; c++)
+                {
+                    if (plot.Plant.Colors.Contains(_colorsToFilterFor[c]))
+                    {
+                        colorIsPresent = true;
+                    }
+                }
+                if (colorIsPresent)
                 {
                     plotResults.Remove(plot);
+                    i--;
                 }
             }
         }
@@ -114,7 +169,7 @@ public class EffectShape
         }
         #endregion
 
-        return shape.Type switch
+        List<Plot>plotsInShape = shape.Type switch
         {
             ShapeType.Line => PlotGrid.Instance.GetPlotsInDirection(origin + offset, shape.Direction, steps),
             ShapeType.Orthogonal => PlotGrid.Instance.GetPlotsOrthogonally(origin + offset, steps),
@@ -122,7 +177,19 @@ public class EffectShape
             ShapeType.Surrounding => PlotGrid.Instance.GetPlotsInRing(origin + offset, steps),
             ShapeType.Radius => PlotGrid.Instance.GetPlotsInRadius(origin + offset, shape.Radius),
             _ => null
-        };
+        }; ;
+
+        for (int i = 0; i < plotsInShape.Count; i++) // clean up null plots
+        {
+            Plot plot = plotsInShape[i];
+            if (plot == null)
+            {
+                plotsInShape.Remove(plot);
+                i--;
+            }
+        }
+
+        return plotsInShape;
     }
 
     [Serializable]

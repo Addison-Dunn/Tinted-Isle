@@ -24,14 +24,9 @@ public class Plant : MonoBehaviour
     [Header("Harvest")]
     [SerializeField] int maxSeeds;
     [SerializeField] int maxFlowers;
-    [Header("Grow Effect")]
-    public float growEffectTime;
-    private AnimationCurve growEffectEasing;
-    private AnimationCurve growShakeEasing;
-    private AnimationCurve regressEffectEasing;
-    public float growShakeMag;
-    public float growShakeDur;
-
+    [Header("Animation Effects")]
+    [SerializeField] PlantAnimations _animations;
+    
     public List<PlantColor> Colors;
     public float MaxGrowth;
     public float Growth;
@@ -48,50 +43,35 @@ public class Plant : MonoBehaviour
 
     [SerializeField] Plot homePlot;
     [SerializeField] List<EffectGiver> effectGivers;
+
     private void Awake()
     {
-        Library library = FindFirstObjectByType<Library>();
-        growEffectEasing = library.flowerGrow;
-        growShakeEasing = library.flowerPlaceShake;
-        regressEffectEasing = library.flowerRegress;
-        effectGivers = new List<EffectGiver>(GetComponents<EffectGiver>());
         homePlot = GetComponentInParent<Plot>();
+        effectGivers = new List<EffectGiver>(GetComponents<EffectGiver>());
     }
 
-    public void InitializeEffectGivers()
+    public void GiveNewSOWithoutResettingValues(PlantSO plantSO)
     {
-        effectGivers = new List<EffectGiver>(GetComponents<EffectGiver>()); //ensures the effectGivers list is accurate. currently redundant
-
-        if(effectGivers.Count > PlantSO.EffectList.Count)
-        {
-            effectGivers.RemoveRange(PlantSO.EffectList.Count, effectGivers.Count - PlantSO.EffectList.Count);
-        }
-        if(effectGivers.Count <  PlantSO.EffectList.Count)
-        {
-            for (int i = 0; i <= PlantSO.EffectList.Count - effectGivers.Count; i++)
-            {
-                EffectGiver newGiver = this.gameObject.AddComponent<EffectGiver>();
-                effectGivers.Add(newGiver);
-            }
-        }
-        for(int i = 0; i < effectGivers.Count; i++)
-        {
-            effectGivers[i].EffectDef = PlantSO.EffectList[i];
-        }
+        PlantSO = plantSO;
+        LoadSOBaseStats();
+        InitializeEffectGivers();
+        UpdateSprite();
     }
+
     public void SendToGardenPlot(GameObject targetContainer, bool firstTimePlaced, Plot plot, PlantSO plantSO)
     {
+        int stage = Stage;
         plot.Plant.InitializePlant(plantSO);
-        plot.Plant.Stage = Stage;
+        plot.Plant.Stage = stage;
         plot.Plant.UpdateSprite();
         if (this != plot.Plant)
         {
             NullPlot();
         }
-        else
+        else if (firstTimePlaced)
         {
-            StartCoroutine(plot.Plant.Shake(growShakeDur, growShakeMag));
-            StartCoroutine(plot.Plant.RegressEffect());
+            StartCoroutine(plot.Plant._animations.Shake());
+            StartCoroutine(plot.Plant._animations.RegressEffect());
         }
         
         EffectGiver[] giverComponents = plot.Plant.GetComponents<EffectGiver>();
@@ -122,7 +102,7 @@ public class Plant : MonoBehaviour
             giverComponents[i].DisableEffectGiver();
         }
 
-        this.gameObject.SetActive(false);
+        gameObject.SetActive(false);
     }
 
     public void Harvest()
@@ -132,35 +112,24 @@ public class Plant : MonoBehaviour
             int seedsAmount = Random.Range(1, maxSeeds);
             int flowersAmount = Random.Range(1, maxFlowers);
 
-            //drop flowers
             for (int i = 0; i < flowersAmount; i++)
             {
-                GameObject droppedFlower = Instantiate(PlantSO.plantItemPrefab, transform.position, Quaternion.identity);
-                ItemFlower item = droppedFlower.GetComponent<ItemFlower>();
-                item.droppedItem = true;
-                item.PlantSO = PlantSO;
-                item.Value += valueAdd;
-                item.StartCoroutine(item.DropItem(1, 0.2f));
+                InventoryManager.Instance.DropItemForPickup(PlantSO.FlowerItemInfo, transform.position);
             }
 
-            //drop seeds
             for (int i = 0; i < seedsAmount; i++)
             {
-                GameObject droppedSeed = Instantiate(PlantSO.seedItemPrefab, transform.position, Quaternion.identity);
-                ItemSeed item = droppedSeed.GetComponent<ItemSeed>();
-                item.droppedItem = true;
-                item.PlantSO = PlantSO;
-                item.StartCoroutine(item.DropItem(1, 0.2f));
+                InventoryManager.Instance.DropItemForPickup(PlantSO.SeedItemInfo, transform.position);
             }
         }
         NullPlot();
     }
 
-    public void PickUp(Plot plot, GameObject parentTarget)
+    public void PickUp(Plot plot, Transform parentTarget)
     {
         homePlot = plot;
-        transform.parent = parentTarget.transform;
-        transform.localPosition = new Vector3(-0.25f, -0.25f, -0.25f);
+        transform.parent = parentTarget;
+        transform.localPosition = Vector3.zero;
     }
 
     public float GetEffectiveGrowth()
@@ -184,7 +153,7 @@ public class Plant : MonoBehaviour
         {
             DetermineGrowth();
             UpdateSprite();
-            StartCoroutine(GrowEffect());
+            StartCoroutine(_animations.GrowEffect());
         }
     }
 
@@ -213,8 +182,47 @@ public class Plant : MonoBehaviour
 
         PlantSO = plantSO;
         //Loading stats from ScriptableObject
-        maxSeeds = PlantSO.maxSeeds;
-        maxFlowers = PlantSO.maxFlowers;
+        LoadSOBaseStats();
+        InitializeEffectGivers();
+
+        //Reset per-plant stats
+        ResetStats();
+
+        UpdateSprite();
+    }
+
+    private void InitializeEffectGivers()
+    {
+        effectGivers = new List<EffectGiver>(GetComponents<EffectGiver>());
+
+        int effectGiversDifference = (effectGivers.Count - PlantSO.EffectList.Count);
+        if (effectGiversDifference > 0)
+        {
+            for (int i = 0; i < effectGiversDifference; i++)
+            {
+                Destroy(effectGivers[^1]);
+                effectGivers.RemoveAt(effectGivers.Count - 1);
+            }
+        }
+        if (effectGiversDifference < 0)
+        {
+            for (int i = 0; i < Mathf.Abs(effectGiversDifference); i++)
+            {
+                EffectGiver newGiver = this.gameObject.AddComponent<EffectGiver>();
+                effectGivers.Add(newGiver);
+            }
+        }
+
+        for (int i = 0; i < effectGivers.Count; i++)
+        {
+            effectGivers[i].EffectDef = PlantSO.EffectList[i];
+        }
+    }
+
+    private void LoadSOBaseStats()
+    {
+        maxSeeds = PlantSO.MaxSeeds;
+        maxFlowers = PlantSO.MaxFlowers;
         Colors = PlantSO.Colors;
         MaxGrowth = PlantSO.MaxGrowth;
         Growth = PlantSO.Growth;
@@ -222,79 +230,25 @@ public class Plant : MonoBehaviour
         Tier = PlantSO.Tier;
         CapMaxMoves = PlantSO.CapMaxMoves;
         MaxMoves = PlantSO.MaxMoves;
+    }
 
-        InitializeEffectGivers();
-
-        //Reset per-plant stats
+    private void ResetStats()
+    {
         ChainConnections = 0;
         timesMoved = 0;
         growthAdd = 0;
         valueAdd = 0;
         Stage = 1;
-
-        UpdateSprite();
     }
 
     private void UpdateSprite()
     {
         spriteRenderer.sprite = Stage switch
         {
-            2 => PlantSO.stage2,
-            3 => PlantSO.stage3,
-            4 => PlantSO.stage4,
-            _ => PlantSO.stage1
+            2 => PlantSO.Stage2,
+            3 => PlantSO.Stage3,
+            4 => PlantSO.Stage4,
+            _ => PlantSO.Stage1
         };
-    }
-
-    public IEnumerator GrowEffect()
-    {
-        Vector3 scale = new Vector3(1.5f, 1.5f, 1.5f);
-        float elapsed = 0;
-        while (elapsed < growEffectTime)
-        {
-            elapsed += Time.deltaTime;
-            float t = elapsed / growEffectTime;
-            t = growEffectEasing.Evaluate(t);
-            transform.localScale = new Vector3(t, t, t);
-            //transform.localScale = Vector3.Lerp(scale, new Vector3(1, 1, 1), t);
-            yield return null;
-        }
-    }
-
-    public IEnumerator RegressEffect()
-    {
-        Vector3 scale = new Vector3(1.5f, 1.5f, 1.5f);
-        float elapsed = 0;
-        while (elapsed < growEffectTime)
-        {
-            elapsed += Time.deltaTime;
-            float t = elapsed / growEffectTime;
-            t = regressEffectEasing.Evaluate(t);
-            transform.localScale = new Vector3(t, t, t);
-            //transform.localScale = Vector3.Lerp(scale, new Vector3(1, 1, 1), t);
-            yield return null;
-        }
-    }
-
-    public IEnumerator Shake(float duration, float magnitude)
-    {
-        float elapsed = 0;
-        Vector3 originalLocalPos = transform.localPosition;
-
-        while (elapsed < duration)
-        {
-            elapsed += Time.deltaTime;
-            float t = elapsed / duration;
-
-            Vector2 randomOffset = Random.insideUnitCircle * (magnitude * growShakeEasing.Evaluate(t));
-
-            Vector3 randomPos = new Vector3(randomOffset.x + originalLocalPos.x, randomOffset.y + originalLocalPos.y, originalLocalPos.z);
-            transform.localPosition = randomPos;
-
-            elapsed += Time.deltaTime;
-            yield return null;
-        }
-
-        transform.localPosition = originalLocalPos;
     }
 }
