@@ -133,6 +133,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6313377977509561746}
   - component: {fileID: 3787508149915308409}
+  - component: {fileID: -8265333837942288470}
   m_Layer: 0
   m_Name: Plant
   m_TagString: Untagged
@@ -172,9 +173,7 @@ MonoBehaviour:
   spriteRenderer: {fileID: 9045024984614726017}
   maxSeeds: 0
   maxFlowers: 0
-  growEffectTime: 0.25
-  growShakeMag: 1
-  growShakeDur: 0.25
+  _animations: {fileID: -8265333837942288470}
   Colors: 
   MaxGrowth: 2
   Growth: 0.5
@@ -186,3 +185,117 @@ MonoBehaviour:
   MaxMoves: 3
   homePlot: {fileID: 0}
   effectGivers: []
+--- !u!114 &-8265333837942288470
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8236113677992962072}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6f7047dc1b4c42439cd372b81efbeb8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlantAnimations
+  growEffectTime: 0.2
+  growShakeMag: 1
+  growShakeDur: 0.2
+  growEffectEasing:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: -0.023845695
+      outSlope: -0.023845695
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.13904762
+    - serializedVersion: 3
+      time: 0.12733594
+      value: 1.534456
+      inSlope: 0.05322959
+      outSlope: 0.05322959
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.12910359
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 1.3046054
+      outSlope: 1.3046054
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.12223164
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  growShakeEasing:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: -0.037528384
+      outSlope: -0.037528384
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.40190476
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  regressEffectEasing:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0.04032813
+      outSlope: 0.04032813
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.31295738
+    - serializedVersion: 3
+      time: 0.123924986
+      value: 0.751845
+      inSlope: -0.018881695
+      outSlope: -0.018881695
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.5842877
+      value: 0.99528277
+      inSlope: 1.4465986
+      outSlope: 1.4465986
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.22517386
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0.019487998
+      outSlope: 0.019487998
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.54111725
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
