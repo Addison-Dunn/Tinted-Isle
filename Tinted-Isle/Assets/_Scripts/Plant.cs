@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -27,7 +26,7 @@ public class Plant : MonoBehaviour
     [Header("Animation Effects")]
     [SerializeField] PlantAnimations _animations;
     
-    public List<PlantColor> Colors;
+    public List<PlantColor> Colors = new();
     public float MaxGrowth;
     public float Growth;
     public int Value;
@@ -94,6 +93,7 @@ public class Plant : MonoBehaviour
         transform.localPosition = Vector3.zero;
         PlantSO = null;
         Stage = 0;
+        Colors.Clear();
         spriteRenderer.sprite = null;
 
         EffectGiver[] giverComponents = GetComponents<EffectGiver>();
@@ -130,6 +130,7 @@ public class Plant : MonoBehaviour
         homePlot = plot;
         transform.parent = parentTarget;
         transform.localPosition = Vector3.zero;
+        ClearAllEffects();
     }
 
     public float GetEffectiveGrowth()
@@ -154,6 +155,14 @@ public class Plant : MonoBehaviour
             DetermineGrowth();
             UpdateSprite();
             StartCoroutine(_animations.GrowEffect());
+        }
+    }
+
+    private void ClearAllEffects()
+    {
+        for (int i = 0; i < effectGivers.Count; i++)
+        {
+            effectGivers[i].RemoveAllActiveEffects();
         }
     }
 
@@ -223,7 +232,7 @@ public class Plant : MonoBehaviour
     {
         maxSeeds = PlantSO.MaxSeeds;
         maxFlowers = PlantSO.MaxFlowers;
-        Colors = PlantSO.Colors;
+        Colors.AddRange(PlantSO.Colors);
         MaxGrowth = PlantSO.MaxGrowth;
         Growth = PlantSO.Growth;
         Value = PlantSO.Value;

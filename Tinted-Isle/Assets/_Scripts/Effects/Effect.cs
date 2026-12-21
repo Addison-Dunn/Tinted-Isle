@@ -17,7 +17,7 @@ public class Effect : MonoBehaviour
     private bool applied;
     [SerializeField][ReadOnly] int stackCount;
 
-    public void Initialize(EffectDefinition definition, Plot plot, Plot originPlot)
+    public Effect Initialize(EffectDefinition definition, Plot plot, Plot originPlot)
     {
         action = definition.Action;
         effectName = definition.Name;
@@ -26,6 +26,7 @@ public class Effect : MonoBehaviour
         _originPlot = originPlot;
 
         stackCount = 1;
+        return this;
     }
 
     public void AddStack()
@@ -33,10 +34,10 @@ public class Effect : MonoBehaviour
         stackCount++;
     }
 
-    public void RemoveStack()
+    public void RemoveStack(int removeCount = 1)
     {
-        stackCount--;
-        if (stackCount == 0)
+        stackCount =- removeCount;
+        if (stackCount <= 0)
         {
             Destroy(this);
         }
