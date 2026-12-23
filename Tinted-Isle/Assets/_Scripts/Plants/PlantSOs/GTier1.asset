@@ -18,14 +18,13 @@ MonoBehaviour:
   Stage3: {fileID: 3771794143540122796, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
   Stage4: {fileID: -3293256711928181663, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
   Flower: {fileID: 2033892117, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
-  SeedItemInfo: {fileID: 11400000, guid: c18d32d59a8aa6d4d9c55db76c962519, type: 2}
-  FlowerItemInfo: {fileID: 11400000, guid: 638b51b1340cac0408651a1d1c44c946, type: 2}
   MaxSeeds: 0
   MaxFlowers: 0
   Colors: 03000000
   MaxGrowth: 2
   Growth: 0.5
   Value: 2
+  SeedValue: 2
   Tier: 1
   CapMaxMoves: 0
   MaxMoves: 3

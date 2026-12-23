@@ -20,6 +20,8 @@ public class PlantSO : ScriptableObject
     public float MaxGrowth = 2;
     public float Growth = 0.5f;
     public int Value;
+    [Tooltip("How much C4PR sells a seed of this plant for")]
+    public int SeedValue;
     public int Tier;
     public bool CapMaxMoves;
     public int MaxMoves = 3;

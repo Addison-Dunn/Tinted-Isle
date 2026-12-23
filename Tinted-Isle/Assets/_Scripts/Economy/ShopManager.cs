@@ -4,23 +4,41 @@ using UnityEngine;
 
 public class ShopManager : MonoBehaviour
 {
-    [Tooltip("The number of slots the shop has for stock")]
-    [SerializeField] int shopSize;
+    public static ShopManager Instance;
     [Tooltip("Plants in the shop today")]
-    public List<PlantSO> PlantsForSale;
-    [Tooltip("Plants that can appear in the shop")]
+    public List<PlantSO> PlantsForSale; //public so it can be read by other things
+    [Tooltip("Plants that can appear in the shop")] //public so it can be added to for progression
     public List<PlantSO> SellPool;
+    [Tooltip("Shop inventory slots")]
+    [SerializeField] List<BuySlot> buySlots;
 
+    private void Awake()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else if (Instance != this)
+        {
+            Destroy(this);
+        }
+    }
+    private void Start()
+    {
+        FindFirstObjectByType<GameManager>().UpdateGrowth.AddListener(SetUpShop);
+    }
     public void SetUpShop()
     {
         PlantsForSale.Clear();
-        for(int i = 0;  i < shopSize; i++)
+        for(int i = 0;  i < buySlots.Count; i++)
         {
             int rdx = UnityEngine.Random.Range(0, SellPool.Count-1);
             PlantsForSale.Add(SellPool[rdx]);
             SellPool.RemoveAt(rdx);
+            buySlots[i].SetSlot(PlantsForSale[i]);
         }
         SellPool.AddRange(PlantsForSale);
+
     }
 
     public void SellItem(InventoryItem item, int quantity)

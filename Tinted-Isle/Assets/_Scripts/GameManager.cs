@@ -20,6 +20,10 @@ public class GameManager : MonoBehaviour
     [Header("Garden")]
     public Transform gardenParent;
 
+    [Header("Seed & Flower ItemInfo Templates")]
+    public ItemInfo EmptySeedItem;
+    public ItemInfo EmptyFlowerItem;
+
     private void Start()
     {
         if (startDayOnAwake)

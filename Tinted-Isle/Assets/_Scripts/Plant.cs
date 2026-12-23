@@ -115,27 +115,21 @@ public class Plant : MonoBehaviour
 
             for (int i = 0; i < flowersAmount; i++)
             {
-                ItemInfo item = ScriptableObject.CreateInstance<ItemInfo>();
+                ItemInfo item = Instantiate(FindFirstObjectByType<GameManager>().EmptyFlowerItem);
                 item.PlantSO = PlantSO;
-                item.ID = "Flower_" + PlantSO.name;
-                item.Type = ItemType.Flower;
+                item.ID += PlantSO.name;
                 item.AddedValue = valueAdd;
                 item.Sprite = PlantSO.Flower;
-                item.IsStackable = true;
-                item.MaxStacks = 8;
                 InventoryManager.Instance.DropItemForPickup(item, transform.position);
             }
 
             for (int i = 0; i < seedsAmount; i++)
             {
-                ItemInfo item = ScriptableObject.CreateInstance<ItemInfo>();
+                ItemInfo item = Instantiate(FindFirstObjectByType<GameManager>().EmptySeedItem);
                 item.PlantSO = PlantSO;
-                item.ID = "Seed_" + PlantSO.name;
-                item.Type = ItemType.Seed;
+                item.ID += PlantSO.name;
                 item.AddedValue = valueAdd;
                 item.Sprite = PlantSO.Seed;
-                item.IsStackable = true;
-                item.MaxStacks = 16;
                 InventoryManager.Instance.DropItemForPickup(item, transform.position);
             }
         }
