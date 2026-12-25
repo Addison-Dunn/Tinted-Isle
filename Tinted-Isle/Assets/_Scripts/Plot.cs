@@ -9,23 +9,18 @@ public enum Moisture
     Wet,
     Marsh
 }
-public enum PlotPosition
-{
-    Down,
-    DownLeft,
-    DownRight,
-    Left,
-    Middle,
-    Right,
-    Up,
-    UpLeft,
-    UpRight
-}
-public class Plot : MonoBehaviour
+
+public class Plot : Effectable
 {
     [SerializeField] SpriteRenderer spriteRenderer;
-
-    [SerializeField] PlotPosition plotPosition;
+    [SerializeField] GameObject _effectsContainer;
+    [SerializeField] GameObject _statusesContainer;
+    [SerializeField] Sprite covered;
+    [SerializeField] Sprite desert;
+    [SerializeField] Sprite dry;
+    [SerializeField] Sprite normal;
+    [SerializeField] Sprite wet;
+    [SerializeField] Sprite marsh;
 
     public Moisture Moisture { get => moisture; set { moisture = value; UpdateSprite(); } }
     [SerializeField] Moisture moisture;
@@ -33,6 +28,8 @@ public class Plot : MonoBehaviour
     public Vector2Int Coords => new((int)transform.position.x, (int)transform.position.y);
     public Plant Plant;
     public bool HasPlant;
+
+    public Effect[] GetEffects() => _effectsContainer.GetComponents<Effect>();
 
     public void ChangeMoisture(int delta)
     {
@@ -64,8 +61,18 @@ public class Plot : MonoBehaviour
                 HasPlant = true;
             }
         }
-        FindFirstObjectByType<GameManager>().UpdateGrowth.AddListener(WhenGrowthHappens);
-        UpdateSprite();
+        GameManager gameManager = FindFirstObjectByType<GameManager>();
+        gameManager.UpdateGrowth.AddListener(WhenGrowthHappens);
+        gameManager.BeforeUpdateGrowth.AddListener(BeforeGrowthHappens);
+    }
+
+    private void BeforeGrowthHappens() // called the frame before growth
+    {
+        EffectGiver[] giverComponents = GetComponentsInChildren<EffectGiver>();
+        for (int i = 0; i < giverComponents.Length; i++)
+        {
+            giverComponents[i].BeforeDayStart();
+        }
     }
 
     private void WhenGrowthHappens()
