@@ -8,6 +8,7 @@ public class GameplayControls : MonoBehaviour
     [SerializeField] InventoryManager _inventoryManager;
     [Header("Mouse cursor sprites")]
     [SerializeField] Texture2D _handPoint;
+    [SerializeField] Texture2D _handWithTrowel;
     [SerializeField] Texture2D _shearsOpen;
     [SerializeField] Texture2D _shovel;
     [Header("Other")]
@@ -17,7 +18,6 @@ public class GameplayControls : MonoBehaviour
     private InputAction _primarySelect;
     private InputAction _secondarySelect;
     private Texture2D _currentCursor;
-    private Vector2 _cursorOffset = new(11f, 10f);
 
     private int _plotLayerMask;
 
@@ -29,7 +29,7 @@ public class GameplayControls : MonoBehaviour
 
         _plotLayerMask = LayerMask.GetMask("Plot");
 
-        Cursor.SetCursor(_handPoint, _cursorOffset, CursorMode.Auto);
+        Cursor.SetCursor(_handPoint, new(11f, 10f), CursorMode.Auto);
     }
 
     private void Update()
@@ -60,11 +60,11 @@ public class GameplayControls : MonoBehaviour
         bool spriteForItemExists = false;
         spriteForItemExists = ChangeCursorDependingOnItemInUse(itemInUse, "Shears", _shearsOpen, new Vector2(15f, 12f)) || spriteForItemExists;
         spriteForItemExists = ChangeCursorDependingOnItemInUse(itemInUse, "Shovel", _shovel, new Vector2(9f, 24f)) || spriteForItemExists;
+        spriteForItemExists = ChangeCursorDependingOnItemInUse(itemInUse, ItemType.Seed, _handWithTrowel, new Vector2(11f, 9f)) || spriteForItemExists;
         if (!spriteForItemExists)
         {
             ChangeCursorToDefault();
         }
-        // y = 24  x = 9
     }
 
     private void ChangeCursorToDefault()
@@ -72,13 +72,28 @@ public class GameplayControls : MonoBehaviour
         if (_currentCursor != _handPoint)
         {
             _currentCursor = _handPoint;
-            Cursor.SetCursor(_handPoint, _cursorOffset, CursorMode.Auto);
+            Cursor.SetCursor(_handPoint, new(11f, 10f), CursorMode.Auto);
         }
     }
 
     private bool ChangeCursorDependingOnItemInUse(ItemInfo itemInUse, string toolOrItemID, Texture2D cursor, Vector2 offset)
     {
         if (itemInUse.ID == toolOrItemID)
+        {
+            if (_currentCursor == cursor)
+            {
+                return true;
+            }
+            _currentCursor = cursor;
+            Cursor.SetCursor(cursor, offset, CursorMode.Auto);
+            return true;
+        }
+        return false;
+    }
+
+    private bool ChangeCursorDependingOnItemInUse(ItemInfo itemInUse, ItemType type, Texture2D cursor, Vector2 offset)
+    {
+        if (itemInUse.Type == type)
         {
             if (_currentCursor == cursor)
             {

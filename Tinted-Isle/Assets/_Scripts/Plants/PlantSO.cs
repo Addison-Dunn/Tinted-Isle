@@ -21,8 +21,6 @@ public class PlantSO : ScriptableObject
     public float Growth = 0.5f;
     public int Value;
     public int Tier;
-    public bool CapMaxMoves;
-    public int MaxMoves = 3;
 
     public List<EffectDefinition> EffectList;
 

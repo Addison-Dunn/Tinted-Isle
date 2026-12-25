@@ -5,6 +5,14 @@ using UnityEngine;
 public class EffectGiver : MonoBehaviour
 {
     public EffectDefinition EffectDef;
+
+    public void Initialize(Plot plotParent, Plant plantAttachedTo)
+    {
+
+    }
+
+
+    /*public EffectDefinition EffectDef;
     [SerializeField] List<AppliedEffectInfo> _activeEffects = new();
 
     [SerializeField] Plot _plot;
@@ -28,9 +36,17 @@ public class EffectGiver : MonoBehaviour
         _activeEffects.Clear();
     }
 
+    /*public void BeforeDayStart()
+    {
+        if (EffectDef.Activation == ActivationType.BeforeDayStart)
+        {
+            TryToDoEffect();
+        }
+    }
+
     public void DayStarted()
     {
-        if (EffectDef.Activation == ActivationType.DayStart || EffectDef.Activation == ActivationType.PlacementAndDayStart)
+        if (EffectDef.Activation == ActivationType.Growth)
         {
             TryToDoEffect();
         }
@@ -39,7 +55,7 @@ public class EffectGiver : MonoBehaviour
     public void PlantPlaced(Plot plotParent)
     {
         _plot = plotParent;
-        if (EffectDef.Activation == ActivationType.Placement || EffectDef.Activation == ActivationType.PlacementAndDayStart)
+        if (EffectDef.Activation == ActivationType.Placement)
         {
             TryToDoEffect();
         }
@@ -48,28 +64,47 @@ public class EffectGiver : MonoBehaviour
     public void PlantMoved(Plot plotParent)
     {
         _plot = plotParent;
-        
+
         if (EffectDef.Activation == ActivationType.Movement)
         {
             TryToDoEffect();
+        }
+    }*/
+
+    /*public void Initialize(Plot plotParent, Plant plantAttachedTo)
+    {
+        _plot = plotParent;
+
+        if (EffectDef.Category == EffectCategory.Aura)
+        {
+            return;
+        }
+        switch (EffectDef.Activation)
+        {
+            case ActivationType.Placement:
+                plantAttachedTo.OnPlacement += DoEffect;
+                break;
+            case ActivationType.Growth:
+                plantAttachedTo.OnGrowth += DoEffect;
+                break;
+            case ActivationType.Movement:
+                plantAttachedTo.OnMovement += DoEffect;
+                break;
+            default:
+                break;
         }
     }
 
     private void Update()
     {
-        if (EffectDef.Activation == ActivationType.Update)
+        if (EffectDef.Category == EffectCategory.Aura)
         {
-            TryToDoEffect();
+            DoAuraEffect();
         }
     }
 
-    private void TryToDoEffect()
+    private void DoAuraEffect()
     {
-        if (_plot == null)
-        {
-            _plot = GetComponentInParent<Plot>();
-        }
-
         List<Plot> targetPlots = EffectDef.Shape.GetPlotsInShape(_plot.Coords);
 
         if (EffectDef.RemoveOutOfRange)
@@ -94,6 +129,28 @@ public class EffectGiver : MonoBehaviour
         }
     }
 
+    private void DoEffect()
+    {
+        List<Plot> targetPlots = EffectDef.Shape.GetPlotsInShape(_plot.Coords);
+
+        for (int i = 0; i < targetPlots.Count; i++)
+        {
+            Plot target = targetPlots[i];
+
+            if (EffectDef.Condition.CheckCondition(target))
+            {
+                if (EffectDef.Action.TargetCrops)
+                {
+                    AddEffect(target.Plant);
+                }
+                else
+                {
+                    AddEffect(target);
+                }
+            }
+        }
+    }
+
     private void RemoveOutOfRangeAffectedPlots(List<Plot> plotsInRange)
     {
         for (int a = 0; a < _activeEffects.Count; a++)
@@ -111,11 +168,6 @@ public class EffectGiver : MonoBehaviour
         }
     }
 
-    private void RemoveEffect(Plot target)
-    {
-        Debug.LogWarning("RemoveEffect version not implemented");
-    }
-
     private void RemoveEffect(int activeEffectIndex)
     {
         AppliedEffectInfo activeEffect = _activeEffects[activeEffectIndex];
@@ -124,6 +176,20 @@ public class EffectGiver : MonoBehaviour
             effectAlreadyAttached.RemoveStack(activeEffect.StackCount);
             _activeEffects.RemoveAt(activeEffectIndex);
         }
+    }
+
+    private void AddEffect<T>(T target) where T : Plant, IEffectChecker
+    {
+        if (IsEffectPresent(target, out Effect effectAlreadyAttached))
+        {
+            if (EffectDef.CanStack)
+            {
+                effectAlreadyAttached.AddStack();
+            }
+            return;
+        }
+
+        //target.gameObject.AddComponent<Effect>().Initialize(EffectDef, target., _plot);
     }
 
     private void AddEffect(Plot target)
@@ -149,9 +215,9 @@ public class EffectGiver : MonoBehaviour
         _activeEffects.Add(new(1, target));
     }
 
-    private bool IsEffectPresent(Plot target, out Effect effectAlreadyAttached)
+    private bool IsEffectPresent<T>(T target, out Effect effectAlreadyAttached) where T : IEffectChecker
     {
-        Effect[] allCurrentlyAttachedEffects = target.GetComponents<Effect>();
+        Effect[] allCurrentlyAttachedEffects = target.GetEffects();
         for (int i = 0; i < allCurrentlyAttachedEffects.Length; i++)
         {
             Effect attachedEffect = allCurrentlyAttachedEffects[i];
@@ -202,5 +268,5 @@ public class EffectGiver : MonoBehaviour
             StackCount = stackCount;
             AffectedPlot = affectedPlot;
         }
-    }
+    }*/
 }

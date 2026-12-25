@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.Events;
 public class GameManager : MonoBehaviour
 {
+    [HideInInspector] public UnityEvent BeforeUpdateGrowth;
     [HideInInspector]public UnityEvent UpdateGrowth;
     [Header("Day Attributes")]
     public bool startDayOnAwake;
@@ -42,8 +43,10 @@ public class GameManager : MonoBehaviour
             }
         }
     }
-    void DayStart()
+    private async void DayStart()
     {
+        BeforeUpdateGrowth?.Invoke();
+        await Awaitable.NextFrameAsync();
         UpdateGrowth?.Invoke();
         dayInProgress = true;
     }

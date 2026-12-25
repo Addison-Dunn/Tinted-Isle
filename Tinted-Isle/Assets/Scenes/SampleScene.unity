@@ -349,6 +349,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d0fce19f2d019643a87e65c3fa6f9e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  BeforeUpdateGrowth:
+    m_PersistentCalls:
+      m_Calls: []
   UpdateGrowth:
     m_PersistentCalls:
       m_Calls: []
@@ -375,6 +378,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameplayControls
   _inventoryManager: {fileID: 810532482}
   _handPoint: {fileID: 2800000, guid: 199f2bfea33b8dc40bb3db1458c45387, type: 3}
+  _handWithTrowel: {fileID: 2800000, guid: 1400e41ac53e4af43a5c9ea1b15937d9, type: 3}
   _shearsOpen: {fileID: 2800000, guid: f45d2579dfb568246a480f9196ace1bb, type: 3}
   _shovel: {fileID: 2800000, guid: 92309dc3d497b094c9c0f58f16c14793, type: 3}
   _carryShovelTransform: {fileID: 1548958150}
@@ -2892,6 +2896,14 @@ PrefabInstance:
     - target: {fileID: 2795663302731295920, guid: 5333195a8523d9248b6623ab1a46af5b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3952439591621749730, guid: 5333195a8523d9248b6623ab1a46af5b, type: 3}
+      propertyPath: Info
+      value: 
+      objectReference: {fileID: 11400000, guid: cc4cdb26b53291b46b549e3595dafb54, type: 2}
+    - target: {fileID: 3952439591621749730, guid: 5333195a8523d9248b6623ab1a46af5b, type: 3}
+      propertyPath: _stacks
+      value: 16
       objectReference: {fileID: 0}
     - target: {fileID: 6558422700591452667, guid: 5333195a8523d9248b6623ab1a46af5b, type: 3}
       propertyPath: m_AnchorMax.y

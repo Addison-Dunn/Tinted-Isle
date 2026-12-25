@@ -1,32 +1,40 @@
 using UnityEngine;
 
-public enum EffectType
-{
-    RedPositve,
-    RedNegative
-}
+
 public class Effect : MonoBehaviour
 {
-    [SerializeField][ReadOnly] string effectName;
+    public EffectDefinition Definition => _definition;
 
-    private EffectDefinition effectDefinition;
-    private EffectAction action;
+    [SerializeField][ReadOnly] string _effectName;
+
+    private EffectDefinition _definition;
+    private EffectAction _action;
     private Plot _plot;
     private Plot _originPlot;
 
-    private bool applied;
+    private bool _applied;
     [SerializeField][ReadOnly] int stackCount;
 
     public Effect Initialize(EffectDefinition definition, Plot plot, Plot originPlot)
     {
-        action = definition.Action;
-        effectName = definition.Name;
+        _action = definition.Action;
+        _effectName = definition.Name;
         _plot = plot;
-        effectDefinition = definition;
+        _definition = definition;
         _originPlot = originPlot;
 
         stackCount = 1;
         return this;
+    }
+
+    public void CopyTo(Effect effectToCopy)
+    {
+        _definition = effectToCopy._definition;
+        _effectName = effectToCopy._effectName;
+        _action = effectToCopy._action;
+        _plot = effectToCopy._plot;
+        _originPlot = effectToCopy._originPlot;
+        _applied = effectToCopy._applied;
     }
 
     public void AddStack()
@@ -45,27 +53,27 @@ public class Effect : MonoBehaviour
 
     public bool IsEqual(EffectDefinition definition)
     {
-        return definition.Name == effectDefinition.Name;
+        return definition.Name == _definition.Name;
     }
 
     private void Update()
     {
-        switch (action.Type)
+        switch (_action.Type)
         {
             case ActionType.Growth:
-                if (!applied)
+                if (!_applied)
                 {
-                    Growth(_plot, action.GrowthChange);
+                    Growth(_plot, _action.GrowthChange);
                 }
                 break;
             case ActionType.Moisture:
-                if (!applied)
+                if (!_applied)
                 {
-                    Moisture(_plot, action.MoistureChange);
+                    Moisture(_plot, _action.MoistureChange);
                 }
                 break;
             case ActionType.Value:
-                if (!applied)
+                if (!_applied)
                 {
 
                 }
@@ -74,8 +82,10 @@ public class Effect : MonoBehaviour
                 Spread(_plot);
                 break;
             case ActionType.Stage:
+                Stage(_plot, _action.StageChange);
                 break;
             case ActionType.MoveLimit:
+                MoveLimit(_plot, _action.MoveLimit);
                 break;
             case ActionType.Geode:
                 break;
@@ -88,17 +98,15 @@ public class Effect : MonoBehaviour
 
     private void OnDisable()
     {
-        switch (action.Type)
+        switch (_action.Type)
         {
             case ActionType.Growth:
-                if (applied)
+                if (_applied)
                 {
-                    Growth(_plot, -action.GrowthChange);
+                    Growth(_plot, -_action.GrowthChange);
                 }
                 break;
             case ActionType.Value:
-                break;
-            case ActionType.Stage:
                 break;
             case ActionType.MoveLimit:
                 break;
@@ -116,14 +124,14 @@ public class Effect : MonoBehaviour
         if (TryGetPlant(plot, out Plant plant))
         {
             plant.AddFlatGrowth(growthChange);
-            applied = !applied;
+            _applied = !_applied;
         }
     }
 
     private void Moisture(Plot plot, int moistureChange)
     {
         plot.ChangeMoisture(moistureChange);
-        applied = !applied;
+        _applied = !_applied;
 
         Destroy(this);
     }
@@ -138,6 +146,25 @@ public class Effect : MonoBehaviour
         if (TryGetPlant(plot, out Plant plant))
         {
             plant.GiveNewSOWithoutResettingValues(_originPlot.Plant.PlantSO);
+            Destroy(this);
+        }
+    }
+
+    private void Stage(Plot plot, int stageChange) // this is not implemented fully. only enough for blue to exist
+    {
+        if (TryGetPlant(plot, out Plant plant))
+        {
+            plant.QueueForRegression = true;
+            Destroy(this);
+        }
+    }
+
+    private void MoveLimit(Plot plot, int maxMoveCount)
+    {
+        if (TryGetPlant(plot, out Plant plant))
+        {
+            plant.CapMaxMoves = true;
+            plant.MaxMoves = maxMoveCount;
             Destroy(this);
         }
     }

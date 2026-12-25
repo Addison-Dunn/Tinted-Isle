@@ -3,11 +3,16 @@ using UnityEngine;
 
 public enum ActivationType
 {
-    Update,
     Placement,
-    DayStart,
-    PlacementAndDayStart,
-    Movement
+    Growth,
+    Movement,
+    BeforeDayStart
+}
+public enum EffectCategory
+{
+    Aura,
+    Blip,
+    Status
 }
 [System.Serializable]
 public struct EffectDefinition
@@ -19,8 +24,11 @@ public struct EffectDefinition
     public EffectCondition Condition;
     public EffectAction Action;
     public ActivationType Activation;
+    public EffectCategory Category;
     public bool CanApplyToPreviouslyAffected;
     public bool RemoveOutOfRange;
+    public bool RemoveWhenConditionLost;
+    public bool EffectStaysWhenPlantIsMoved;
 
     public static EffectDefinition Empty;
 }

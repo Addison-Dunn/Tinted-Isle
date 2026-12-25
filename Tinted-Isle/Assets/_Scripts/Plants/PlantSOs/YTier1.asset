@@ -64,6 +64,7 @@ MonoBehaviour:
       MoveLimit: 0
       GeodeLifespan: 0
       OvergrowthLifespan: 0
-    Activation: 3
+    Activation: 2
     CanApplyToPreviouslyAffected: 1
     RemoveOutOfRange: 0
+    RemoveWhenConditionLost: 0

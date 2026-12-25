@@ -21,7 +21,24 @@ public class PlotGrid : MonoBehaviour
         InitializeArray();
     }
 
-    public Plot GetPlotAt(Vector2Int coordinates)
+    public T GetTargetAt<T>(Vector2Int coordinates) where T : class
+    {
+        for (int i = 0; i < allPlots.Length; i++)
+        {
+            Plot plotToEvaluate = allPlots[i];
+            if (plotToEvaluate.Coords == coordinates)
+            {
+                if (plotToEvaluate is T plot)
+                {
+                    return plot;
+                }
+                return plotToEvaluate.Plant as T;
+            }
+        }
+        return null;
+    }
+
+    /*public Plot GetPlotAt(Vector2Int coordinates)
     {
         for (int i = 0; i < allPlots.Length; i++)
         {
@@ -33,20 +50,20 @@ public class PlotGrid : MonoBehaviour
             }
         }
         return null;
+    }*/
+
+    public T GetPlotInDirection<T>(Vector2Int origin, Vector2Int dir) where T : class
+    {
+        return GetTargetAt<T>(origin + dir);
     }
 
-    public Plot GetPlotInDirection(Vector2Int origin, Vector2Int dir)
+    public List<T> GetPlotsInDirection<T>(Vector2Int origin, Vector2Int dir, int steps) where T : class
     {
-        return GetPlotAt(origin + dir);
-    }
-
-    public List<Plot> GetPlotsInDirection(Vector2Int origin, Vector2Int dir, int steps)
-    {
-        List<Plot> plotResults = new();
+        List<T> plotResults = new();
 
         for (int i = 1; i <= steps; i++)
         {
-            Plot plot = GetPlotAt(origin + dir * i);
+            T plot = GetTargetAt<T>(origin + dir * i);
             if (plot != null)
             {
                 plotResults.Add(plot);
@@ -55,28 +72,28 @@ public class PlotGrid : MonoBehaviour
         return plotResults;
     }
 
-    public List<Plot> GetPlotsOrthogonally(Vector2Int origin, int steps)
+    public List<T> GetPlotsOrthogonally<T>(Vector2Int origin, int steps) where T : class
     {
-        List<Plot> plotResults = new();
+        List<T> plotResults = new();
 
         if (steps == 1) // save on making a bunch of useless lists
         {
-            Plot plot = GetPlotInDirection(origin, Vector2Int.up);
+            T plot = GetPlotInDirection<T>(origin, Vector2Int.up);
             if (plot != null)
             {
                 plotResults.Add(plot);
             }
-            plot = GetPlotInDirection(origin, Vector2Int.right);
+            plot = GetPlotInDirection<T>(origin, Vector2Int.right);
             if (plot != null)
             {
                 plotResults.Add(plot);
             }
-            plot = GetPlotInDirection(origin, Vector2Int.down);
+            plot = GetPlotInDirection<T>(origin, Vector2Int.down);
             if (plot != null)
             {
                 plotResults.Add(plot);
             }
-            plot = GetPlotInDirection(origin, Vector2Int.left);
+            plot = GetPlotInDirection<T>(origin, Vector2Int.left);
             if (plot != null)
             {
                 plotResults.Add(plot);
@@ -84,48 +101,48 @@ public class PlotGrid : MonoBehaviour
             return plotResults;
         }
 
-        plotResults.AddRange(GetPlotsInDirection(origin, Vector2Int.up, steps));
-        plotResults.AddRange(GetPlotsInDirection(origin, Vector2Int.right, steps));
-        plotResults.AddRange(GetPlotsInDirection(origin, Vector2Int.down, steps));
-        plotResults.AddRange(GetPlotsInDirection(origin, Vector2Int.left, steps));
+        plotResults.AddRange(GetPlotsInDirection<T>(origin, Vector2Int.up, steps));
+        plotResults.AddRange(GetPlotsInDirection<T>(origin, Vector2Int.right, steps));
+        plotResults.AddRange(GetPlotsInDirection<T>(origin, Vector2Int.down, steps));
+        plotResults.AddRange(GetPlotsInDirection<T>(origin, Vector2Int.left, steps));
 
         return plotResults;
     }
 
-    public List<Plot> GetPlotsDiagonally(Vector2Int origin, int steps)
+    public List<T> GetPlotsDiagonally<T>(Vector2Int origin, int steps) where T : class
     {
-        List<Plot> plotResults = new();
+        List<T> plotResults = new();
 
         if (steps == 1) // save on making a bunch of useless lists
         {
-            plotResults.Add(GetPlotInDirection(origin, Vector2Int.up + Vector2Int.left));
-            plotResults.Add(GetPlotInDirection(origin, Vector2Int.up + Vector2Int.right));
-            plotResults.Add(GetPlotInDirection(origin, Vector2Int.down + Vector2Int.left));
-            plotResults.Add(GetPlotInDirection(origin, Vector2Int.down + Vector2Int.right));
+            plotResults.Add(GetPlotInDirection<T>(origin, Vector2Int.up + Vector2Int.left));
+            plotResults.Add(GetPlotInDirection<T>(origin, Vector2Int.up + Vector2Int.right));
+            plotResults.Add(GetPlotInDirection<T>(origin, Vector2Int.down + Vector2Int.left));
+            plotResults.Add(GetPlotInDirection<T>(origin, Vector2Int.down + Vector2Int.right));
             return plotResults;
         }
 
-        plotResults.AddRange(GetPlotsInDirection(origin, Vector2Int.up + Vector2Int.left, steps));
-        plotResults.AddRange(GetPlotsInDirection(origin, Vector2Int.up + Vector2Int.right, steps));
-        plotResults.AddRange(GetPlotsInDirection(origin, Vector2Int.down + Vector2Int.left, steps));
-        plotResults.AddRange(GetPlotsInDirection(origin, Vector2Int.down + Vector2Int.right, steps));
+        plotResults.AddRange(GetPlotsInDirection<T>(origin, Vector2Int.up + Vector2Int.left, steps));
+        plotResults.AddRange(GetPlotsInDirection<T>(origin, Vector2Int.up + Vector2Int.right, steps));
+        plotResults.AddRange(GetPlotsInDirection<T>(origin, Vector2Int.down + Vector2Int.left, steps));
+        plotResults.AddRange(GetPlotsInDirection<T>(origin, Vector2Int.down + Vector2Int.right, steps));
 
         return plotResults;
     }
 
-    public List<Plot> GetPlotsInRing(Vector2Int origin, int steps)
+    public List<T> GetPlotsInRing<T>(Vector2Int origin, int steps) where T : class
     {
-        List<Plot> plotResults = new();
+        List<T> plotResults = new();
 
-        plotResults.AddRange(GetPlotsOrthogonally(origin, steps));
-        plotResults.AddRange(GetPlotsDiagonally(origin, steps));
+        plotResults.AddRange(GetPlotsOrthogonally<T>(origin, steps));
+        plotResults.AddRange(GetPlotsDiagonally<T>(origin, steps));
 
         return plotResults;
     }
 
-    public List<Plot> GetPlotsInRadius(Vector2Int origin, float radius)
+    public List<T> GetPlotsInRadius<T>(Vector2Int origin, float radius) where T : class
     {
-        List<Plot> plotResults = new();
+        List<T> plotResults = new();
 
         for (int i = 0; i < allPlots.Length; i++)
         {
@@ -133,7 +150,14 @@ public class PlotGrid : MonoBehaviour
             float distance = (plotToEvaluate.Coords - origin).magnitude;
             if (distance <= radius && plotToEvaluate.Coords != origin)
             {
-                plotResults.Add(plotToEvaluate);
+                if (plotToEvaluate is T plot)
+                {
+                    plotResults.Add(plot);
+                }
+                else
+                {
+                    plotResults.Add(plotToEvaluate.Plant as T);
+                }
             }
         }
         return plotResults;

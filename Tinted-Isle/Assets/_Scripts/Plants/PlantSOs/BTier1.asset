@@ -1,0 +1,110 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 896cc38ce3062ab4ba6729a3054589e8, type: 3}
+  m_Name: BTier1
+  m_EditorClassIdentifier: Assembly-CSharp::PlantSO
+  Stage1: {fileID: 2250893151467517711, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  Stage2: {fileID: -6122111789870299419, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  Stage3: {fileID: 2899441650435199170, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  Stage4: {fileID: 28957958560412503, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
+  SeedItemInfo: {fileID: 11400000, guid: 7046c537560cea742851488134cd7099, type: 2}
+  FlowerItemInfo: {fileID: 11400000, guid: 2946dc5f633516047a30412890a200a7, type: 2}
+  MaxSeeds: 0
+  MaxFlowers: 0
+  Colors: 04000000
+  MaxGrowth: 2
+  Growth: 0.5
+  Value: 1
+  Tier: 1
+  CapMaxMoves: 0
+  MaxMoves: 3
+  EffectList:
+  - Name: Regression
+    CanStack: 0
+    BaseRange: 0
+    Shape:
+      shapes:
+      - Type: 0
+        Offset: {x: 0, y: 0}
+        Direction: {x: 0, y: 0}
+        Steps: 0
+        Radius: 0
+      shapeMasks: []
+      filterForCrops: 1
+      filterForColor: 0
+      sameColorAsSource: 0
+      _everyColorOtherThanSource: 0
+      _colorsToFilterFor: 
+      filterForTier: 0
+      tierToFilterFor: 0
+      randomInShape: 0
+      howManyRandom: 0
+    Condition:
+      Type: 4
+      validColors: 
+      validMoisture: 0
+      chance: 0
+      validGrowth: 0.5
+      validGrowthOrHigher: 0
+    Action:
+      Type: 4
+      GrowthChange: 0
+      MoistureChange: 0
+      ValueChange: 0
+      StageChange: -1
+      MoveLimit: 0
+      GeodeLifespan: 0
+      OvergrowthLifespan: 0
+    Activation: 5
+    CanApplyToPreviouslyAffected: 1
+    RemoveOutOfRange: 0
+    RemoveWhenConditionLost: 0
+  - Name: Fragility
+    CanStack: 0
+    BaseRange: 0
+    Shape:
+      shapes:
+      - Type: 0
+        Offset: {x: 0, y: 0}
+        Direction: {x: 0, y: 0}
+        Steps: 0
+        Radius: 0
+      shapeMasks: []
+      filterForCrops: 1
+      filterForColor: 0
+      sameColorAsSource: 0
+      _everyColorOtherThanSource: 0
+      _colorsToFilterFor: 
+      filterForTier: 0
+      tierToFilterFor: 0
+      randomInShape: 0
+      howManyRandom: 0
+    Condition:
+      Type: 0
+      validColors: 
+      validMoisture: 0
+      chance: 0
+      validGrowth: 0
+      validGrowthOrHigher: 0
+    Action:
+      Type: 5
+      GrowthChange: 0
+      MoistureChange: 0
+      ValueChange: 0
+      StageChange: 0
+      MoveLimit: 3
+      GeodeLifespan: 0
+      OvergrowthLifespan: 0
+    Activation: 0
+    CanApplyToPreviouslyAffected: 0
+    RemoveOutOfRange: 1
+    RemoveWhenConditionLost: 0

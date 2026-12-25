@@ -1,6 +1,7 @@
+using System;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public enum PlantColor
 {
@@ -15,38 +16,48 @@ public enum PlantColor
     Brown
 }
 
-public class Plant : MonoBehaviour
+public class Plant : Effectable
 {
     public PlantSO PlantSO;
+
+    public int Tier => _tier;
+    public int ChainConnections => _chainConnections;
+    public List<PlantColor> Colors => _colors;
+
     [Header("Renderer")]
-    [SerializeField] SpriteRenderer spriteRenderer;
-    [Header("Harvest")]
-    [SerializeField] int maxSeeds;
-    [SerializeField] int maxFlowers;
+    [SerializeField] SpriteRenderer _spriteRenderer;
     [Header("Animation Effects")]
     [SerializeField] PlantAnimations _animations;
-    
-    public List<PlantColor> Colors = new();
-    public float MaxGrowth;
-    public float Growth;
-    public int Value;
-    public int Stage = 1;
-    public int Tier;
-    public int ChainConnections;
-    [DoNotSerialize] public bool CapMaxMoves;
-    public int MaxMoves;
+    [Space]
+    [SerializeField] GameObject _effectsContainer;
+    [SerializeField] GameObject _statusesContainer;
 
-    private int timesMoved;
-    private float growthAdd;
-    private int valueAdd;
+    public bool QueueForRegression;
+    public Action OnGrowth;
+    public Action OnMovement;
+    public Action OnPlacement;
 
-    [SerializeField] Plot homePlot;
-    [SerializeField] List<EffectGiver> effectGivers;
+    private List<PlantColor> _colors = new();
+    private int _maxSeeds;
+    private int _maxFlowers;
+    private float _maxGrowth;
+    private float _growth;
+    private int _value;
+    private int _stage = 1;
+    private int _chainConnections;
+    private int _tier;
+    private float _growthAdd;
+    private int _valueAdd;
+
+    private Plot _homePlot;
+    [SerializeField] List<EffectGiver> _effectGivers;
+
+    public Effect[] GetEffects() => _effectsContainer.GetComponents<Effect>();
 
     private void Awake()
     {
-        homePlot = GetComponentInParent<Plot>();
-        effectGivers = new List<EffectGiver>(GetComponents<EffectGiver>());
+        _homePlot = GetComponentInParent<Plot>();
+        _effectGivers = new List<EffectGiver>(GetComponents<EffectGiver>());
     }
 
     public void GiveNewSOWithoutResettingValues(PlantSO plantSO)
@@ -57,11 +68,65 @@ public class Plant : MonoBehaviour
         UpdateSprite();
     }
 
+    public void PlantCrop(PlantSO plantSO)
+    {
+        PlantSO = plantSO;
+        ResetValues();
+    }
+
+    private void ResetValues()
+    {
+        _colors.AddRange(PlantSO.Colors);
+        _maxGrowth = PlantSO.MaxGrowth;
+        _growth = PlantSO.Growth;
+        _value = PlantSO.Value;
+        _stage = 1;
+        _tier = PlantSO.Tier;
+        _chainConnections = 0;
+        QueueForRegression = false;
+    }
+
+    public void MovePlantToPlot(Plot plot)
+    {
+        plot.Plant.CopyValuesTo(plantToCopy: this);
+        plot.Plant.CopyEffectsTo(GetComponents<Effect>());
+        plot.Plant.OnMovement?.Invoke();
+    }
+
+    private void CopyEffectsTo(Effect[] effectsToCopy)
+    {
+        for (int i = 0; i < effectsToCopy.Length; i++)
+        {
+            Effect effect = effectsToCopy[i];
+            if (effect.Definition.EffectStaysWhenPlantIsMoved)
+            {
+                _homePlot.gameObject.AddComponent<Effect>().CopyTo(effectToCopy: effect);
+            }
+        }
+    }
+
+    private void CopyValuesTo(Plant plantToCopy)
+    {
+        PlantSO = plantToCopy.PlantSO;
+        _colors = new(plantToCopy.Colors);
+        _maxSeeds = plantToCopy._maxSeeds;
+        _maxFlowers = plantToCopy._maxFlowers;
+        _maxGrowth = plantToCopy._maxGrowth;
+        _growth = plantToCopy._growth;
+        _value = plantToCopy._value;
+        _stage = plantToCopy._stage;
+        _chainConnections = plantToCopy._chainConnections;
+        _tier = plantToCopy._tier;
+        _growthAdd = plantToCopy._growthAdd; // copying these over might not be correct. we'll find out, won't we?
+        _valueAdd = plantToCopy._valueAdd;
+        InitializeEffectGivers();
+    }
+
     public void SendToGardenPlot(GameObject targetContainer, bool firstTimePlaced, Plot plot, PlantSO plantSO)
     {
-        int stage = Stage;
+        int stage = _stage;
         plot.Plant.InitializePlant(plantSO);
-        plot.Plant.Stage = stage;
+        plot.Plant._stage = stage;
         plot.Plant.UpdateSprite();
         if (this != plot.Plant)
         {
@@ -89,12 +154,12 @@ public class Plant : MonoBehaviour
 
     public void NullPlot()
     {
-        transform.parent = homePlot.transform;
+        transform.parent = _homePlot.transform;
         transform.localPosition = Vector3.zero;
         PlantSO = null;
-        Stage = 0;
-        Colors.Clear();
-        spriteRenderer.sprite = null;
+        _stage = 0;
+        _colors.Clear();
+        _spriteRenderer.sprite = null;
 
         EffectGiver[] giverComponents = GetComponents<EffectGiver>();
         for (int i = 0; i < giverComponents.Length; i++)
@@ -107,10 +172,10 @@ public class Plant : MonoBehaviour
 
     public void Harvest()
     {
-        if (Stage == 4)
+        if (_stage == 4)
         {
-            int seedsAmount = Random.Range(1, maxSeeds);
-            int flowersAmount = Random.Range(1, maxFlowers);
+            int seedsAmount = Random.Range(1, _maxSeeds);
+            int flowersAmount = Random.Range(1, _maxFlowers);
 
             for (int i = 0; i < flowersAmount; i++)
             {
@@ -127,7 +192,7 @@ public class Plant : MonoBehaviour
 
     public void PickUp(Plot plot, Transform parentTarget)
     {
-        homePlot = plot;
+        _homePlot = plot;
         transform.parent = parentTarget;
         transform.localPosition = Vector3.zero;
         ClearAllEffects();
@@ -135,21 +200,30 @@ public class Plant : MonoBehaviour
 
     public float GetEffectiveGrowth()
     {
-        return Growth + growthAdd;
+        return _growth + _growthAdd;
     }
 
     public void AddFlatGrowth(float addGrowth)
     {
-        growthAdd += addGrowth;
+        _growthAdd += addGrowth;
     }
 
     public void AddFlatValue(int addvalue)
     {
-        valueAdd += addvalue;
+        _valueAdd += addvalue;
     }
 
     public void Grow()
     {
+        if (QueueForRegression)
+        {
+            QueueForRegression = false;
+            _stage = Mathf.Clamp(_stage - 1, 1, 4);
+            UpdateSprite();
+            StartCoroutine(_animations.RegressEffect());
+            return;
+        }
+
         if (PlantSO != null)
         {
             DetermineGrowth();
@@ -160,9 +234,9 @@ public class Plant : MonoBehaviour
 
     private void ClearAllEffects()
     {
-        for (int i = 0; i < effectGivers.Count; i++)
+        for (int i = 0; i < _effectGivers.Count; i++)
         {
-            effectGivers[i].RemoveAllActiveEffects();
+            _effectGivers[i].RemoveAllActiveEffects();
         }
     }
 
@@ -170,7 +244,7 @@ public class Plant : MonoBehaviour
     {
         int plantGrowthDelta = 0;
 
-        float clampedGrowth = Mathf.Clamp(Growth + growthAdd, 0f, 2f);
+        float clampedGrowth = Mathf.Clamp(_growth + _growthAdd, 0f, 2f);
 
         if (clampedGrowth <= 1f)
         {
@@ -181,12 +255,12 @@ public class Plant : MonoBehaviour
             plantGrowthDelta = Random.value + 1 <= clampedGrowth ? 2 : 1;
         }
 
-        Stage = Mathf.Clamp(Stage + plantGrowthDelta, 1, 4);
+        _stage = Mathf.Clamp(_stage + plantGrowthDelta, 1, 4);
     }
 
     private void InitializePlant(PlantSO plantSO)
     {
-        transform.parent = homePlot.transform;
+        transform.parent = _homePlot.transform;
         transform.localPosition = Vector3.zero;
 
         PlantSO = plantSO;
@@ -202,15 +276,15 @@ public class Plant : MonoBehaviour
 
     private void InitializeEffectGivers()
     {
-        effectGivers = new List<EffectGiver>(GetComponents<EffectGiver>());
+        _effectGivers = new List<EffectGiver>(GetComponents<EffectGiver>());
 
-        int effectGiversDifference = (effectGivers.Count - PlantSO.EffectList.Count);
+        int effectGiversDifference = (_effectGivers.Count - PlantSO.EffectList.Count);
         if (effectGiversDifference > 0)
         {
             for (int i = 0; i < effectGiversDifference; i++)
             {
-                Destroy(effectGivers[^1]);
-                effectGivers.RemoveAt(effectGivers.Count - 1);
+                Destroy(_effectGivers[^1]);
+                _effectGivers.RemoveAt(_effectGivers.Count - 1);
             }
         }
         if (effectGiversDifference < 0)
@@ -218,41 +292,38 @@ public class Plant : MonoBehaviour
             for (int i = 0; i < Mathf.Abs(effectGiversDifference); i++)
             {
                 EffectGiver newGiver = this.gameObject.AddComponent<EffectGiver>();
-                effectGivers.Add(newGiver);
+                _effectGivers.Add(newGiver);
             }
         }
 
-        for (int i = 0; i < effectGivers.Count; i++)
+        for (int i = 0; i < _effectGivers.Count; i++)
         {
-            effectGivers[i].EffectDef = PlantSO.EffectList[i];
+            _effectGivers[i].EffectDef = PlantSO.EffectList[i];
         }
     }
 
     private void LoadSOBaseStats()
     {
-        maxSeeds = PlantSO.MaxSeeds;
-        maxFlowers = PlantSO.MaxFlowers;
-        Colors.AddRange(PlantSO.Colors);
-        MaxGrowth = PlantSO.MaxGrowth;
-        Growth = PlantSO.Growth;
-        Value = PlantSO.Value;
-        Tier = PlantSO.Tier;
-        CapMaxMoves = PlantSO.CapMaxMoves;
-        MaxMoves = PlantSO.MaxMoves;
+        _maxSeeds = PlantSO.MaxSeeds;
+        _maxFlowers = PlantSO.MaxFlowers;
+        _colors.AddRange(PlantSO.Colors);
+        _maxGrowth = PlantSO.MaxGrowth;
+        _growth = PlantSO.Growth;
+        _value = PlantSO.Value;
+        _tier = PlantSO.Tier;
     }
 
     private void ResetStats()
     {
-        ChainConnections = 0;
-        timesMoved = 0;
-        growthAdd = 0;
-        valueAdd = 0;
-        Stage = 1;
+        _chainConnections = 0;
+        _growthAdd = 0;
+        _valueAdd = 0;
+        _stage = 1;
     }
 
     private void UpdateSprite()
     {
-        spriteRenderer.sprite = Stage switch
+        _spriteRenderer.sprite = _stage switch
         {
             2 => PlantSO.Stage2,
             3 => PlantSO.Stage3,
