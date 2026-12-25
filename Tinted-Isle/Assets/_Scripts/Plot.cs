@@ -9,7 +9,7 @@ public enum Moisture
     Marsh
 }
 
-public class Plot : Effectable
+public class Plot : MonoBehaviour
 {
     [SerializeField] SpriteRenderer spriteRenderer;
     [SerializeField] GameObject _effectsContainer;
@@ -29,6 +29,18 @@ public class Plot : Effectable
     public bool HasPlant;
 
     public Effect[] GetEffects() => _effectsContainer.GetComponents<Effect>();
+    public Effect[] GetStatuses() => _statusesContainer.GetComponents<Effect>();
+    public void AddEffect(EffectDefinition effectDef, EffectGiver originGiver) => _effectsContainer.AddComponent<Effect>().Initialize(effectDef, this, originGiver);
+    public void AddCopiedStatus(Effect effectToCopy) => _effectsContainer.AddComponent<Effect>().CopyTo(effectToCopy);
+
+    public void ClearAllEffects()
+    {
+        Effect[] allEffects = GetEffects();
+        for (int i = 0; i < allEffects.Length; i++)
+        {
+            allEffects[i].RemoveEffect();
+        }
+    }
 
     public void ChangeMoisture(int delta)
     {
@@ -39,7 +51,7 @@ public class Plot : Effectable
     {
         HasPlant = true;
         Plant.gameObject.SetActive(true);
-        Plant.SendToGardenPlot(gameObject, true, this, plantSO);
+        Plant.PlantCrop(plantSO);
     }
 
     public void HarvestCrop()
@@ -59,32 +71,6 @@ public class Plot : Effectable
             {
                 HasPlant = true;
             }
-        }
-        GameManager gameManager = FindFirstObjectByType<GameManager>();
-        gameManager.UpdateGrowth.AddListener(WhenGrowthHappens);
-        gameManager.BeforeUpdateGrowth.AddListener(BeforeGrowthHappens);
-    }
-
-    private void BeforeGrowthHappens() // called the frame before growth
-    {
-        EffectGiver[] giverComponents = GetComponentsInChildren<EffectGiver>();
-        for (int i = 0; i < giverComponents.Length; i++)
-        {
-            giverComponents[i].BeforeDayStart();
-        }
-    }
-
-    private void WhenGrowthHappens()
-    {
-        if (Plant != null)
-        {
-            Plant.Grow();
-        }
-
-        EffectGiver[] giverComponents = GetComponentsInChildren<EffectGiver>();
-        for (int i = 0; i < giverComponents.Length; i++)
-        {
-            giverComponents[i].DayStarted();
         }
     }
 

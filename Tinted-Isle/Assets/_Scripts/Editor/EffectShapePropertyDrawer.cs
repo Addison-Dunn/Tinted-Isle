@@ -8,19 +8,19 @@ public class EffectShapePropertyDrawer : PropertyDrawer
     {
         EditorGUI.BeginProperty(position, label, property);
 
-        EditorGUILayout.PropertyField(property.FindPropertyRelative("shapes"));
-        //EditorGUILayout.PropertyField(property.FindPropertyRelative("shapeMasks"));   frick this thing for now
+        EditorGUILayout.PropertyField(property.FindPropertyRelative("_shapes"));
+        //EditorGUILayout.PropertyField(property.FindPropertyRelative("_shapeMasks"));   frick this thing for now
 
         EditorGUILayout.Space(10f);
         var indent = EditorGUI.indentLevel;
         EditorGUI.indentLevel = 1;
-        EditorGUILayout.PropertyField(property.FindPropertyRelative("filterForCrops"));
+        EditorGUILayout.PropertyField(property.FindPropertyRelative("_filterForCrops"));
 
-        SerializedProperty colorFilterBool = property.FindPropertyRelative("filterForColor");
+        SerializedProperty colorFilterBool = property.FindPropertyRelative("_filterForColor");
         EditorGUILayout.PropertyField(colorFilterBool);
         if (colorFilterBool.boolValue)
         {
-            SerializedProperty sameColorBool = property.FindPropertyRelative("sameColorAsSource");
+            SerializedProperty sameColorBool = property.FindPropertyRelative("_sameColorAsSource");
             SerializedProperty oppositeColorBool = property.FindPropertyRelative("_everyColorOtherThanSource");
             if (!sameColorBool.boolValue && !oppositeColorBool.boolValue)
             {
@@ -36,18 +36,18 @@ public class EffectShapePropertyDrawer : PropertyDrawer
             }
         }
 
-        SerializedProperty tierFilterBool = property.FindPropertyRelative("filterForTier");
+        SerializedProperty tierFilterBool = property.FindPropertyRelative("_filterForTier");
         EditorGUILayout.PropertyField(tierFilterBool);
         if (tierFilterBool.boolValue)
         {
-            EditorGUILayout.PropertyField(property.FindPropertyRelative("tierToFilterFor"));
+            EditorGUILayout.PropertyField(property.FindPropertyRelative("_tierToFilterFor"));
         }
 
-        SerializedProperty randomInShapeBool = property.FindPropertyRelative("randomInShape");
+        SerializedProperty randomInShapeBool = property.FindPropertyRelative("_randomInShape");
         EditorGUILayout.PropertyField(randomInShapeBool);
         if (randomInShapeBool.boolValue)
         {
-            EditorGUILayout.PropertyField(property.FindPropertyRelative("howManyRandom"));
+            EditorGUILayout.PropertyField(property.FindPropertyRelative("_howManyRandom"));
         }
         EditorGUI.indentLevel = indent;
         EditorGUI.EndProperty();

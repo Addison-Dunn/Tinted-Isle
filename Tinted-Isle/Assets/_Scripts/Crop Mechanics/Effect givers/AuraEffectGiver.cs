@@ -3,30 +3,92 @@ using UnityEngine;
 
 public class AuraEffectGiver : EffectGiver
 {
-    private List<IEffectReceiver> _affected = new();
-
-
+    public override void DisableEffectGiver()
+    {
+        base.DisableEffectGiver();
+        for (int i = 0; i < _affected.Count; i++)
+        {
+            Plot plot = _affected[i];
+            if (IsEffectPresent(plot, out Effect effect))
+            {
+                effect.RemoveStack();
+            }
+        }
+        _affected.Clear();
+    }
 
     private void Update()
     {
-        var targets = EffectDef.Action.AttachEffectTo switch
+        List<Plot> targetPlots = EffectDef.Shape.GetPlotsInShape(_plot.Coords);
+
+        for (int i = 0; i < targetPlots.Count; i++)
         {
-            EffectTarget.Plant => EffectDef.Shape.GetPlotsInShape<Plant>(transform.position),
-            EffectTarget.Plot => EffectDef.Shape.GetPlotsInShape<Plot>(transform.position),
-            _ => null
-        };
+            Plot plot = targetPlots[i];
+
+            bool conditionMet = EffectDef.Condition.CheckCondition(plot);
+            if (conditionMet && (!IsPlotInAffectedList(plot, out _) || EffectDef.CanApplyToPreviouslyAffected))
+            {
+                AddEffect(plot);
+            }
+
+            if (!conditionMet && IsPlotInAffectedList(plot, out int index))
+            {
+                RemoveEffect(index);
+            }
+        }
     }
 
-    private List<IEffectReceiver> GetEffectTargets()
+    private void AddEffect(Plot plot)
     {
-
-        return EffectDef.Action.AttachEffectTo switch
+        if (IsEffectPresent(plot, out Effect effectAlreadyAttached))
         {
-            EffectTarget.Plant => EffectDef.Shape.GetPlotsInShape<Plant>(transform.position),
-            EffectTarget.Plot => EffectDef.Shape.GetPlotsInShape<Plot>(transform.position)
-        };
-        // if using transform.position becomes a problem, I recommend putting the effect givers
-        // on their own empty game object. Yes, we could just get a reference to the plot in awake
-        // and use its coords, but let's keep this system as decoupled as possible
+            if (EffectDef.CanStack)
+            {
+                effectAlreadyAttached.AddStack();
+                _affected.Add(plot);
+            }
+            return;
+        }
+
+        plot.AddEffect(EffectDef, this);
+        _affected.Add(plot);
+    }
+
+    private void RemoveEffect(int index)
+    {
+        Plot plot = _affected[index];
+        if (IsEffectPresent(plot, out Effect effectAlreadyAttached))
+        {
+            effectAlreadyAttached.RemoveStack();
+        }
+        _affected.RemoveAt(index);
+    }
+
+    private bool IsEffectPresent(Plot plot, out Effect effectAlreadyAttached)
+    {
+        Effect[] allCurrentlyAttachedEffects = plot.GetEffects();
+        for (int i = 0; i < allCurrentlyAttachedEffects.Length; i++)
+        {
+            Effect attachedEffect = allCurrentlyAttachedEffects[i];
+            if (attachedEffect.IsEqual(EffectDef))
+            {
+                effectAlreadyAttached = attachedEffect;
+                return true;
+            }
+        }
+        effectAlreadyAttached = null;
+        return false;
+    }
+
+    private bool IsPlotInAffectedList(Plot plotToSearchFor, out int index)
+    {
+        for (index = 0; index < _affected.Count; index++)
+        {
+            if (_affected[index] == plotToSearchFor)
+            {
+                return true;
+            }
+        }
+        return false;
     }
 }

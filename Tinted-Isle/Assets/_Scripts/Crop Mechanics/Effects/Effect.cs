@@ -10,18 +10,18 @@ public class Effect : MonoBehaviour
     private EffectDefinition _definition;
     private EffectAction _action;
     private Plot _plot;
-    private Plot _originPlot;
+    private EffectGiver _originGiver;
 
     private bool _applied;
     [SerializeField][ReadOnly] int stackCount;
 
-    public Effect Initialize(EffectDefinition definition, Plot plot, Plot originPlot)
+    public Effect Initialize(EffectDefinition definition, Plot plot, EffectGiver originGiver)
     {
         _action = definition.Action;
         _effectName = definition.Name;
         _plot = plot;
         _definition = definition;
-        _originPlot = originPlot;
+        _originGiver = originGiver;
 
         stackCount = 1;
         return this;
@@ -33,7 +33,7 @@ public class Effect : MonoBehaviour
         _effectName = effectToCopy._effectName;
         _action = effectToCopy._action;
         _plot = effectToCopy._plot;
-        _originPlot = effectToCopy._originPlot;
+        _originGiver = effectToCopy._originGiver;
         _applied = effectToCopy._applied;
     }
 
@@ -49,6 +49,12 @@ public class Effect : MonoBehaviour
         {
             Destroy(this);
         }
+    }
+
+    public void RemoveEffect()
+    {
+        _originGiver.EffectTargetWasRemoved(_plot);
+        Destroy(this);
     }
 
     public bool IsEqual(EffectDefinition definition)
@@ -123,7 +129,7 @@ public class Effect : MonoBehaviour
     {
         if (TryGetPlant(plot, out Plant plant))
         {
-            plant.AddFlatGrowth(growthChange);
+            plant.ChangeFlatGrowth(growthChange);
             _applied = !_applied;
         }
     }
@@ -145,7 +151,7 @@ public class Effect : MonoBehaviour
     {
         if (TryGetPlant(plot, out Plant plant))
         {
-            plant.GiveNewSOWithoutResettingValues(_originPlot.Plant.PlantSO);
+            plant.GiveNewSOWithoutResettingValues(_originGiver.Plot.Plant.PlantSO);
             Destroy(this);
         }
     }
@@ -163,8 +169,8 @@ public class Effect : MonoBehaviour
     {
         if (TryGetPlant(plot, out Plant plant))
         {
-            plant.CapMaxMoves = true;
-            plant.MaxMoves = maxMoveCount;
+            //plant.CapMaxMoves = true;
+            //plant.MaxMoves = maxMoveCount;
             Destroy(this);
         }
     }

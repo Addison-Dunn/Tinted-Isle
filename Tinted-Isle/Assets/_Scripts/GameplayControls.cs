@@ -157,7 +157,7 @@ public class GameplayControls : MonoBehaviour
                 plot.HasPlant = true;
                 Plant heldFlower = _carryShovelTransform.GetComponentInChildren<Plant>();
                 plot.Plant.gameObject.SetActive(true);
-                heldFlower.SendToGardenPlot(plot.gameObject, false, plot, heldFlower.PlantSO);
+                heldFlower.MovePlantToPlot(plot);
             }
         }
     }

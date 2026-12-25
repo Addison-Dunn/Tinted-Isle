@@ -16,7 +16,7 @@ public enum PlantColor
     Brown
 }
 
-public class Plant : Effectable
+public class Plant : MonoBehaviour
 {
     public PlantSO PlantSO;
 
@@ -28,9 +28,6 @@ public class Plant : Effectable
     [SerializeField] SpriteRenderer _spriteRenderer;
     [Header("Animation Effects")]
     [SerializeField] PlantAnimations _animations;
-    [Space]
-    [SerializeField] GameObject _effectsContainer;
-    [SerializeField] GameObject _statusesContainer;
 
     public bool QueueForRegression;
     public Action OnGrowth;
@@ -52,14 +49,6 @@ public class Plant : Effectable
     private Plot _homePlot;
     [SerializeField] List<EffectGiver> _effectGivers;
 
-    public Effect[] GetEffects() => _effectsContainer.GetComponents<Effect>();
-
-    private void Awake()
-    {
-        _homePlot = GetComponentInParent<Plot>();
-        _effectGivers = new List<EffectGiver>(GetComponents<EffectGiver>());
-    }
-
     public void GiveNewSOWithoutResettingValues(PlantSO plantSO)
     {
         PlantSO = plantSO;
@@ -71,123 +60,27 @@ public class Plant : Effectable
     public void PlantCrop(PlantSO plantSO)
     {
         PlantSO = plantSO;
+        LoadSOBaseStats();
         ResetValues();
-    }
-
-    private void ResetValues()
-    {
-        _colors.AddRange(PlantSO.Colors);
-        _maxGrowth = PlantSO.MaxGrowth;
-        _growth = PlantSO.Growth;
-        _value = PlantSO.Value;
-        _stage = 1;
-        _tier = PlantSO.Tier;
-        _chainConnections = 0;
-        QueueForRegression = false;
+        InitializeEffectGivers();
+        UpdateSprite();
+        StartCoroutine(_animations.Shake());
+        StartCoroutine(_animations.RegressEffect());
     }
 
     public void MovePlantToPlot(Plot plot)
     {
+        _homePlot.ClearAllEffects();
         plot.Plant.CopyValuesTo(plantToCopy: this);
-        plot.Plant.CopyEffectsTo(GetComponents<Effect>());
-        plot.Plant.OnMovement?.Invoke();
-    }
-
-    private void CopyEffectsTo(Effect[] effectsToCopy)
-    {
-        for (int i = 0; i < effectsToCopy.Length; i++)
-        {
-            Effect effect = effectsToCopy[i];
-            if (effect.Definition.EffectStaysWhenPlantIsMoved)
-            {
-                _homePlot.gameObject.AddComponent<Effect>().CopyTo(effectToCopy: effect);
-            }
-        }
-    }
-
-    private void CopyValuesTo(Plant plantToCopy)
-    {
-        PlantSO = plantToCopy.PlantSO;
-        _colors = new(plantToCopy.Colors);
-        _maxSeeds = plantToCopy._maxSeeds;
-        _maxFlowers = plantToCopy._maxFlowers;
-        _maxGrowth = plantToCopy._maxGrowth;
-        _growth = plantToCopy._growth;
-        _value = plantToCopy._value;
-        _stage = plantToCopy._stage;
-        _chainConnections = plantToCopy._chainConnections;
-        _tier = plantToCopy._tier;
-        _growthAdd = plantToCopy._growthAdd; // copying these over might not be correct. we'll find out, won't we?
-        _valueAdd = plantToCopy._valueAdd;
-        InitializeEffectGivers();
-    }
-
-    public void SendToGardenPlot(GameObject targetContainer, bool firstTimePlaced, Plot plot, PlantSO plantSO)
-    {
-        int stage = _stage;
-        plot.Plant.InitializePlant(plantSO);
-        plot.Plant._stage = stage;
+        plot.Plant.InitializeEffectGivers();
+        plot.Plant.CopyStatusesTo(_homePlot.GetStatuses());
         plot.Plant.UpdateSprite();
-        if (this != plot.Plant)
+        plot.Plant.OnMovement?.Invoke();
+        
+        if (this != plot.Plant) // we should make it if a player picks up a plant just to put it back to its original spot, it'll just count as a cancelled move
         {
             NullPlot();
         }
-        else if (firstTimePlaced)
-        {
-            StartCoroutine(plot.Plant._animations.Shake());
-            StartCoroutine(plot.Plant._animations.RegressEffect());
-        }
-        
-        EffectGiver[] giverComponents = plot.Plant.GetComponents<EffectGiver>();
-        for (int i = 0; i < giverComponents.Length; i++)
-        {
-            if (firstTimePlaced)
-            {
-                giverComponents[i].PlantPlaced(plot);
-            }
-            else
-            {
-                giverComponents[i].PlantMoved(plot);
-            }
-        }
-    }
-
-    public void NullPlot()
-    {
-        transform.parent = _homePlot.transform;
-        transform.localPosition = Vector3.zero;
-        PlantSO = null;
-        _stage = 0;
-        _colors.Clear();
-        _spriteRenderer.sprite = null;
-
-        EffectGiver[] giverComponents = GetComponents<EffectGiver>();
-        for (int i = 0; i < giverComponents.Length; i++)
-        {
-            giverComponents[i].DisableEffectGiver();
-        }
-
-        gameObject.SetActive(false);
-    }
-
-    public void Harvest()
-    {
-        if (_stage == 4)
-        {
-            int seedsAmount = Random.Range(1, _maxSeeds);
-            int flowersAmount = Random.Range(1, _maxFlowers);
-
-            for (int i = 0; i < flowersAmount; i++)
-            {
-                InventoryManager.Instance.DropItemForPickup(PlantSO.FlowerItemInfo, transform.position);
-            }
-
-            for (int i = 0; i < seedsAmount; i++)
-            {
-                InventoryManager.Instance.DropItemForPickup(PlantSO.SeedItemInfo, transform.position);
-            }
-        }
-        NullPlot();
     }
 
     public void PickUp(Plot plot, Transform parentTarget)
@@ -195,22 +88,18 @@ public class Plant : Effectable
         _homePlot = plot;
         transform.parent = parentTarget;
         transform.localPosition = Vector3.zero;
-        ClearAllEffects();
     }
 
-    public float GetEffectiveGrowth()
+    public float GetEffectiveGrowth() => _growth + _growthAdd;
+
+    public void ChangeFlatGrowth(float changeGrowth)
     {
-        return _growth + _growthAdd;
+        _growthAdd += changeGrowth;
     }
 
-    public void AddFlatGrowth(float addGrowth)
+    public void ChangeFlatValue(int changeValue)
     {
-        _growthAdd += addGrowth;
-    }
-
-    public void AddFlatValue(int addvalue)
-    {
-        _valueAdd += addvalue;
+        _valueAdd += changeValue;
     }
 
     public void Grow()
@@ -232,12 +121,85 @@ public class Plant : Effectable
         }
     }
 
-    private void ClearAllEffects()
+    public void Harvest()
     {
-        for (int i = 0; i < _effectGivers.Count; i++)
+        if (_stage == 4)
         {
-            _effectGivers[i].RemoveAllActiveEffects();
+            int seedsAmount = Random.Range(1, _maxSeeds);
+            int flowersAmount = Random.Range(1, _maxFlowers);
+
+            DropItem(PlantSO.SeedItemInfo, seedsAmount);
+            DropItem(PlantSO.FlowerItemInfo, flowersAmount);
         }
+        NullPlot();
+
+        void DropItem(ItemInfo item, int count) // the rare local method... I gotta take a picture of this...
+        {
+            for (int i = 0; i < count; i++)
+            {
+                InventoryManager.Instance.DropItemForPickup(item, transform.position);
+            }
+        }
+    }
+
+    private void Awake()
+    {
+        _homePlot = GetComponentInParent<Plot>();
+        _effectGivers = new List<EffectGiver>(GetComponents<EffectGiver>());
+    }
+
+    private void Start()
+    {
+        FindFirstObjectByType<GameManager>().UpdateGrowth.AddListener(Grow);
+    }
+
+    private void ResetValues()
+    {
+        _stage = 1;
+        _chainConnections = 0;
+        QueueForRegression = false;
+    }
+
+    private void CopyStatusesTo(Effect[] statusesToCopy)
+    {
+        for (int i = 0; i < statusesToCopy.Length; i++)
+        {
+            _homePlot.AddCopiedStatus(statusesToCopy[i]);
+        }
+    }
+
+    private void CopyValuesTo(Plant plantToCopy)
+    {
+        PlantSO = plantToCopy.PlantSO;
+        _colors = new(plantToCopy.Colors);
+        _maxSeeds = plantToCopy._maxSeeds;
+        _maxFlowers = plantToCopy._maxFlowers;
+        _maxGrowth = plantToCopy._maxGrowth;
+        _growth = plantToCopy._growth;
+        _value = plantToCopy._value;
+        _stage = plantToCopy._stage;
+        _chainConnections = plantToCopy._chainConnections;
+        _tier = plantToCopy._tier;
+        _growthAdd = plantToCopy._growthAdd; // copying these over might not be correct. we'll find out, won't we?
+        _valueAdd = plantToCopy._valueAdd;
+    }
+
+    private void NullPlot()
+    {
+        transform.parent = _homePlot.transform;
+        transform.localPosition = Vector3.zero;
+        PlantSO = null;
+        _stage = 0;
+        _colors.Clear();
+        _spriteRenderer.sprite = null;
+
+        EffectGiver[] giverComponents = GetComponents<EffectGiver>();
+        for (int i = 0; i < giverComponents.Length; i++)
+        {
+            giverComponents[i].DisableEffectGiver();
+        }
+
+        gameObject.SetActive(false);
     }
 
     private void DetermineGrowth()
@@ -258,47 +220,31 @@ public class Plant : Effectable
         _stage = Mathf.Clamp(_stage + plantGrowthDelta, 1, 4);
     }
 
-    private void InitializePlant(PlantSO plantSO)
-    {
-        transform.parent = _homePlot.transform;
-        transform.localPosition = Vector3.zero;
-
-        PlantSO = plantSO;
-        //Loading stats from ScriptableObject
-        LoadSOBaseStats();
-        InitializeEffectGivers();
-
-        //Reset per-plant stats
-        ResetStats();
-
-        UpdateSprite();
-    }
-
     private void InitializeEffectGivers()
     {
+        EffectGiver[] previousEffects = GetComponents<EffectGiver>();
+
+        for (int i = 0; i < previousEffects.Length; i++)
+        {
+            Destroy(previousEffects[i]);
+        }
+
         _effectGivers = new List<EffectGiver>(GetComponents<EffectGiver>());
 
-        int effectGiversDifference = (_effectGivers.Count - PlantSO.EffectList.Count);
-        if (effectGiversDifference > 0)
+        for (int i = 0; i < PlantSO.EffectList.Count; i++)
         {
-            for (int i = 0; i < effectGiversDifference; i++)
-            {
-                Destroy(_effectGivers[^1]);
-                _effectGivers.RemoveAt(_effectGivers.Count - 1);
-            }
-        }
-        if (effectGiversDifference < 0)
-        {
-            for (int i = 0; i < Mathf.Abs(effectGiversDifference); i++)
-            {
-                EffectGiver newGiver = this.gameObject.AddComponent<EffectGiver>();
-                _effectGivers.Add(newGiver);
-            }
-        }
+            EffectDefinition effectDef = PlantSO.EffectList[i];
+            EffectCategory effectCategory = effectDef.Category;
 
-        for (int i = 0; i < _effectGivers.Count; i++)
-        {
-            _effectGivers[i].EffectDef = PlantSO.EffectList[i];
+            EffectGiver newGiver = effectCategory switch
+            {
+                EffectCategory.Aura => gameObject.AddComponent<AuraEffectGiver>(),
+                EffectCategory.Blip => gameObject.AddComponent<EffectGiver>(),
+                EffectCategory.Status => gameObject.AddComponent<EffectGiver>(),
+                _ => gameObject.AddComponent<EffectGiver>()
+            };
+            _effectGivers.Add(newGiver);
+            newGiver.EffectDef = effectDef;
         }
     }
 
@@ -311,14 +257,6 @@ public class Plant : Effectable
         _growth = PlantSO.Growth;
         _value = PlantSO.Value;
         _tier = PlantSO.Tier;
-    }
-
-    private void ResetStats()
-    {
-        _chainConnections = 0;
-        _growthAdd = 0;
-        _valueAdd = 0;
-        _stage = 1;
     }
 
     private void UpdateSprite()
