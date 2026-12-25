@@ -5,10 +5,25 @@ using UnityEngine;
 public class EffectGiver : MonoBehaviour
 {
     public EffectDefinition EffectDef;
+    public Plot Plot => _plot;
 
-    public void Initialize(Plot plotParent, Plant plantAttachedTo)
+    private protected Plot _plot;
+
+    private protected List<Plot> _affected = new();
+
+    public void EffectTargetWasRemoved(Plot effectTarget)
     {
+        _affected.Remove(effectTarget);
+    }
 
+    private void Start()
+    {
+        _plot = GetComponentInParent<Plot>();
+    }
+
+    public virtual void DisableEffectGiver()
+    {
+        EffectDef = EffectDefinition.Empty;
     }
 
 

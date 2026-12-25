@@ -13,12 +13,6 @@ public enum ActionType
     Overgrowth,
 }
 
-public enum EffectTarget
-{
-    Plant,
-    Plot
-}
-
 [Serializable]
 public class EffectAction
 {
@@ -31,5 +25,4 @@ public class EffectAction
     public int MoveLimit;
     public int GeodeLifespan;
     public int OvergrowthLifespan;
-    public EffectTarget AttachEffectTo;
 }
