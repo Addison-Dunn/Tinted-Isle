@@ -25,29 +25,26 @@ MonoBehaviour:
   Growth: 0.5
   Value: 2
   Tier: 1
-  CapMaxMoves: 0
-  MaxMoves: 3
   EffectList:
-  - Name: Green -growth
-    CanStack: 1
+  - CanStack: 1
     BaseRange: 0
     Shape:
-      shapes:
+      _shapes:
       - Type: 5
         Offset: {x: 0, y: 0}
         Direction: {x: 0, y: 0}
         Steps: 1
         Radius: 0
-      shapeMasks: []
-      filterForCrops: 1
-      filterForColor: 0
-      sameColorAsSource: 0
+      _shapeMasks: []
+      _filterForCrops: 0
+      _filterForColor: 0
+      _sameColorAsSource: 0
       _everyColorOtherThanSource: 0
       _colorsToFilterFor: 
-      filterForTier: 0
-      tierToFilterFor: 0
-      randomInShape: 0
-      howManyRandom: 0
+      _filterForTier: 0
+      _tierToFilterFor: 0
+      _randomInShape: 0
+      _howManyRandom: 0
     Condition:
       Type: 0
       validColors: 
@@ -56,6 +53,7 @@ MonoBehaviour:
       validGrowth: 0
       validGrowthOrHigher: 0
     Action:
+      ID: Gt1_-Growth
       Type: 0
       GrowthChange: -0.4
       MoistureChange: 0
@@ -65,29 +63,30 @@ MonoBehaviour:
       GeodeLifespan: 0
       OvergrowthLifespan: 0
     Activation: 0
+    Category: 0
     CanApplyToPreviouslyAffected: 0
     RemoveOutOfRange: 1
-    RemoveWhenConditionLost: 0
-  - Name: Green +value
-    CanStack: 1
+    FollowPlantWhenMoved: 0
+    RemoveWhenConditionLost: 1
+  - CanStack: 1
     BaseRange: 0
     Shape:
-      shapes:
+      _shapes:
       - Type: 5
         Offset: {x: 0, y: 0}
         Direction: {x: 0, y: 0}
         Steps: 1
         Radius: 0
-      shapeMasks: []
-      filterForCrops: 1
-      filterForColor: 0
-      sameColorAsSource: 0
+      _shapeMasks: []
+      _filterForCrops: 0
+      _filterForColor: 0
+      _sameColorAsSource: 0
       _everyColorOtherThanSource: 0
       _colorsToFilterFor: 
-      filterForTier: 0
-      tierToFilterFor: 0
-      randomInShape: 0
-      howManyRandom: 0
+      _filterForTier: 0
+      _tierToFilterFor: 0
+      _randomInShape: 0
+      _howManyRandom: 0
     Condition:
       Type: 0
       validColors: 
@@ -96,6 +95,7 @@ MonoBehaviour:
       validGrowth: 0
       validGrowthOrHigher: 0
     Action:
+      ID: Gt1_+Value
       Type: 2
       GrowthChange: -0.4
       MoistureChange: 0
@@ -105,37 +105,39 @@ MonoBehaviour:
       GeodeLifespan: 0
       OvergrowthLifespan: 0
     Activation: 0
+    Category: 0
     CanApplyToPreviouslyAffected: 0
     RemoveOutOfRange: 1
-    RemoveWhenConditionLost: 0
-  - Name: Spread
-    CanStack: 0
+    FollowPlantWhenMoved: 0
+    RemoveWhenConditionLost: 1
+  - CanStack: 0
     BaseRange: 0
     Shape:
-      shapes:
+      _shapes:
       - Type: 5
         Offset: {x: 0, y: 0}
         Direction: {x: 0, y: 0}
         Steps: 1
         Radius: 0
-      shapeMasks: []
-      filterForCrops: 1
-      filterForColor: 1
-      sameColorAsSource: 0
+      _shapeMasks: []
+      _filterForCrops: 1
+      _filterForColor: 1
+      _sameColorAsSource: 0
       _everyColorOtherThanSource: 1
       _colorsToFilterFor: 
-      filterForTier: 1
-      tierToFilterFor: 1
-      randomInShape: 1
-      howManyRandom: 1
+      _filterForTier: 1
+      _tierToFilterFor: 1
+      _randomInShape: 1
+      _howManyRandom: 1
     Condition:
       Type: 3
       validColors: 
       validMoisture: 0
-      chance: 1
+      chance: 0.25
       validGrowth: 0
       validGrowthOrHigher: 0
     Action:
+      ID: Spread
       Type: 3
       GrowthChange: -0.4
       MoistureChange: 0
@@ -144,7 +146,9 @@ MonoBehaviour:
       MoveLimit: 0
       GeodeLifespan: 0
       OvergrowthLifespan: 0
-    Activation: 2
-    CanApplyToPreviouslyAffected: 1
+    Activation: 1
+    Category: 1
+    CanApplyToPreviouslyAffected: 0
     RemoveOutOfRange: 0
+    FollowPlantWhenMoved: 0
     RemoveWhenConditionLost: 0
