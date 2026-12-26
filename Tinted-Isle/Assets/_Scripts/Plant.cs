@@ -19,11 +19,15 @@ public enum PlantColor
 
 public class Plant : MonoBehaviour
 {
+    public PlantMoving MoveComponent;
+    public PlantStatsHandler StatsComponent;
     public PlantSO PlantSO;
 
     public int Tier => _tier;
     public int ChainConnections => _chainConnections;
     public List<PlantColor> Colors => _colors;
+    public float BaseGrowth => _growth;
+    public int BaseValue => _value;
 
     [Header("Renderer")]
     [SerializeField] SpriteRenderer _spriteRenderer;
@@ -31,8 +35,10 @@ public class Plant : MonoBehaviour
     [SerializeField] PlantAnimations _animations;
 
     public bool QueueForRegression;
+    public Action OnTryToGrow;
+    public Action OnBeforeTryToGrow;
     public Action OnGrowth;
-    public Action OnBeforeGrowth;
+    public Action OnRegression;
     public Action OnMovement;
     public Action OnPlacement;
     public Action OnHarvest;
@@ -46,8 +52,6 @@ public class Plant : MonoBehaviour
     private int _stage = 1;
     private int _chainConnections;
     private int _tier;
-    [SerializeField] float _growthAdd;
-    private int _valueAdd;
 
     private Plot _homePlot;
     [SerializeField] List<EffectGiverComponent> _giverComponents;
@@ -68,136 +72,31 @@ public class Plant : MonoBehaviour
         InitializeEffectGivers();
         UpdateSprite();
 
-        StartCoroutine(_animations.Shake());
-        StartCoroutine(_animations.RegressEffect());
-
         OnPlacement?.Invoke();
     }
 
-    public void MovePlantToPlot(Plot plot)
+    public void TryToGrow()
     {
-        if (_homePlot == plot)
+        if (PlantSO == null)
         {
-            transform.parent = _homePlot.transform;
-            transform.localPosition = Vector3.zero;
             return;
         }
 
-        plot.Plant.CopyValuesTo(plantToCopy: this);
-        plot.Plant.InitializeEffectGivers();
-        plot.Plant.CopyStatusesTo(_homePlot.Statuses.GetEffectComponents());
-        plot.Plant.UpdateSprite();
-        plot.Plant.OnMovement?.Invoke();
-        
-        if (this != plot.Plant) // we should make it if a player picks up a plant just to put it back to its original spot, it'll just count as a cancelled move
+        OnBeforeTryToGrow?.Invoke();
+
+        if (StatsComponent.Regression(ref QueueForRegression))
         {
-            NullPlot();
+            OnRegression?.Invoke();
+            _stage--;
         }
-        else if (firstTimePlaced)
+        else if (StatsComponent.Growth(out int stageIncrease))
         {
-            StartCoroutine(plot.Plant._animations.Shake());
-            StartCoroutine(plot.Plant._animations.RegressEffect());
+            OnGrowth?.Invoke();
+            _stage = Mathf.Clamp(_stage + stageIncrease, 1, 4);
         }
-        
-        EffectGiver[] giverComponents = plot.Plant.GetComponents<EffectGiver>();
-        for (int i = 0; i < giverComponents.Length; i++)
-        {
-            if (firstTimePlaced)
-            {
-                giverComponents[i].PlantPlaced(plot);
-            }
-            else
-            {
-                giverComponents[i].PlantMoved(plot);
-            }
-        }
-    }
+        UpdateSprite();
 
-    public void NullPlot()
-    {
-        transform.parent = _homePlot.transform;
-        transform.localPosition = Vector3.zero;
-        PlantSO = null;
-        _stage = 0;
-        _colors.Clear();
-        _spriteRenderer.sprite = null;
-
-        EffectGiver[] giverComponents = GetComponents<EffectGiver>();
-        for (int i = 0; i < giverComponents.Length; i++)
-        {
-            giverComponents[i].DisableEffectGiver();
-        }
-
-        gameObject.SetActive(false);
-    }
-
-    public void Harvest()
-    {
-        if (_stage == 4)
-        {
-            int seedsAmount = Random.Range(1, _maxSeeds);
-            int flowersAmount = Random.Range(1, _maxFlowers);
-
-            for (int i = 0; i < flowersAmount; i++)
-            {
-                ItemInfo item = Instantiate(FindFirstObjectByType<GameManager>().EmptyFlowerItem);
-                item.PlantSO = PlantSO;
-                item.ID += PlantSO.name;
-                item.AddedValue = valueAdd;
-                item.Sprite = PlantSO.Flower;
-                InventoryManager.Instance.DropItemForPickup(item, transform.position);
-            }
-
-            for (int i = 0; i < seedsAmount; i++)
-            {
-                ItemInfo item = Instantiate(FindFirstObjectByType<GameManager>().EmptySeedItem);
-                item.PlantSO = PlantSO;
-                item.ID += PlantSO.name;
-                item.AddedValue = valueAdd;
-                item.Sprite = PlantSO.Seed;
-                InventoryManager.Instance.DropItemForPickup(item, transform.position);
-            }
-        }
-        NullPlot();
-    }
-
-    public void PickUp(Plot plot, Transform parentTarget)
-    {
-        transform.parent = parentTarget;
-        transform.localPosition = Vector3.zero;
-    }
-
-    public float GetEffectiveGrowth() => _growth + _growthAdd;
-
-    public void ChangeFlatGrowth(float changeGrowth)
-    {
-        _growthAdd += changeGrowth;
-    }
-
-    public void ChangeFlatValue(int changeValue)
-    {
-        _valueAdd += changeValue;
-    }
-
-    public void Grow()
-    {
-        OnBeforeGrowth?.Invoke();
-        if (QueueForRegression)
-        {
-            QueueForRegression = false;
-            _stage = Mathf.Clamp(_stage - 1, 1, 4);
-            UpdateSprite();
-            StartCoroutine(_animations.RegressEffect());
-            return;
-        }
-
-        if (PlantSO != null)
-        {
-            DetermineGrowth();
-            UpdateSprite();
-            StartCoroutine(_animations.GrowEffect());
-        }
-        OnGrowth?.Invoke();
+        OnTryToGrow?.Invoke();
     }
 
     public void Harvest()
@@ -211,7 +110,7 @@ public class Plant : MonoBehaviour
             DropItem(PlantSO.SeedItemInfo, seedsAmount);
             DropItem(PlantSO.FlowerItemInfo, flowersAmount);
         }
-        NullPlot();
+        NullPlant();
 
         void DropItem(ItemInfo item, int count) // the rare local method... I gotta take a picture of this...
         {
@@ -224,42 +123,11 @@ public class Plant : MonoBehaviour
 
     public void DestroyPlant()
     {
-        NullPlot();
+        NullPlant();
         // Could add a visual effect here for plant being destroyed
     }
 
-    private void Awake()
-    {
-        _homePlot = GetComponentInParent<Plot>();
-        _giverComponents = new List<EffectGiverComponent>(GetComponents<EffectGiverComponent>());
-    }
-
-    private void Start()
-    {
-        FindFirstObjectByType<GameManager>().UpdateGrowth.AddListener(Grow);
-    }
-
-    private void ResetValues()
-    {
-        _stage = 1;
-        _chainConnections = 0;
-        QueueForRegression = false;
-    }
-
-    private void CopyStatusesTo(EffectComponent[] statusesToCopy)
-    {
-        for (int i = 0; i < statusesToCopy.Length; i++)
-        {
-            EffectComponent status = statusesToCopy[i];
-            if (status.FollowPlant)
-            {
-                _homePlot.Statuses.AddCopiedStatus(status);
-                status.RemoveEffect();
-            }
-        }
-    }
-
-    private void CopyValuesTo(Plant plantToCopy)
+    public void CopyPlant(Plant plantToCopy)
     {
         PlantSO = plantToCopy.PlantSO;
         _colors = new(plantToCopy.Colors);
@@ -271,27 +139,41 @@ public class Plant : MonoBehaviour
         _stage = plantToCopy._stage;
         _chainConnections = plantToCopy._chainConnections;
         _tier = plantToCopy._tier;
-        _growthAdd = plantToCopy._growthAdd; // copying these over might not be correct. we'll find out, won't we?
-        _valueAdd = plantToCopy._valueAdd;
+        StatsComponent.CopyBenefits(plantToCopy);
+
+        InitializeEffectGivers();
+        UpdateSprite();
     }
 
-    private void DetermineGrowth()
+    private void Awake()
     {
-        int plantGrowthDelta = 0;
-
-        float clampedGrowth = Mathf.Clamp(GetEffectiveGrowth(), 0f, 2f);
-
-        if (clampedGrowth <= 1f)
-        {
-            plantGrowthDelta = Random.value <= clampedGrowth ? 1 : 0;
-        }
-        else if (clampedGrowth <= 2)
-        {
-            plantGrowthDelta = Random.value + 1 <= clampedGrowth ? 2 : 1;
-        }
-
-        _stage = Mathf.Clamp(_stage + plantGrowthDelta, 1, 4);
+        _homePlot = GetComponentInParent<Plot>();
+        _giverComponents = new List<EffectGiverComponent>(GetComponents<EffectGiverComponent>());
     }
+
+    private void OnEnable()
+    {
+        _animations.Initialize();
+    }
+
+    private void OnDisable()
+    {
+        _animations.Disable();
+    }
+
+    private void Start()
+    {
+        FindFirstObjectByType<GameManager>().UpdateGrowth.AddListener(TryToGrow);
+    }
+
+    private void ResetValues()
+    {
+        _stage = 1;
+        _chainConnections = 0;
+        QueueForRegression = false;
+    }
+
+    
 
     private void InitializeEffectGivers()
     {
@@ -308,6 +190,7 @@ public class Plant : MonoBehaviour
     {
         _maxSeeds = PlantSO.MaxSeeds;
         _maxFlowers = PlantSO.MaxFlowers;
+        _colors.Clear();
         _colors.AddRange(PlantSO.Colors);
         _maxGrowth = PlantSO.MaxGrowth;
         _growth = PlantSO.Growth;

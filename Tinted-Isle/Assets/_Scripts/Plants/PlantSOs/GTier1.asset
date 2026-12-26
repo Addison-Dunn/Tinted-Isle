@@ -98,7 +98,7 @@ MonoBehaviour:
     Action:
       ID: Gt1_+Value
       Type: 2
-      GrowthChange: -0.4
+      GrowthChange: 0
       MoistureChange: 0
       ValueChange: 4
       StageChange: 0
@@ -134,7 +134,7 @@ MonoBehaviour:
       Type: 3
       validColors: 
       validMoisture: 0
-      chance: 0.25
+      chance: 1
       validGrowth: 0
       validGrowthOrHigher: 0
     Action:

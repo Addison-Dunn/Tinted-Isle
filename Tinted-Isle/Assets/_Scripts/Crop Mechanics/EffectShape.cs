@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -121,10 +122,19 @@ public class EffectShape
 
             if (_everyColorOtherThanSource)
             {
-                if (plot.Plant.Colors == sourcePlant.Colors)
+                List<PlantColor> colors1 = plot.Plant.Colors;
+                List<PlantColor> colors2 = sourcePlant.Colors;
+                if (colors1.Count == colors2.Count)
                 {
-                    plotResults.Remove(plot);
-                    i--;
+                    for (int c = 0; c < colors1.Count; c++)
+                    {
+                        if (!colors1.Contains(colors2[c]))
+                        {
+                            break;
+                        }
+                        plotResults.Remove(plot);
+                        i--;
+                    }
                 }
                 continue;
             }

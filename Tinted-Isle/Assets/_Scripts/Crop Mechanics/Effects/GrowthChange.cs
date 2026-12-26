@@ -30,7 +30,7 @@ public class GrowthChange : Effect
     {
         if (TryGetPlant(out Plant plant))
         {
-            plant.ChangeFlatGrowth(growthChange);
+            plant.StatsComponent.ChangeFlatGrowth(growthChange);
         }
     }
 
