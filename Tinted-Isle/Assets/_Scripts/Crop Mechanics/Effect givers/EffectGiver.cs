@@ -25,6 +25,8 @@ public abstract class EffectGiver
 
     public abstract void OnGrowth();
 
+    public abstract void OnBeforeGrowth();
+
     public abstract void OnMovement();
 
     public void OnDestroy()

@@ -4,6 +4,8 @@ using UnityEngine;
 [Serializable]
 public class MoistureChange : Effect
 {
+    public override EffectType Type => EffectType.Moisture;
+
     public override void OnEffectApplied()
     {
         _plot.ChangeMoisture(_action.MoistureChange);

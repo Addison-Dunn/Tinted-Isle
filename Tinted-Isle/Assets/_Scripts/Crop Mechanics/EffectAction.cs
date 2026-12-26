@@ -6,7 +6,7 @@ public struct EffectAction
 {
     [Tooltip("The identifier used to determine which effects are considered the same.\nRequired for effects that stack.")]
     public string ID;
-    public ActionType Type;
+    public EffectType Type;
 
     public float GrowthChange;
     public int MoistureChange;

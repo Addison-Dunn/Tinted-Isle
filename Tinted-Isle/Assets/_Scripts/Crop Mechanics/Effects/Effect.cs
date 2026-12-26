@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public enum ActionType
+public enum EffectType
 {
     Growth,
     Moisture,
@@ -17,24 +17,17 @@ public enum ActionType
 [Serializable]
 public abstract class Effect
 {
+    public virtual EffectType Type => EffectType.Growth;
+
     private protected EffectAction _action;
     private protected Plot _plot;
+    private protected Plot _originPlot;
     private protected EffectComponent _component;
 
-    public static Effect EnumToEffect(ActionType effectType)
-    {
-        return effectType switch
-        {
-            ActionType.Growth => new GrowthChange(),
-            ActionType.Moisture => new MoistureChange(),
-            ActionType.Value => new ValueChange(),
-            _ => null
-        };
-    }
-
-    public void Initialize(Plot plot, EffectAction action, EffectComponent component)
+    public void Initialize(Plot plot, Plot originPlot, EffectAction action, EffectComponent component)
     {
         _plot = plot;
+        _originPlot = originPlot;
         _action = action;
         _component = component;
     }

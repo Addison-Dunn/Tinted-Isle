@@ -4,6 +4,14 @@ public class BlipEffectGiver : EffectGiver
 {
     public override EffectCategory Category => EffectCategory.Blip;
 
+    public override void OnBeforeGrowth()
+    {
+        if (_effectDef.Activation == ActivationType.BeforeDayStart)
+        {
+            TryToGiveEffect();
+        }
+    }
+
     public override void OnGrowth()
     {
         if (_effectDef.Activation == ActivationType.Growth)

@@ -4,6 +4,8 @@ using UnityEngine;
 [Serializable]
 public class GrowthChange : Effect
 {
+    public override EffectType Type => EffectType.Growth;
+
     public override void OnEffectApplied()
     {
         ChangeGrowth(_action.GrowthChange);
