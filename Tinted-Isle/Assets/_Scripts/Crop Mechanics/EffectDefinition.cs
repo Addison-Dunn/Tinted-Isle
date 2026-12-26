@@ -28,6 +28,7 @@ public struct EffectDefinition
     public EffectCategory Category;
     public bool CanApplyToPreviouslyAffected;
     public bool RemoveOutOfRange;
+    public bool FollowPlantWhenMoved;
     public bool RemoveWhenConditionLost;
 
     public static EffectDefinition Empty;

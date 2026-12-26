@@ -378,7 +378,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameplayControls
   _inventoryManager: {fileID: 810532482}
   _handPoint: {fileID: 2800000, guid: 199f2bfea33b8dc40bb3db1458c45387, type: 3}
-  _handWithTrowel: {fileID: 0}
+  _handWithTrowel: {fileID: 2800000, guid: 1400e41ac53e4af43a5c9ea1b15937d9, type: 3}
   _shearsOpen: {fileID: 2800000, guid: f45d2579dfb568246a480f9196ace1bb, type: 3}
   _shovel: {fileID: 2800000, guid: 92309dc3d497b094c9c0f58f16c14793, type: 3}
   _carryShovelTransform: {fileID: 1548958150}

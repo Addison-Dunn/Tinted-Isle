@@ -7,10 +7,15 @@ public class MoistureChange : Effect
     public override void OnEffectApplied()
     {
         _plot.ChangeMoisture(_action.MoistureChange);
-        _component.RemoveEffect();
+        Destroy();
     }
 
     public override void OnGrowth()
+    {
+
+    }
+
+    public override void OnHarvest()
     {
 
     }

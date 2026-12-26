@@ -22,17 +22,15 @@ public class Plot : MonoBehaviour
     [SerializeField] Sprite _marsh;
 
     public Moisture Moisture => _moisture;
-    public bool Purchased;
     public Vector2Int Coords => new((int)transform.position.x, (int)transform.position.y);
+    public EffectHolder Effects => _effectsContainer.GetComponent<EffectHolder>();
+    public EffectHolder Statuses => _statusesContainer.GetComponent<EffectHolder>();
+    public bool Purchased;
     public Plant Plant;
     public bool HasPlant;
 
     private Moisture _moisture;
-    public EffectComponent[] GetEffectsComponents() => _effectsContainer.GetComponents<EffectComponent>();
-    public EffectComponent[] GetStatusComponents() => _statusesContainer.GetComponents<EffectComponent>();
-    public void AddEffect(EffectAction effectAction, EffectGiver originGiver) => _effectsContainer.AddComponent<EffectComponent>().Initialize(effectAction, this, originGiver);
-    public void AddCopiedStatus(EffectComponent effectToCopy) => _effectsContainer.AddComponent<EffectComponent>().CopyTo(effectToCopy);
-
+    
     public void ChangeMoisture(int delta)
     {
         _moisture = (Moisture)Mathf.Clamp((float)_moisture + delta, 0, 4);

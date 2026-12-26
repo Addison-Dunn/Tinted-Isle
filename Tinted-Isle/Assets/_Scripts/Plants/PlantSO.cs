@@ -23,5 +23,4 @@ public class PlantSO : ScriptableObject
     public int Tier;
 
     public List<EffectDefinition> EffectList;
-
 }

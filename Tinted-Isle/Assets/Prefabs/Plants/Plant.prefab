@@ -173,7 +173,7 @@ MonoBehaviour:
   _spriteRenderer: {fileID: 9045024984614726017}
   _animations: {fileID: -8265333837942288470}
   QueueForRegression: 0
-  _effectGivers: []
+  _giverComponents: []
 --- !u!114 &-8265333837942288470
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -187,7 +187,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlantAnimations
   growEffectTime: 0.2
-  growShakeMag: 1
+  growShakeMag: 0.2
   growShakeDur: 0.2
   growEffectEasing:
     serializedVersion: 2

@@ -1,18 +1,6 @@
 using System;
 using UnityEngine;
 
-public enum ActionType
-{
-    Growth,
-    Moisture,
-    Value,
-    Spread,
-    Stage,
-    MoveLimit,
-    Geode,
-    Overgrowth,
-}
-
 [Serializable]
 public struct EffectAction
 {

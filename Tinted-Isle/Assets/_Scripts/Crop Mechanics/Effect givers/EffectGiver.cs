@@ -2,53 +2,53 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EffectGiver : MonoBehaviour
+public abstract class EffectGiver
 {
-    public EffectDefinition EffectDef;
+    public EffectDefinition EffectDef => _effectDef;
     public Plot Plot => _plot;
+    public virtual EffectCategory Category => EffectCategory.Aura;
 
+    private protected EffectDefinition _effectDef;
     private protected Plot _plot;
-
     private protected List<Plot> _affected = new();
 
-    public void ClearEffectsOnPlot(Plot plot)
+    public EffectGiver Initialize(EffectDefinition effectDefinition, Plot plot)
     {
-        if (!IsEffectPresent(plot, out EffectComponent effectAlreadyAttached))
-        {
-            return;
-        } 
+        _effectDef = effectDefinition;
+        _plot = plot;
+        return this;
+    }
 
+    public abstract void OnPlacement();
+
+    public abstract void OnUpdate();
+
+    public abstract void OnGrowth();
+
+    public abstract void OnMovement();
+
+    public void OnDestroy()
+    {
         for (int i = 0; i < _affected.Count; i++)
         {
-            Plot affected = _affected[i];
-            if (affected == plot)
+            Plot plot = _affected[i];
+            if (IsEffectPresent(plot, out EffectComponent effectAlreadyAttached))
             {
                 effectAlreadyAttached.RemoveStack();
             }
         }
-
     }
 
-    public virtual void DisableEffectGiver()
+    private protected void TryToGiveEffect()
     {
-        EffectDef = EffectDefinition.Empty;
-    }
-
-    private protected virtual void Awake()
-    {
-        _plot = GetComponentInParent<Plot>();
-    }
-
-    private protected virtual void TryToGiveEffect()
-    {
-        List<Plot> targetPlots = EffectDef.Shape.GetPlotsInShape(_plot.Coords);
+        List<Plot> targetPlots = _effectDef.Shape.GetPlotsInShape(_plot.Coords);
 
         for (int i = 0; i < targetPlots.Count; i++)
         {
             Plot plot = targetPlots[i];
 
-            bool conditionMet = EffectDef.Condition.CheckCondition(plot);
-            if (conditionMet && (!IsPlotInAffectedList(plot, out _) || EffectDef.CanApplyToPreviouslyAffected))
+            bool conditionMet = _effectDef.Condition.CheckCondition(plot);
+            if (conditionMet && (!IsPlotInAffectedList(plot, out _) || _effectDef.CanApplyToPreviouslyAffected))
             {
                 AddEffect(plot);
             }
@@ -62,11 +62,14 @@ public class EffectGiver : MonoBehaviour
 
     private protected bool IsEffectPresent(Plot plot, out EffectComponent effectAlreadyAttached)
     {
-        EffectComponent[] allCurrentlyAttachedEffects = plot.GetEffectsComponents();
-        for (int i = 0; i < allCurrentlyAttachedEffects.Length; i++)
+        List<EffectComponent> allCurrentlyAttachedEffects = new();
+        allCurrentlyAttachedEffects.AddRange(plot.Effects.GetEffectComponents());
+        allCurrentlyAttachedEffects.AddRange(plot.Statuses.GetEffectComponents());
+
+        for (int i = 0; i < allCurrentlyAttachedEffects.Count; i++)
         {
             EffectComponent attachedEffect = allCurrentlyAttachedEffects[i];
-            if (attachedEffect.Effect.IsEqual(EffectDef.Action.ID))
+            if (attachedEffect.Effect.IsEqual(_effectDef.Action.ID))
             {
                 effectAlreadyAttached = attachedEffect;
                 return true;
@@ -92,7 +95,7 @@ public class EffectGiver : MonoBehaviour
     {
         if (IsEffectPresent(plot, out EffectComponent effectAlreadyAttached))
         {
-            if (EffectDef.CanStack)
+            if (_effectDef.CanStack)
             {
                 effectAlreadyAttached.AddStack();
                 _affected.Add(plot);
@@ -100,7 +103,14 @@ public class EffectGiver : MonoBehaviour
             return;
         }
 
-        plot.AddEffect(EffectDef.Action, this);
+        if (_effectDef.Category == EffectCategory.Status)
+        {
+            plot.Statuses.AddEffect(_effectDef, this);
+        }
+        else
+        {
+            plot.Effects.AddEffect(_effectDef, this);
+        }
         _affected.Add(plot);
     }
 

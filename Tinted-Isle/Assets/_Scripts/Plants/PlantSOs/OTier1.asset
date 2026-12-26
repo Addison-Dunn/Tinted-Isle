@@ -99,7 +99,7 @@ MonoBehaviour:
       validGrowth: 0
       validGrowthOrHigher: 0
     Action:
-      ID: 
+      ID: Dryness_buff
       Type: 0
       GrowthChange: 0.5
       MoistureChange: 0

@@ -3,23 +3,25 @@ using UnityEngine;
 
 public class AuraEffectGiver : EffectGiver
 {
-    public override void DisableEffectGiver()
-    {
-        for (int i = 0; i < _affected.Count; i++)
-        {
-            Plot plot = _affected[i];
-            if (IsEffectPresent(plot, out EffectComponent effect))
-            {
-                effect.RemoveStack();
-            }
-        }
-        _affected.Clear();
+    public override EffectCategory Category => EffectCategory.Aura;
 
-        base.DisableEffectGiver();
-    }
-
-    private void Update()
+    public override void OnUpdate()
     {
         TryToGiveEffect();
+    }
+
+    public override void OnGrowth()
+    {
+
+    }
+
+    public override void OnMovement()
+    {
+
+    }
+
+    public override void OnPlacement()
+    {
+
     }
 }
