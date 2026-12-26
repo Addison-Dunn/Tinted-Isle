@@ -64,16 +64,18 @@ public class Plant : MonoBehaviour
         ResetValues();
         InitializeEffectGivers();
         UpdateSprite();
+
         StartCoroutine(_animations.Shake());
         StartCoroutine(_animations.RegressEffect());
+
+        OnPlacement?.Invoke();
     }
 
     public void MovePlantToPlot(Plot plot)
     {
-        _homePlot.ClearAllEffects();
         plot.Plant.CopyValuesTo(plantToCopy: this);
         plot.Plant.InitializeEffectGivers();
-        plot.Plant.CopyStatusesTo(_homePlot.GetStatuses());
+        plot.Plant.CopyStatusesTo(_homePlot.GetStatusComponents());
         plot.Plant.UpdateSprite();
         plot.Plant.OnMovement?.Invoke();
         
@@ -119,6 +121,7 @@ public class Plant : MonoBehaviour
             UpdateSprite();
             StartCoroutine(_animations.GrowEffect());
         }
+        OnGrowth?.Invoke();
     }
 
     public void Harvest()
@@ -160,7 +163,7 @@ public class Plant : MonoBehaviour
         QueueForRegression = false;
     }
 
-    private void CopyStatusesTo(Effect[] statusesToCopy)
+    private void CopyStatusesTo(EffectComponent[] statusesToCopy)
     {
         for (int i = 0; i < statusesToCopy.Length; i++)
         {
@@ -239,7 +242,7 @@ public class Plant : MonoBehaviour
             EffectGiver newGiver = effectCategory switch
             {
                 EffectCategory.Aura => gameObject.AddComponent<AuraEffectGiver>(),
-                EffectCategory.Blip => gameObject.AddComponent<EffectGiver>(),
+                EffectCategory.Blip => gameObject.AddComponent<BlipEffectGiver>(),
                 EffectCategory.Status => gameObject.AddComponent<EffectGiver>(),
                 _ => gameObject.AddComponent<EffectGiver>()
             };

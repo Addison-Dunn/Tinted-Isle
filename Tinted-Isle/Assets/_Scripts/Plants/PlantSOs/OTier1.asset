@@ -25,34 +25,31 @@ MonoBehaviour:
   Growth: 0.5
   Value: 1
   Tier: 1
-  CapMaxMoves: 0
-  MaxMoves: 3
   EffectList:
-  - Name: Orange +dry
-    CanStack: 0
+  - CanStack: 0
     BaseRange: 1
     Shape:
-      shapes:
+      _shapes:
+      - Type: 0
+        Offset: {x: 0, y: 0}
+        Direction: {x: 0, y: 0}
+        Steps: 1
+        Radius: 0
       - Type: 3
         Offset: {x: 0, y: 0}
         Direction: {x: 0, y: 0}
         Steps: 1
         Radius: 0
-      - Type: 0
-        Offset: {x: 0, y: 0}
-        Direction: {x: 0, y: 0}
-        Steps: 0
-        Radius: 0
-      shapeMasks: []
-      filterForCrops: 0
-      filterForColor: 0
-      sameColorAsSource: 0
+      _shapeMasks: []
+      _filterForCrops: 0
+      _filterForColor: 0
+      _sameColorAsSource: 0
       _everyColorOtherThanSource: 0
       _colorsToFilterFor: 
-      filterForTier: 0
-      tierToFilterFor: 0
-      randomInShape: 0
-      howManyRandom: 0
+      _filterForTier: 0
+      _tierToFilterFor: 0
+      _randomInShape: 0
+      _howManyRandom: 0
     Condition:
       Type: 0
       validColors: 
@@ -61,6 +58,7 @@ MonoBehaviour:
       validGrowth: 0
       validGrowthOrHigher: 0
     Action:
+      ID: 
       Type: 1
       GrowthChange: 0
       MoistureChange: -1
@@ -69,29 +67,30 @@ MonoBehaviour:
       MoveLimit: 0
       GeodeLifespan: 0
       OvergrowthLifespan: 0
-    Activation: 1
+    Activation: 0
+    Category: 1
     CanApplyToPreviouslyAffected: 0
     RemoveOutOfRange: 0
-  - Name: Orange +growth
-    CanStack: 0
+    RemoveWhenConditionLost: 0
+  - CanStack: 0
     BaseRange: 1
     Shape:
-      shapes:
+      _shapes:
       - Type: 0
         Offset: {x: 0, y: 0}
         Direction: {x: 0, y: 0}
         Steps: 0
         Radius: 0
-      shapeMasks: []
-      filterForCrops: 0
-      filterForColor: 0
-      sameColorAsSource: 0
+      _shapeMasks: []
+      _filterForCrops: 0
+      _filterForColor: 0
+      _sameColorAsSource: 0
       _everyColorOtherThanSource: 0
       _colorsToFilterFor: 
-      filterForTier: 0
-      tierToFilterFor: 0
-      randomInShape: 0
-      howManyRandom: 0
+      _filterForTier: 0
+      _tierToFilterFor: 0
+      _randomInShape: 0
+      _howManyRandom: 0
     Condition:
       Type: 2
       validColors: 
@@ -100,6 +99,7 @@ MonoBehaviour:
       validGrowth: 0
       validGrowthOrHigher: 0
     Action:
+      ID: 
       Type: 0
       GrowthChange: 0.5
       MoistureChange: 0
@@ -109,5 +109,7 @@ MonoBehaviour:
       GeodeLifespan: 0
       OvergrowthLifespan: 0
     Activation: 0
+    Category: 0
     CanApplyToPreviouslyAffected: 0
     RemoveOutOfRange: 1
+    RemoveWhenConditionLost: 0

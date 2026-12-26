@@ -1,0 +1,44 @@
+using System;
+using UnityEngine;
+
+[Serializable]
+public class GrowthChange : Effect
+{
+    public override void OnEffectApplied()
+    {
+        ChangeGrowth(_action.GrowthChange);
+    }
+
+    public override void OnStackAdded()
+    {
+        ChangeGrowth(_action.GrowthChange);
+    }
+
+    public override void OnStackRemoved()
+    {
+        ChangeGrowth(-_action.GrowthChange);
+    }
+
+    public override void OnRemoval()
+    {
+        ChangeGrowth(-_action.GrowthChange);
+    }
+
+    private void ChangeGrowth(float growthChange)
+    {
+        if (TryGetPlant(out Plant plant))
+        {
+            plant.ChangeFlatGrowth(growthChange);
+        }
+    }
+
+    public override void OnGrowth()
+    {
+
+    }
+
+    public override void OnMovement()
+    {
+
+    }
+}

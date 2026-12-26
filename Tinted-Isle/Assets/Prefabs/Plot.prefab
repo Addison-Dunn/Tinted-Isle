@@ -58,7 +58,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1204456023458940290}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 2, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -81,16 +81,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5a3a4d414b43f134b9a0570501cc6748, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Plot
-  spriteRenderer: {fileID: 5997889648004941372}
+  _spriteRenderer: {fileID: 5997889648004941372}
   _effectsContainer: {fileID: 211284527386323076}
   _statusesContainer: {fileID: 8223986089177942786}
-  covered: {fileID: 670159717, guid: 09377800af0575647ad87f01569d862c, type: 3}
-  desert: {fileID: 1425640245, guid: 09377800af0575647ad87f01569d862c, type: 3}
-  dry: {fileID: 1618373057, guid: 09377800af0575647ad87f01569d862c, type: 3}
-  normal: {fileID: -708804078, guid: 09377800af0575647ad87f01569d862c, type: 3}
-  wet: {fileID: 1158026664, guid: 09377800af0575647ad87f01569d862c, type: 3}
-  marsh: {fileID: -664799996, guid: 09377800af0575647ad87f01569d862c, type: 3}
-  moisture: 2
+  _covered: {fileID: 670159717, guid: 09377800af0575647ad87f01569d862c, type: 3}
+  _desert: {fileID: 1425640245, guid: 09377800af0575647ad87f01569d862c, type: 3}
+  _dry: {fileID: 1618373057, guid: 09377800af0575647ad87f01569d862c, type: 3}
+  _normal: {fileID: -708804078, guid: 09377800af0575647ad87f01569d862c, type: 3}
+  _wet: {fileID: 1158026664, guid: 09377800af0575647ad87f01569d862c, type: 3}
+  _marsh: {fileID: -664799996, guid: 09377800af0575647ad87f01569d862c, type: 3}
   Purchased: 1
   Plant: {fileID: 3931064103919244509}
   HasPlant: 0
