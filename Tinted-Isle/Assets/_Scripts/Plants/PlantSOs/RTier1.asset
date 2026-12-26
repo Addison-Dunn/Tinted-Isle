@@ -67,7 +67,8 @@ MonoBehaviour:
     Category: 0
     CanApplyToPreviouslyAffected: 0
     RemoveOutOfRange: 1
-    RemoveWhenConditionLost: 0
+    FollowPlantWhenMoved: 0
+    RemoveWhenConditionLost: 1
   - CanStack: 1
     BaseRange: 1
     Shape:
@@ -108,4 +109,5 @@ MonoBehaviour:
     Category: 0
     CanApplyToPreviouslyAffected: 0
     RemoveOutOfRange: 1
-    RemoveWhenConditionLost: 0
+    FollowPlantWhenMoved: 0
+    RemoveWhenConditionLost: 1
