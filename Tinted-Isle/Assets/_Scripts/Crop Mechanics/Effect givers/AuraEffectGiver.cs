@@ -24,4 +24,9 @@ public class AuraEffectGiver : EffectGiver
     {
 
     }
+
+    public override void OnBeforeGrowth()
+    {
+
+    }
 }

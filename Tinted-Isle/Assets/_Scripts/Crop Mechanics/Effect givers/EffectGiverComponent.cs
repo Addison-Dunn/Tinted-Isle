@@ -15,6 +15,7 @@ public class EffectGiverComponent : MonoBehaviour
         
         _plot.Plant.OnPlacement += _effectGiver.OnPlacement;
         _plot.Plant.OnGrowth += _effectGiver.OnGrowth;
+        _plot.Plant.OnBeforeGrowth += _effectGiver.OnBeforeGrowth;
         _plot.Plant.OnMovement += _effectGiver.OnMovement;
 
         return this;
@@ -30,6 +31,7 @@ public class EffectGiverComponent : MonoBehaviour
         _effectGiver.OnDestroy();
         _plot.Plant.OnPlacement -= _effectGiver.OnPlacement;
         _plot.Plant.OnGrowth -= _effectGiver.OnGrowth;
+        _plot.Plant.OnBeforeGrowth += _effectGiver.OnBeforeGrowth;
         _plot.Plant.OnMovement -= _effectGiver.OnMovement;
     }
 }

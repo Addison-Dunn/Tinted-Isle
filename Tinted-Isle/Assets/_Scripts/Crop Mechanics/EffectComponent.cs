@@ -17,14 +17,14 @@ public class EffectComponent : MonoBehaviour
     public EffectComponent Initialize(EffectDefinition definition, Plot plot, EffectGiver originGiver)
     {
         _effectDef = definition;
-        Effect = Effect.EnumToEffect(_effectDef.Action.Type);
+        Effect = EffectFactory.GetEffect(_effectDef.Action.Type);
         _followPlant = _effectDef.FollowPlantWhenMoved;
         _plot = plot;
         _originGiver = originGiver;
 
         _stackCount = 1;
         SubscribeToCallbacks();
-        Effect.Initialize(_plot, _effectDef.Action, this);
+        Effect.Initialize(_plot, _originGiver.Plot, _effectDef.Action, this);
 
         Effect.OnEffectApplied();
 
@@ -42,7 +42,7 @@ public class EffectComponent : MonoBehaviour
         _stackCount = copy._stackCount;
 
         SubscribeToCallbacks();
-        Effect.Initialize(_plot, _effectDef.Action, this);
+        Effect.Initialize(_plot, _originGiver.Plot, _effectDef.Action, this);
     }
 
     public void AddStack(int addStackCount = 1)

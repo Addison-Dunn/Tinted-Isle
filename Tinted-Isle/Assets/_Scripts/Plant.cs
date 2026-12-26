@@ -32,6 +32,7 @@ public class Plant : MonoBehaviour
 
     public bool QueueForRegression;
     public Action OnGrowth;
+    public Action OnBeforeGrowth;
     public Action OnMovement;
     public Action OnPlacement;
     public Action OnHarvest;
@@ -40,12 +41,12 @@ public class Plant : MonoBehaviour
     private int _maxSeeds;
     private int _maxFlowers;
     private float _maxGrowth;
-    private float _growth;
+    [SerializeField] float _growth;
     private int _value;
     private int _stage = 1;
     private int _chainConnections;
     private int _tier;
-    private float _growthAdd;
+    [SerializeField] float _growthAdd;
     private int _valueAdd;
 
     private Plot _homePlot;
@@ -75,7 +76,7 @@ public class Plant : MonoBehaviour
 
     public void MovePlantToPlot(Plot plot)
     {
-        if (this == plot.Plant) // we should make it if a player picks up a plant just to put it back to its original spot, it'll just count as a cancelled move
+        if (_homePlot == plot)
         {
             transform.parent = _homePlot.transform;
             transform.localPosition = Vector3.zero;
@@ -162,7 +163,6 @@ public class Plant : MonoBehaviour
 
     public void PickUp(Plot plot, Transform parentTarget)
     {
-        _homePlot = plot;
         transform.parent = parentTarget;
         transform.localPosition = Vector3.zero;
     }
@@ -181,6 +181,7 @@ public class Plant : MonoBehaviour
 
     public void Grow()
     {
+        OnBeforeGrowth?.Invoke();
         if (QueueForRegression)
         {
             QueueForRegression = false;
@@ -219,6 +220,12 @@ public class Plant : MonoBehaviour
                 InventoryManager.Instance.DropItemForPickup(item, transform.position);
             }
         }
+    }
+
+    public void DestroyPlant()
+    {
+        NullPlot();
+        // Could add a visual effect here for plant being destroyed
     }
 
     private void Awake()
@@ -272,7 +279,7 @@ public class Plant : MonoBehaviour
     {
         int plantGrowthDelta = 0;
 
-        float clampedGrowth = Mathf.Clamp(_growth + _growthAdd, 0f, 2f);
+        float clampedGrowth = Mathf.Clamp(GetEffectiveGrowth(), 0f, 2f);
 
         if (clampedGrowth <= 1f)
         {

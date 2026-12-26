@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class ValueChange : Effect
 {
+    public override EffectType Type => EffectType.Value;
+
     public override void OnHarvest()
     {
         _plot.Plant.ChangeFlatValue(_action.ValueChange * _component.StackCount);
