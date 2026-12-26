@@ -6,7 +6,7 @@ public class InventorySlot : MonoBehaviour, IPointerDownHandler
     public bool IsEmpty => _item.IsEmpty;
     public ItemInfo ItemInfo => _item.Info;
 
-    [SerializeField] InventoryItem _item;
+    [SerializeField] protected InventoryItem _item;
 
     public void ReserveItemSpace(int stacksToReserve, string reservedItemName = "")
     {
@@ -14,7 +14,7 @@ public class InventorySlot : MonoBehaviour, IPointerDownHandler
         _item.ReservedItemName = reservedItemName;
     }
 
-    public bool CanItemBeAdded(InventoryItem itemToAdd, out bool willStack)
+    virtual public bool CanItemBeAdded(InventoryItem itemToAdd, out bool willStack)
     {
         willStack = false;
         if (!IsEmpty)
@@ -41,7 +41,7 @@ public class InventorySlot : MonoBehaviour, IPointerDownHandler
         _item.ItemWasUsed();
     }
 
-    public bool AddItemToThisSlot(InventoryItem item)
+    virtual public bool AddItemToThisSlot(InventoryItem item)
     {
         if (IsEmpty)
         {
@@ -90,7 +90,7 @@ public class InventorySlot : MonoBehaviour, IPointerDownHandler
         }
     }
 
-    private void HandleDepositingIntoSlot(InventoryItem itemBeingGiven, PointerEventData eventData, InventoryManager inventory)
+    virtual protected void HandleDepositingIntoSlot(InventoryItem itemBeingGiven, PointerEventData eventData, InventoryManager inventory)
     {
         if (eventData.button == PointerEventData.InputButton.Left)
         {

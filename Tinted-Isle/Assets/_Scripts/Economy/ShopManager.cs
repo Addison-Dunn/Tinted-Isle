@@ -11,6 +11,10 @@ public class ShopManager : MonoBehaviour
     public List<PlantSO> SellPool;
     [Tooltip("Shop inventory slots")]
     [SerializeField] List<BuySlot> buySlots;
+    [Tooltip("Sell slot grid container")]
+    [SerializeField] GameObject sellGrid;
+    [Tooltip("List of sell slots (auto-populated at start)")]
+    [SerializeField] List<SellSlot> sellSlots;
 
     private void Awake()
     {
@@ -26,12 +30,19 @@ public class ShopManager : MonoBehaviour
     private void Start()
     {
         FindFirstObjectByType<GameManager>().UpdateGrowth.AddListener(SetUpShop);
+
+        sellSlots = new List<SellSlot>(sellGrid.GetComponentsInChildren<SellSlot>());
     }
     public void SetUpShop()
     {
         PlantsForSale.Clear();
         for(int i = 0;  i < buySlots.Count; i++)
         {
+            if(SellPool.Count < 1)
+            {
+                buySlots[i].NullSlot();
+                continue;
+            }
             int rdx = UnityEngine.Random.Range(0, SellPool.Count-1);
             PlantsForSale.Add(SellPool[rdx]);
             SellPool.RemoveAt(rdx);
@@ -41,16 +52,27 @@ public class ShopManager : MonoBehaviour
 
     }
 
-    public void SellItem(InventoryItem item, int quantity)
+    public void SellItems()
+    {
+        foreach(SellSlot sellSlot in sellSlots)
+        {
+            if(sellSlot.GetItem().Info != null)
+            {
+                SellItem(sellSlot.GetItem());
+            }
+        }
+    }
+
+    public void SellItem(InventoryItem item)
     {
         int sellValue = item.Info.AddedValue + item.Info.PlantSO.Value;
         if(item.Info.Type == ItemType.Seed)
         {
             sellValue = (int)Math.Round(sellValue * 0.5f);
         }
-        sellValue *= quantity;
+        sellValue *= item.Stacks;
         Player.Instance.Money += sellValue;
-        item.RemoveStack(quantity);
+        item.RemoveStack(item.Stacks);
     }
 
     public void BuyItem(ItemInfo item, int price, Vector3 slotPosition)

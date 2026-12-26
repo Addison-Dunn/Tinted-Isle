@@ -20,8 +20,17 @@ public class BuySlot : MonoBehaviour
             item.Sprite = plantSO.Seed;
             price = plantSO.SeedValue;
             label.text = price.ToString();
+            icon.enabled = true;
             icon.sprite = plantSO.Seed;
         }
+    }
+
+    public void NullSlot()
+    {
+        item = null;
+        price = 0;
+        label.text = "";
+        icon.enabled = false;
     }
 
     public void BuyItem()
