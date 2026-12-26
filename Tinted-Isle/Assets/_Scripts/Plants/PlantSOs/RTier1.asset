@@ -27,8 +27,7 @@ MonoBehaviour:
   SeedValue: 2
   Tier: 1
   EffectList:
-  - Name: Red +growth
-    CanStack: 1
+  - CanStack: 1
     BaseRange: 1
     Shape:
       _shapes:
@@ -38,7 +37,7 @@ MonoBehaviour:
         Steps: 1
         Radius: 0
       _shapeMasks: []
-      _filterForCrops: 1
+      _filterForCrops: 0
       _filterForColor: 0
       _sameColorAsSource: 0
       _everyColorOtherThanSource: 0
@@ -55,6 +54,7 @@ MonoBehaviour:
       validGrowth: 0
       validGrowthOrHigher: 0
     Action:
+      ID: Rt1_+Growth
       Type: 0
       GrowthChange: 0.3
       MoistureChange: 0
@@ -68,8 +68,7 @@ MonoBehaviour:
     CanApplyToPreviouslyAffected: 0
     RemoveOutOfRange: 1
     RemoveWhenConditionLost: 0
-  - Name: Red -growth
-    CanStack: 1
+  - CanStack: 1
     BaseRange: 1
     Shape:
       _shapes:
@@ -79,7 +78,7 @@ MonoBehaviour:
         Steps: 1
         Radius: 0
       _shapeMasks: []
-      _filterForCrops: 1
+      _filterForCrops: 0
       _filterForColor: 0
       _sameColorAsSource: 0
       _everyColorOtherThanSource: 0
@@ -96,6 +95,7 @@ MonoBehaviour:
       validGrowth: 0
       validGrowthOrHigher: 0
     Action:
+      ID: Rt1_-Growth
       Type: 0
       GrowthChange: -0.3
       MoistureChange: 0
