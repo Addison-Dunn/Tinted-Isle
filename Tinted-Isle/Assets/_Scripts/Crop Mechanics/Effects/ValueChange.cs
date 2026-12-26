@@ -6,7 +6,7 @@ public class ValueChange : Effect
 
     public override void OnHarvest()
     {
-        _plot.Plant.ChangeFlatValue(_action.ValueChange * _component.StackCount);
+        _plot.Plant.StatsComponent.ChangeFlatValue(_action.ValueChange * _component.StackCount);
         Destroy();
     }
 

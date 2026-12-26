@@ -50,16 +50,29 @@ public abstract class EffectGiver
             Plot plot = targetPlots[i];
 
             bool conditionMet = _effectDef.Condition.CheckCondition(plot);
-            if (conditionMet && (!IsPlotInAffectedList(plot, out _) || _effectDef.CanApplyToPreviouslyAffected))
+            if (conditionMet && (!IsPlotInAffectedList(plot) || _effectDef.CanApplyToPreviouslyAffected))
             {
+                Debug.Log("adding effect to previously unaffected plant");
                 AddEffect(plot);
             }
 
-            if (!conditionMet && IsPlotInAffectedList(plot, out _))
+            if (!conditionMet && IsPlotInAffectedList(plot))
             {
                 RemoveEffect(plot);
             }
         }
+    }
+
+    private bool IsPlotInAffectedList(Plot plot)
+    {
+        for (int i = 0; i < _affected.Count; i++)
+        {
+            if (_affected[i].gameObject.name == plot.gameObject.name)
+            {
+                return true;
+            }
+        }
+        return false;
     }
 
     private protected bool IsEffectPresent(Plot plot, out EffectComponent effectAlreadyAttached)
@@ -78,18 +91,6 @@ public abstract class EffectGiver
             }
         }
         effectAlreadyAttached = null;
-        return false;
-    }
-
-    private bool IsPlotInAffectedList(Plot plotToSearchFor, out int index)
-    {
-        for (index = 0; index < _affected.Count; index++)
-        {
-            if (_affected[index] == plotToSearchFor)
-            {
-                return true;
-            }
-        }
         return false;
     }
 

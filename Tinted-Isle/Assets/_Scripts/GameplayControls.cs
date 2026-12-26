@@ -149,13 +149,13 @@ public class GameplayControls : MonoBehaviour
                 if (_carryShovelTransform.childCount == 0) // if the shovel isn't holding a flower
                 {
                     plot.HasPlant = false;
-                    plot.Plant.PickUp(plot, _carryShovelTransform);
+                    plot.Plant.MoveComponent.PickUp(_carryShovelTransform);
                 }
             }
             else if (_carryShovelTransform.childCount > 0)// if shovel is holding a flower
             {
                 plot.HasPlant = true;
-                Plant heldFlower = _carryShovelTransform.GetComponentInChildren<Plant>();
+                PlantMoving heldFlower = _carryShovelTransform.GetComponentInChildren<PlantMoving>();
                 plot.Plant.gameObject.SetActive(true);
                 heldFlower.MovePlantToPlot(plot);
             }

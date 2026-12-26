@@ -4,22 +4,19 @@ public class EffectComponent : MonoBehaviour
 {
     public Effect Effect;
     public int StackCount => _stackCount;
-    public bool FollowPlant => _followPlant;
+    public bool FollowPlant => _effectDef.FollowPlantWhenMoved;
 
     private Plot _plot;
     private EffectGiver _originGiver;
     private EffectDefinition _effectDef;
 
     private bool _applied;
-    private bool _followPlant;
     [SerializeField][ReadOnly] int _stackCount;
 
     public EffectComponent Initialize(EffectDefinition definition, Plot plot, EffectGiver originGiver)
     {
         _effectDef = definition;
         Effect = EffectFactory.GetEffect(_effectDef.Action.Type);
-        _followPlant = _effectDef.FollowPlantWhenMoved;
-        _plot = plot;
         _originGiver = originGiver;
 
         _stackCount = 1;
@@ -35,8 +32,6 @@ public class EffectComponent : MonoBehaviour
     {
         _effectDef = copy._effectDef;
         Effect = copy.Effect;
-        _followPlant = copy.FollowPlant;
-        _plot = copy._plot;
         _originGiver = copy._originGiver;
         _applied = copy._applied;
         _stackCount = copy._stackCount;
@@ -75,14 +70,19 @@ public class EffectComponent : MonoBehaviour
         Destroy(this);
     }
 
+    private void Awake()
+    {
+        _plot = GetComponentInParent<Plot>();
+    }
+
     private void SubscribeToCallbacks()
     {
         _plot.Plant.OnMovement += Effect.OnMovement;
-        _plot.Plant.OnGrowth += Effect.OnGrowth;
+        _plot.Plant.OnTryToGrow += Effect.OnGrowth;
     }
     private void UnsubscribeFromCallbacks()
     {
         _plot.Plant.OnMovement -= Effect.OnMovement;
-        _plot.Plant.OnGrowth -= Effect.OnGrowth;
+        _plot.Plant.OnTryToGrow -= Effect.OnGrowth;
     }
 }
