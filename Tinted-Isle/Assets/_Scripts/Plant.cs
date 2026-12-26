@@ -34,6 +34,7 @@ public class Plant : MonoBehaviour
     public Action OnGrowth;
     public Action OnMovement;
     public Action OnPlacement;
+    public Action OnHarvest;
 
     private List<PlantColor> _colors = new();
     private int _maxSeeds;
@@ -48,7 +49,7 @@ public class Plant : MonoBehaviour
     private int _valueAdd;
 
     private Plot _homePlot;
-    [SerializeField] List<EffectGiver> _effectGivers;
+    [SerializeField] List<EffectGiverComponent> _giverComponents;
 
     public void GiveNewSOWithoutResettingValues(PlantSO plantSO)
     {
@@ -74,9 +75,16 @@ public class Plant : MonoBehaviour
 
     public void MovePlantToPlot(Plot plot)
     {
+        if (this == plot.Plant) // we should make it if a player picks up a plant just to put it back to its original spot, it'll just count as a cancelled move
+        {
+            transform.parent = _homePlot.transform;
+            transform.localPosition = Vector3.zero;
+            return;
+        }
+
         plot.Plant.CopyValuesTo(plantToCopy: this);
         plot.Plant.InitializeEffectGivers();
-        plot.Plant.CopyStatusesTo(_homePlot.GetStatusComponents());
+        plot.Plant.CopyStatusesTo(_homePlot.Statuses.GetEffectComponents());
         plot.Plant.UpdateSprite();
         plot.Plant.OnMovement?.Invoke();
         
@@ -193,6 +201,7 @@ public class Plant : MonoBehaviour
 
     public void Harvest()
     {
+        OnHarvest?.Invoke();
         if (_stage == 4)
         {
             int seedsAmount = Random.Range(1, _maxSeeds);
@@ -215,7 +224,7 @@ public class Plant : MonoBehaviour
     private void Awake()
     {
         _homePlot = GetComponentInParent<Plot>();
-        _effectGivers = new List<EffectGiver>(GetComponents<EffectGiver>());
+        _giverComponents = new List<EffectGiverComponent>(GetComponents<EffectGiverComponent>());
     }
 
     private void Start()
@@ -234,7 +243,12 @@ public class Plant : MonoBehaviour
     {
         for (int i = 0; i < statusesToCopy.Length; i++)
         {
-            _homePlot.AddCopiedStatus(statusesToCopy[i]);
+            EffectComponent status = statusesToCopy[i];
+            if (status.FollowPlant)
+            {
+                _homePlot.Statuses.AddCopiedStatus(status);
+                status.RemoveEffect();
+            }
         }
     }
 
@@ -274,29 +288,12 @@ public class Plant : MonoBehaviour
 
     private void InitializeEffectGivers()
     {
-        EffectGiver[] previousEffects = GetComponents<EffectGiver>();
-
-        for (int i = 0; i < previousEffects.Length; i++)
-        {
-            Destroy(previousEffects[i]);
-        }
-
-        _effectGivers = new List<EffectGiver>(GetComponents<EffectGiver>());
+        _giverComponents = new List<EffectGiverComponent>(GetComponents<EffectGiverComponent>());
 
         for (int i = 0; i < PlantSO.EffectList.Count; i++)
         {
             EffectDefinition effectDef = PlantSO.EffectList[i];
-            EffectCategory effectCategory = effectDef.Category;
-
-            EffectGiver newGiver = effectCategory switch
-            {
-                EffectCategory.Aura => gameObject.AddComponent<AuraEffectGiver>(),
-                EffectCategory.Blip => gameObject.AddComponent<BlipEffectGiver>(),
-                EffectCategory.Status => gameObject.AddComponent<EffectGiver>(),
-                _ => gameObject.AddComponent<EffectGiver>()
-            };
-            _effectGivers.Add(newGiver);
-            newGiver.EffectDef = effectDef;
+            _giverComponents.Add(gameObject.AddComponent<EffectGiverComponent>().Initialize(effectDef, _homePlot));
         }
     }
 

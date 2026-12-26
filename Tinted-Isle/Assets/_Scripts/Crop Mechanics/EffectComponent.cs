@@ -3,25 +3,28 @@ using UnityEngine;
 public class EffectComponent : MonoBehaviour
 {
     public Effect Effect;
+    public int StackCount => _stackCount;
+    public bool FollowPlant => _followPlant;
 
-    private protected Plot _plot;
-    private protected EffectGiver _originGiver;
+    private Plot _plot;
+    private EffectGiver _originGiver;
+    private EffectDefinition _effectDef;
 
-    private protected bool _applied;
-    [SerializeField][ReadOnly] string _iD;
-    [SerializeField][ReadOnly] protected int _stackCount;
+    private bool _applied;
+    private bool _followPlant;
+    [SerializeField][ReadOnly] int _stackCount;
 
-    public EffectComponent Initialize(EffectAction action, Plot plot, EffectGiver originGiver)
+    public EffectComponent Initialize(EffectDefinition definition, Plot plot, EffectGiver originGiver)
     {
-        _iD = action.ID;
-
-        Effect = Effect.EnumToEffect(action.Type);
+        _effectDef = definition;
+        Effect = Effect.EnumToEffect(_effectDef.Action.Type);
+        _followPlant = _effectDef.FollowPlantWhenMoved;
         _plot = plot;
         _originGiver = originGiver;
 
         _stackCount = 1;
         SubscribeToCallbacks();
-        Effect.Initialize(_plot, action, this);
+        Effect.Initialize(_plot, _effectDef.Action, this);
 
         Effect.OnEffectApplied();
 
@@ -30,17 +33,28 @@ public class EffectComponent : MonoBehaviour
 
     public void CopyTo(EffectComponent copy)
     {
+        _effectDef = copy._effectDef;
         Effect = copy.Effect;
+        _followPlant = copy.FollowPlant;
         _plot = copy._plot;
         _originGiver = copy._originGiver;
         _applied = copy._applied;
         _stackCount = copy._stackCount;
+
+        SubscribeToCallbacks();
+        Effect.Initialize(_plot, _effectDef.Action, this);
     }
 
-    public void AddStack()
+    public void AddStack(int addStackCount = 1)
     {
-        _stackCount++;
-        Effect.OnStackAdded();
+        if (_effectDef.CanStack)
+        {
+            for (int i = 0; i < addStackCount; i++)
+            {
+                _stackCount++;
+                Effect.OnStackAdded();
+            }
+        }
     }
 
     public void RemoveStack()

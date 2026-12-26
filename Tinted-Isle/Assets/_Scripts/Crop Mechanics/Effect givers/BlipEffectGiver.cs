@@ -2,41 +2,34 @@ using UnityEngine;
 
 public class BlipEffectGiver : EffectGiver
 {
-    #region Subscribing and unsubscribing
-    private void OnEnable()
+    public override EffectCategory Category => EffectCategory.Blip;
+
+    public override void OnGrowth()
     {
-        switch (EffectDef.Activation)
+        if (_effectDef.Activation == ActivationType.Growth)
         {
-            case ActivationType.Placement:
-                _plot.Plant.OnPlacement += TryToGiveEffect;
-                break;
-            case ActivationType.Growth:
-                _plot.Plant.OnGrowth += TryToGiveEffect;
-                break;
-            case ActivationType.Movement:
-                _plot.Plant.OnMovement += TryToGiveEffect;
-                break;
-            default:
-                break;
+            TryToGiveEffect();
         }
     }
 
-    private void OnDisable()
+    public override void OnMovement()
     {
-        switch (EffectDef.Activation)
+        if (_effectDef.Activation == ActivationType.Movement)
         {
-            case ActivationType.Placement:
-                _plot.Plant.OnPlacement -= TryToGiveEffect;
-                break;
-            case ActivationType.Growth:
-                _plot.Plant.OnGrowth -= TryToGiveEffect;
-                break;
-            case ActivationType.Movement:
-                _plot.Plant.OnMovement -= TryToGiveEffect;
-                break;
-            default:
-                break;
+            TryToGiveEffect();
         }
     }
-    #endregion
+
+    public override void OnPlacement()
+    {
+        if (_effectDef.Activation == ActivationType.Placement)
+        {
+            TryToGiveEffect();
+        }
+    }
+
+    public override void OnUpdate()
+    {
+
+    }
 }

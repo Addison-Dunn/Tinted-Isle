@@ -1,16 +1,35 @@
 using UnityEngine;
 
-public class StatusEffectGiver : MonoBehaviour
+public class StatusEffectGiver : EffectGiver
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public override EffectCategory Category => EffectCategory.Status;
+
+    public override void OnGrowth()
     {
-        
+        if (_effectDef.Activation == ActivationType.Growth)
+        {
+            TryToGiveEffect();
+        }
     }
 
-    // Update is called once per frame
-    void Update()
+    public override void OnMovement()
     {
-        
+        if (_effectDef.Activation == ActivationType.Movement)
+        {
+            TryToGiveEffect();
+        }
+    }
+
+    public override void OnPlacement()
+    {
+        if (_effectDef.Activation == ActivationType.Placement)
+        {
+            TryToGiveEffect();
+        }
+    }
+
+    public override void OnUpdate()
+    {
+
     }
 }

@@ -1,6 +1,18 @@
 using System;
 using UnityEngine;
 
+public enum ActionType
+{
+    Growth,
+    Moisture,
+    Value,
+    Spread,
+    Stage,
+    MoveLimit,
+    Geode,
+    Overgrowth,
+}
+
 
 [Serializable]
 public abstract class Effect
@@ -15,6 +27,7 @@ public abstract class Effect
         {
             ActionType.Growth => new GrowthChange(),
             ActionType.Moisture => new MoistureChange(),
+            ActionType.Value => new ValueChange(),
             _ => null
         };
     }
@@ -31,6 +44,11 @@ public abstract class Effect
         return ID == _action.ID && ID != "";
     }
 
+    public bool IsEqual(Effect effect)
+    {
+        return effect._action.ID == _action.ID && _action.ID != "";
+    }
+
     public abstract void OnMovement();
 
     public abstract void OnGrowth();
@@ -42,6 +60,10 @@ public abstract class Effect
     public abstract void OnStackRemoved();
 
     public abstract void OnRemoval();
+
+    public abstract void OnHarvest();
+
+    private protected void Destroy() => _component.RemoveEffect();
 
     private protected bool TryGetPlant(out Plant plant)
     {

@@ -41,4 +41,9 @@ public class GrowthChange : Effect
     {
 
     }
+
+    public override void OnHarvest()
+    {
+
+    }
 }

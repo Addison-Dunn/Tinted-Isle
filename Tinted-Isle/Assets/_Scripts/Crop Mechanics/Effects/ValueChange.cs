@@ -1,0 +1,40 @@
+using UnityEngine;
+
+public class ValueChange : Effect
+{
+    public override void OnHarvest()
+    {
+        _plot.Plant.ChangeFlatValue(_action.ValueChange * _component.StackCount);
+        Destroy();
+    }
+
+    public override void OnEffectApplied()
+    {
+
+    }
+
+    public override void OnGrowth()
+    {
+
+    }
+
+    public override void OnMovement()
+    {
+
+    }
+
+    public override void OnRemoval()
+    {
+
+    }
+
+    public override void OnStackAdded()
+    {
+
+    }
+
+    public override void OnStackRemoved()
+    {
+
+    }
+}
