@@ -16,6 +16,7 @@ public class ShopManager : MonoBehaviour
     [Tooltip("List of sell slots (auto-populated at start)")]
     [SerializeField] List<SellSlot> sellSlots;
 
+
     private void Awake()
     {
         if (Instance == null)
@@ -33,6 +34,8 @@ public class ShopManager : MonoBehaviour
 
         sellSlots = new List<SellSlot>(sellGrid.GetComponentsInChildren<SellSlot>());
     }
+
+
     public void SetUpShop()
     {
         PlantsForSale.Clear();
