@@ -12,18 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 896cc38ce3062ab4ba6729a3054589e8, type: 3}
   m_Name: BTier1
   m_EditorClassIdentifier: Assembly-CSharp::PlantSO
+  Seed: {fileID: -5672623778664467425, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
   Stage1: {fileID: 2250893151467517711, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
   Stage2: {fileID: -6122111789870299419, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
   Stage3: {fileID: 2899441650435199170, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
   Stage4: {fileID: 28957958560412503, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
-  SeedItemInfo: {fileID: 11400000, guid: 7046c537560cea742851488134cd7099, type: 2}
-  FlowerItemInfo: {fileID: 11400000, guid: 2946dc5f633516047a30412890a200a7, type: 2}
+  Flower: {fileID: -1571860945, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
   MaxSeeds: 0
   MaxFlowers: 0
   Colors: 04000000
   MaxGrowth: 2
   Growth: 0.5
   Value: 1
+  SeedValue: 0
   Tier: 1
   EffectList:
   - CanStack: 0

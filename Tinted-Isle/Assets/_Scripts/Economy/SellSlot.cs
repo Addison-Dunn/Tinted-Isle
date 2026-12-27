@@ -5,7 +5,7 @@ public class SellSlot : InventorySlot
 {
     public override bool CanItemBeAdded(InventoryItem itemToAdd, out bool willStack)
     {
-        if(itemToAdd.Info.Type == ItemType.Tool)
+        if(itemToAdd.Item.Type == ItemType.Tool)
         {
             willStack = false;
             return false;
@@ -18,7 +18,7 @@ public class SellSlot : InventorySlot
         {
             if (IsEmpty)
             {
-                _item.AddItem(item.Info, item.Stacks);
+                _item.AddItem(item.Item, item.Stacks);
             }
             else
             {

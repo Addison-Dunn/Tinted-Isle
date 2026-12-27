@@ -60,10 +60,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f9414d05b03e4b4591fa677e297aae4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuySlot
-  item: {fileID: 0}
-  price: 0
-  label: {fileID: 877097575158701197}
-  icon: {fileID: 3663779004357080650}
+  _price: 2
+  _label: {fileID: 877097575158701197}
+  _icon: {fileID: 3663779004357080650}
 --- !u!114 &3663779004357080650
 MonoBehaviour:
   m_ObjectHideFlags: 0

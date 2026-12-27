@@ -4,7 +4,7 @@ using UnityEngine.EventSystems;
 public class InventorySlot : MonoBehaviour, IPointerDownHandler
 {
     public bool IsEmpty => _item.IsEmpty;
-    public ItemInfo ItemInfo => _item.Info;
+    public Item ItemInfo => _item.Item;
 
     [SerializeField] protected InventoryItem _item;
 
@@ -19,7 +19,7 @@ public class InventorySlot : MonoBehaviour, IPointerDownHandler
         willStack = false;
         if (!IsEmpty)
         {
-            if (itemToAdd.Info.ID == _item.Info.ID && _item.Info.IsStackable)
+            if (itemToAdd.Item.ID == _item.Item.ID && _item.Item.IsStackable)
             {
                 int difference = (itemToAdd.Stacks + _item.Stacks + _item.ReservedStacks) - ItemInfo.MaxStacks;
                 bool canStack = difference <= 0;
@@ -29,7 +29,7 @@ public class InventorySlot : MonoBehaviour, IPointerDownHandler
             return false;
         }
 
-        if (_item.ReservedItemName == "" || itemToAdd.Info.ID == _item.ReservedItemName)
+        if (_item.ReservedItemName == "" || itemToAdd.Item.ID == _item.ReservedItemName)
         {
             return true;
         }
@@ -45,7 +45,7 @@ public class InventorySlot : MonoBehaviour, IPointerDownHandler
     {
         if (IsEmpty)
         {
-            _item.AddItem(item.Info, item.Stacks);
+            _item.AddItem(item.Item, item.Stacks);
             return true;
         }
         else if (CanItemBeAdded(item, out _))
@@ -99,9 +99,9 @@ public class InventorySlot : MonoBehaviour, IPointerDownHandler
         }
         else if (eventData.button == PointerEventData.InputButton.Right)
         {
-            if (itemBeingGiven.Info.IsStackable && itemBeingGiven.Stacks > 1)
+            if (itemBeingGiven.Item.IsStackable && itemBeingGiven.Stacks > 1)
             {
-                _item.AddItem(itemBeingGiven.Info);
+                _item.AddItem(itemBeingGiven.Item);
                 itemBeingGiven.RemoveStack();
             }
             else
@@ -120,7 +120,7 @@ public class InventorySlot : MonoBehaviour, IPointerDownHandler
         }
         else if (eventData.button == PointerEventData.InputButton.Right)
         {
-            if (!_item.Info.IsStackable || _item.Stacks == 1)
+            if (!_item.Item.IsStackable || _item.Stacks == 1)
             {
                 inventory.SetCarriedItem(_item, _item.Stacks);
                 _item.TakeItem();
@@ -138,7 +138,7 @@ public class InventorySlot : MonoBehaviour, IPointerDownHandler
     {
         if (eventData.button == PointerEventData.InputButton.Left)
         {
-            if (itemBeingGiven.Info.ID == _item.Info.ID && _item.Info.IsStackable)
+            if (itemBeingGiven.Item.ID == _item.Item.ID && _item.Item.IsStackable)
             {
                 Stacking(itemBeingGiven);
             }
@@ -149,7 +149,7 @@ public class InventorySlot : MonoBehaviour, IPointerDownHandler
         }
         else if (eventData.button == PointerEventData.InputButton.Right)
         {
-            if (itemBeingGiven.Info.ID == _item.Info.ID && itemBeingGiven.Info.IsStackable && !_item.IsFull)
+            if (itemBeingGiven.Item.ID == _item.Item.ID && itemBeingGiven.Item.IsStackable && !_item.IsFull)
             {
                 _item.AddStack();
                 itemBeingGiven.RemoveStack();
@@ -168,7 +168,7 @@ public class InventorySlot : MonoBehaviour, IPointerDownHandler
         }
         else
         {
-            int difference = _item.Info.MaxStacks - _item.Stacks;
+            int difference = _item.Item.MaxStacks - _item.Stacks;
             _item.AddStack(difference);
             itemBeingGiven.RemoveStack(difference);
         }
@@ -178,8 +178,8 @@ public class InventorySlot : MonoBehaviour, IPointerDownHandler
     {
         int stacks1 = _item.Stacks;
         int stacks2 = itemBeingGiven.Stacks;
-        ItemInfo itemBeingGivenInfo = itemBeingGiven.TakeItem();
-        ItemInfo itemCurrentlyInSlotInfo = _item.TakeItem();
+        Item itemBeingGivenInfo = itemBeingGiven.TakeItem();
+        Item itemCurrentlyInSlotInfo = _item.TakeItem();
         itemBeingGiven.AddItem(itemCurrentlyInSlotInfo, stacks1);
         _item.AddItem(itemBeingGivenInfo, stacks2);
     }

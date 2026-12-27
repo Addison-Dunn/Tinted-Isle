@@ -107,18 +107,43 @@ public class Plant : MonoBehaviour
             int seedsAmount = Random.Range(1, _maxSeeds);
             int flowersAmount = Random.Range(1, _maxFlowers);
 
-            DropItem(PlantSO.SeedItemInfo, seedsAmount);
-            DropItem(PlantSO.FlowerItemInfo, flowersAmount);
+            GameManager gameManager = FindAnyObjectByType<GameManager>();
+
+            SeedItem seed = new(gameManager.EmptySeedItem, PlantSO, 1);
+            FlowerItem flower = new(gameManager.EmptyFlowerItem, PlantSO, StatsComponent.ValueAdd);
+
+            DropItem(seed, seedsAmount);
+            DropItem(flower, flowersAmount);
         }
+
         NullPlant();
 
-        void DropItem(ItemInfo item, int count) // the rare local method... I gotta take a picture of this...
+        void DropItem(Item item, int count) // the rare local method... I gotta take a picture of this...
         {
             for (int i = 0; i < count; i++)
             {
                 InventoryManager.Instance.DropItemForPickup(item, transform.position);
             }
         }
+    }
+
+    public void NullPlant()
+    {
+        transform.parent = _homePlot.transform;
+        transform.localPosition = Vector3.zero;
+        PlantSO = null;
+        _homePlot.HasPlant = false;
+        _stage = 0;
+        _colors.Clear();
+        _spriteRenderer.sprite = null;
+
+        EffectGiverComponent[] giverComponents = GetComponents<EffectGiverComponent>();
+        for (int i = 0; i < giverComponents.Length; i++)
+        {
+            Destroy(giverComponents[i]);
+        }
+
+        gameObject.SetActive(false);
     }
 
     public void DestroyPlant()

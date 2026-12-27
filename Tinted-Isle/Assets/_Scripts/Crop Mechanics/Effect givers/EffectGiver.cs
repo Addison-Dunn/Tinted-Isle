@@ -52,7 +52,6 @@ public abstract class EffectGiver
             bool conditionMet = _effectDef.Condition.CheckCondition(plot);
             if (conditionMet && (!IsPlotInAffectedList(plot) || _effectDef.CanApplyToPreviouslyAffected))
             {
-                Debug.Log("adding effect to previously unaffected plant");
                 AddEffect(plot);
             }
 

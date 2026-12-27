@@ -39,7 +39,7 @@ public class GameplayControls : MonoBehaviour
 
         if (!_inventoryManager.IsInventoryOpen)
         {
-            ItemInfo itemInUse = _inventoryManager.SelectedSlot.ItemInfo;
+            Item itemInUse = _inventoryManager.SelectedSlot.ItemInfo;
             ChangeCursorDependingOnItemInUse(itemInUse);
             HandleGardeningControls(itemInUse, worldPos);
         }
@@ -49,7 +49,7 @@ public class GameplayControls : MonoBehaviour
         }
     }
 
-    private void ChangeCursorDependingOnItemInUse(ItemInfo itemInUse)
+    private void ChangeCursorDependingOnItemInUse(Item itemInUse)
     {
         if (itemInUse == null)
         {
@@ -76,7 +76,7 @@ public class GameplayControls : MonoBehaviour
         }
     }
 
-    private bool ChangeCursorDependingOnItemInUse(ItemInfo itemInUse, string toolOrItemID, Texture2D cursor, Vector2 offset)
+    private bool ChangeCursorDependingOnItemInUse(Item itemInUse, string toolOrItemID, Texture2D cursor, Vector2 offset)
     {
         if (itemInUse.ID == toolOrItemID)
         {
@@ -91,7 +91,7 @@ public class GameplayControls : MonoBehaviour
         return false;
     }
 
-    private bool ChangeCursorDependingOnItemInUse(ItemInfo itemInUse, ItemType type, Texture2D cursor, Vector2 offset)
+    private bool ChangeCursorDependingOnItemInUse(Item itemInUse, ItemType type, Texture2D cursor, Vector2 offset)
     {
         if (itemInUse.Type == type)
         {
@@ -106,7 +106,7 @@ public class GameplayControls : MonoBehaviour
         return false;
     }
 
-    private void HandleGardeningControls(ItemInfo itemInUse, Vector2 worldPos)
+    private void HandleGardeningControls(Item itemInUse, Vector2 worldPos)
     {
         if (_primarySelect.WasPressedThisFrame())
         {
@@ -119,7 +119,7 @@ public class GameplayControls : MonoBehaviour
             switch (itemInUse.Type)
             {
                 case ItemType.Seed:
-                    HandleUsingSeedItem(itemInUse, plot);
+                    HandleUsingSeedItem(itemInUse as SeedItem, plot);
                     break;
                 case ItemType.Tool:
                     HandleUsingTool(itemInUse, plot);
@@ -132,7 +132,7 @@ public class GameplayControls : MonoBehaviour
         }
     }
 
-    private void HandleUsingTool(ItemInfo item, Plot plot)
+    private void HandleUsingTool(Item item, Plot plot)
     {
         if (item.ID == "Shears")
         {
@@ -162,7 +162,7 @@ public class GameplayControls : MonoBehaviour
         }
     }
 
-    private void HandleUsingSeedItem(ItemInfo item, Plot plot)
+    private void HandleUsingSeedItem(SeedItem item, Plot plot)
     {
         if (!plot.HasPlant)
         {

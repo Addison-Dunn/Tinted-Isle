@@ -6,7 +6,6 @@ public class Fragility : Effect
 
     public override void OnMovement()
     {
-        Debug.Log("OnMovement called");
         _component.AddStack();
         if (_component.StackCount > _action.MoveLimit)
         {

@@ -59,7 +59,7 @@ public class ShopManager : MonoBehaviour
     {
         foreach(SellSlot sellSlot in sellSlots)
         {
-            if(sellSlot.GetItem().Info != null)
+            if(sellSlot.GetItem().Item != null)
             {
                 SellItem(sellSlot.GetItem());
             }
@@ -68,8 +68,8 @@ public class ShopManager : MonoBehaviour
 
     public void SellItem(InventoryItem item)
     {
-        int sellValue = item.Info.AddedValue + item.Info.PlantSO.Value;
-        if(item.Info.Type == ItemType.Seed)
+        int sellValue = item.Item.Value;
+        if(item.Item.Type == ItemType.Seed)
         {
             sellValue = (int)Math.Round(sellValue * 0.5f);
         }
@@ -78,7 +78,7 @@ public class ShopManager : MonoBehaviour
         item.RemoveStack(item.Stacks);
     }
 
-    public void BuyItem(ItemInfo item, int price, Vector3 slotPosition)
+    public void BuyItem(Item item, int price, Vector3 slotPosition)
     {
         if(Player.Instance.Money < price)
         {

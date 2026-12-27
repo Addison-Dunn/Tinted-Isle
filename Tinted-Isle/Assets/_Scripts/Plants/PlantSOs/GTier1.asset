@@ -134,7 +134,7 @@ MonoBehaviour:
       Type: 3
       validColors: 
       validMoisture: 0
-      chance: 1
+      chance: 0.25
       validGrowth: 0
       validGrowthOrHigher: 0
     Action:

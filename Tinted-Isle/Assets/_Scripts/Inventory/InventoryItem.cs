@@ -12,12 +12,12 @@ public class InventoryItem : MonoBehaviour
     [SerializeField] TextMeshProUGUI _textObj;
     [SerializeField] ItemAnimations _animations;
     [Header("Other")]
-    public ItemInfo Info;
+    public Item Item;
     public int ReservedStacks; // when an item is dropped, it'll reserve stacks during the pickup animation
     public string ReservedItemName;
 
-    public bool IsEmpty => Info == null;
-    public bool IsFull => !Info.IsStackable || _stacks >= Info.MaxStacks;
+    public bool IsEmpty => Item == null;
+    public bool IsFull => !Item.IsStackable || _stacks >= Item.MaxStacks;
     public int Stacks => _stacks;
 
     [SerializeField] int _stacks;
@@ -26,7 +26,7 @@ public class InventoryItem : MonoBehaviour
     {
         if (!IsEmpty) // maybe put this in OnValidate
         {
-            AddItem(Info, Mathf.Max(_stacks, 1));
+            AddItem(Item, Mathf.Max(_stacks, 1));
         }
     }
 
@@ -36,7 +36,7 @@ public class InventoryItem : MonoBehaviour
 
         if (InventoryManager.Instance.CanItemFitIntoInventory(this, out InventorySlot targetSlot))
         {
-            targetSlot.ReserveItemSpace(_stacks, Info.ID);
+            targetSlot.ReserveItemSpace(_stacks, Item.ID);
             bool sendingToHotbarSlot = InventoryManager.Instance.IsSlotAHotbarSlot(targetSlot);
 
             await _animations.SendToContainerLerped(targetSlot, 0.5f, sendingToHotbarSlot);
@@ -52,7 +52,7 @@ public class InventoryItem : MonoBehaviour
 
     public void ItemWasUsed()
     {
-        if (Info.IsStackable)
+        if (Item.IsStackable)
         {
             RemoveStack();
         }
@@ -75,21 +75,21 @@ public class InventoryItem : MonoBehaviour
         UpdateItemCountText();
     }
 
-    public void AddItem(ItemInfo item, int count = 1)
+    public void AddItem(Item item, int count = 1)
     {
-        Info = item;
+        Item = item;
 
         _image.gameObject.SetActive(true);
-        _image.sprite = Info.Sprite;
+        _image.sprite = Item.Sprite;
 
         _stacks = Mathf.Max(count, 1);
         UpdateItemCountText();
     }
 
-    public ItemInfo TakeItem()
+    public Item TakeItem()
     {
-        ItemInfo removedItem = Info;
-        Info = null;
+        Item removedItem = Item;
+        Item = null;
 
         _image.gameObject.SetActive(false);
 
@@ -113,7 +113,7 @@ public class InventoryItem : MonoBehaviour
     {
         if (!IsEmpty && _image.gameObject.activeSelf)
         {
-            AddItem(Info, Mathf.Max(_stacks, 1));
+            AddItem(Item, Mathf.Max(_stacks, 1));
         }
     }
 }

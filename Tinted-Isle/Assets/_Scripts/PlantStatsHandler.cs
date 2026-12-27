@@ -2,16 +2,16 @@ using UnityEngine;
 
 public class PlantStatsHandler : MonoBehaviour
 {
+    public int ValueAdd;
     private Plant _plant;
     [SerializeField] float _growthAdd;
-    [SerializeField] float _valueAdd;
 
     public float GetEffectiveGrowth() => _plant.BaseGrowth + _growthAdd;
 
     public void CopyBenefits(Plant plantToCopyFrom)
     {
         _growthAdd = plantToCopyFrom.StatsComponent._growthAdd;
-        _valueAdd = plantToCopyFrom.StatsComponent._valueAdd;
+        ValueAdd = plantToCopyFrom.StatsComponent.ValueAdd;
     }
 
     public void ChangeFlatGrowth(float changeGrowth)
@@ -21,7 +21,7 @@ public class PlantStatsHandler : MonoBehaviour
 
     public void ChangeFlatValue(int changeValue)
     {
-        _valueAdd += changeValue;
+        ValueAdd += changeValue;
     }
 
     public bool Regression(ref bool queuedForReqression)
