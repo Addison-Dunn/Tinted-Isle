@@ -74,7 +74,7 @@ public class EffectCondition
             return false;
         }
 
-        bool lessThanValidGrowth = plant.GetEffectiveGrowth() < validGrowth;
+        bool lessThanValidGrowth = plant.StatsComponent.GetEffectiveGrowth() < validGrowth;
 
         return validGrowthOrHigher switch
         {

@@ -26,29 +26,26 @@ MonoBehaviour:
   Value: 1
   SeedValue: 2
   Tier: 1
-  CapMaxMoves: 0
-  MaxMoves: 3
   EffectList:
-  - Name: Red +growth
-    CanStack: 1
+  - CanStack: 1
     BaseRange: 1
     Shape:
-      shapes:
+      _shapes:
       - Type: 3
         Offset: {x: 0, y: 0}
         Direction: {x: 0, y: 0}
         Steps: 1
         Radius: 0
-      shapeMasks: []
-      filterForCrops: 0
-      filterForColor: 0
-      sameColorAsSource: 0
+      _shapeMasks: []
+      _filterForCrops: 0
+      _filterForColor: 0
+      _sameColorAsSource: 0
       _everyColorOtherThanSource: 0
       _colorsToFilterFor: 
-      filterForTier: 0
-      tierToFilterFor: 0
-      randomInShape: 0
-      howManyRandom: 0
+      _filterForTier: 0
+      _tierToFilterFor: 0
+      _randomInShape: 0
+      _howManyRandom: 0
     Condition:
       Type: 1
       validColors: 00000000
@@ -57,6 +54,7 @@ MonoBehaviour:
       validGrowth: 0
       validGrowthOrHigher: 0
     Action:
+      ID: Rt1_+Growth
       Type: 0
       GrowthChange: 0.3
       MoistureChange: 0
@@ -66,28 +64,30 @@ MonoBehaviour:
       GeodeLifespan: 0
       OvergrowthLifespan: 0
     Activation: 0
+    Category: 0
     CanApplyToPreviouslyAffected: 0
-    RemoveOutOfRange: 0
-  - Name: Red -growth
-    CanStack: 1
+    RemoveOutOfRange: 1
+    FollowPlantWhenMoved: 0
+    RemoveWhenConditionLost: 1
+  - CanStack: 1
     BaseRange: 1
     Shape:
-      shapes:
+      _shapes:
       - Type: 4
         Offset: {x: 0, y: 0}
         Direction: {x: 0, y: 0}
         Steps: 1
         Radius: 0
-      shapeMasks: []
-      filterForCrops: 0
-      filterForColor: 0
-      sameColorAsSource: 0
+      _shapeMasks: []
+      _filterForCrops: 0
+      _filterForColor: 0
+      _sameColorAsSource: 0
       _everyColorOtherThanSource: 0
       _colorsToFilterFor: 
-      filterForTier: 0
-      tierToFilterFor: 0
-      randomInShape: 0
-      howManyRandom: 0
+      _filterForTier: 0
+      _tierToFilterFor: 0
+      _randomInShape: 0
+      _howManyRandom: 0
     Condition:
       Type: 1
       validColors: 00000000
@@ -96,6 +96,7 @@ MonoBehaviour:
       validGrowth: 0
       validGrowthOrHigher: 0
     Action:
+      ID: Rt1_-Growth
       Type: 0
       GrowthChange: -0.3
       MoistureChange: 0
@@ -105,5 +106,8 @@ MonoBehaviour:
       GeodeLifespan: 0
       OvergrowthLifespan: 0
     Activation: 0
+    Category: 0
     CanApplyToPreviouslyAffected: 0
-    RemoveOutOfRange: 0
+    RemoveOutOfRange: 1
+    FollowPlantWhenMoved: 0
+    RemoveWhenConditionLost: 1

@@ -23,27 +23,33 @@ public enum PlotPosition
 }
 public class Plot : MonoBehaviour
 {
+
     [SerializeField] SpriteRenderer spriteRenderer;
-
     [SerializeField] PlotPosition plotPosition;
+    [SerializeField] GameObject _effectsContainer;
+    [SerializeField] GameObject _statusesContainer;
 
-    public Moisture Moisture { get => moisture; set { moisture = value; UpdateSprite(); } }
-    [SerializeField] Moisture moisture;
-    public bool Purchased;
+    public Moisture Moisture => _moisture;
     public Vector2Int Coords => new((int)transform.position.x, (int)transform.position.y);
+    public EffectHolder Effects => _effectsContainer.GetComponent<EffectHolder>();
+    public EffectHolder Statuses => _statusesContainer.GetComponent<EffectHolder>();
+    public bool Purchased;
     public Plant Plant;
     public bool HasPlant;
 
+    private Moisture _moisture;
+    
     public void ChangeMoisture(int delta)
     {
-        Moisture = (Moisture)Mathf.Clamp((float)Moisture + delta, 0, 4);
+        _moisture = (Moisture)Mathf.Clamp((float)_moisture + delta, 0, 4);
+        UpdateSprite();
     }
 
     public void PlantCrop(PlantSO plantSO)
     {
         HasPlant = true;
         Plant.gameObject.SetActive(true);
-        Plant.SendToGardenPlot(gameObject, true, this, plantSO);
+        Plant.PlantCrop(plantSO);
     }
 
     public void HarvestCrop()
@@ -51,6 +57,12 @@ public class Plot : MonoBehaviour
         HasPlant = false;
         Plant.Harvest();
         Plant.gameObject.SetActive(false);
+    }
+
+    private void Awake()
+    {
+        _moisture = Moisture.Normal;
+        UpdateSprite();
     }
 
     private void Start()
@@ -64,22 +76,6 @@ public class Plot : MonoBehaviour
                 HasPlant = true;
             }
         }
-        FindFirstObjectByType<GameManager>().UpdateGrowth.AddListener(WhenGrowthHappens);
-        UpdateSprite();
-    }
-
-    private void WhenGrowthHappens()
-    {
-        if (Plant != null)
-        {
-            Plant.Grow();
-        }
-
-        EffectGiver[] giverComponents = GetComponentsInChildren<EffectGiver>();
-        for (int i = 0; i < giverComponents.Length; i++)
-        {
-            giverComponents[i].DayStarted();
-        }
     }
 
     private void UpdateSprite()
@@ -90,7 +86,7 @@ public class Plot : MonoBehaviour
             return;
         }
 
-        spriteRenderer.sprite = Moisture switch
+        _spriteRenderer.sprite = _moisture switch
         {
             Moisture.Desert => PlotGrid.Instance.spriteRef.Dry2Plots[(int)plotPosition],
             Moisture.Dry => PlotGrid.Instance.spriteRef.Dry1Plots[(int)plotPosition],

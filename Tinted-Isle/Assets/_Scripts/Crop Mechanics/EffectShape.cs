@@ -1,8 +1,8 @@
-using System.Collections.Generic;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using Random = UnityEngine.Random;
-using TMPro.EditorUtilities;
 
 public enum ShapeType
 {
@@ -17,45 +17,37 @@ public enum ShapeType
 [Serializable]
 public class EffectShape
 {
-    [SerializeField] public BasicShape[] shapes;
+    [SerializeField] BasicShape[] _shapes;
     [Tooltip("'Self' is already excluded from all other shapes")]
-    [SerializeField] BasicShape[] shapeMasks;
-    [SerializeField] bool filterForCrops;
-    [SerializeField] bool filterForColor;
+    [SerializeField] BasicShape[] _shapeMasks;
+    [SerializeField] bool _filterForCrops;
+    [SerializeField] bool _filterForColor;
     [Tooltip("Will filter out any plant that doesn't share the exact color identity as the source")]
-    [SerializeField] bool sameColorAsSource;
+    [SerializeField] bool _sameColorAsSource;
     [SerializeField] bool _everyColorOtherThanSource;
     [SerializeField] List<PlantColor> _colorsToFilterFor;
-    [SerializeField] bool filterForTier;
-    [SerializeField] int tierToFilterFor;
-    [SerializeField] bool randomInShape;
-    [SerializeField] int howManyRandom;
+    [SerializeField] bool _filterForTier;
+    [SerializeField] int _tierToFilterFor;
+    [SerializeField] bool _randomInShape;
+    [SerializeField] int _howManyRandom;
+
+    public List<Plot> GetPlotsInShape(Vector3 origin)
+    {
+        return GetPlotsInShape(new Vector2Int((int)origin.x, (int)origin.y));
+    }
 
     public List<Plot> GetPlotsInShape(Vector2Int origin)
     {
         List<Plot> plotResults = new();
 
-        for (int i = 0; i < shapes.Length; i++)
+        for (int i = 0; i < _shapes.Length; i++)
         {
-            plotResults.AddRange(ShapeToGridMethod(shapes[i], origin));
+            plotResults.AddRange(ShapeToGrid(_shapes[i], origin));
         }
 
-        if (filterForCrops)
-        {
-            CropFilter(ref plotResults);
-        }
+        PlantFilters(ref plotResults, origin);
 
-        if (filterForTier)
-        {
-            TierFilter(ref plotResults);
-        }
-
-        if (filterForColor)
-        {
-            ColorFilter(ref plotResults, origin);
-        }
-
-        if (randomInShape && plotResults.Count > 0)
+        if (_randomInShape && plotResults.Count > 0)
         {
             return GetRandomPlots(plotResults);
         }
@@ -63,7 +55,30 @@ public class EffectShape
         return plotResults;
     }
 
-    private void CropFilter(ref List<Plot> plotResults)
+    private void PlantFilters(ref List<Plot> plotResults, Vector2Int origin)
+    {
+        if (!_filterForCrops)
+        {
+            return;
+        }
+
+        CropsFilter(ref plotResults);
+
+        if (_filterForTier)
+        {
+            TierFilter(ref plotResults);
+        }
+
+        if (_filterForColor)
+        {
+            ColorFilter(ref plotResults, origin);
+        }
+    }
+
+    // Unless I'm not thinking far enough ahead, I'm pretty sure if we're using crop filter, we're applying
+    // the effect onto the crop itself, so we're going to just assume T is Plant
+    // if the effect target is a plant, use this to remove all plots and return plants
+    private void CropsFilter(ref List<Plot> plotResults)
     {
         for (int i = 0; i < plotResults.Count; i++)
         {
@@ -81,7 +96,7 @@ public class EffectShape
         for (int i = 0; i < plotResults.Count; i++)
         {
             Plot plot = plotResults[i];
-            if (plot.HasPlant && plot.Plant.Tier != tierToFilterFor)
+            if (plot.Plant.Tier != _tierToFilterFor)
             {
                 plotResults.Remove(plot);
                 i--;
@@ -94,42 +109,48 @@ public class EffectShape
         for (int i = 0; i < plotResults.Count; i++)
         {
             Plot plot = plotResults[i];
-            if (plot.HasPlant)
+            Plant sourcePlant = PlotGrid.Instance.GetPlotAt(origin).Plant;
+            if (_sameColorAsSource)
             {
-                Plot sourcePlot = PlotGrid.Instance.GetPlotAt(origin);
-                if (sameColorAsSource)
-                {
-                    if (plot.Plant.Colors != sourcePlot.Plant.Colors)
-                    {
-                        plotResults.Remove(plot);
-                        i--;
-                    }
-                    continue;
-                }
-
-                if (_everyColorOtherThanSource)
-                {
-                    if (plot.Plant.Colors == sourcePlot.Plant.Colors)
-                    {
-                        plotResults.Remove(plot);
-                        i--;
-                    }
-                    continue;
-                }
-
-                bool colorIsPresent = false;
-                for (int c = 0; c < _colorsToFilterFor.Count; c++)
-                {
-                    if (plot.Plant.Colors.Contains(_colorsToFilterFor[c]))
-                    {
-                        colorIsPresent = true;
-                    }
-                }
-                if (colorIsPresent)
+                if (plot.Plant.Colors != sourcePlant.Colors)
                 {
                     plotResults.Remove(plot);
                     i--;
                 }
+                continue;
+            }
+
+            if (_everyColorOtherThanSource)
+            {
+                List<PlantColor> colors1 = plot.Plant.Colors;
+                List<PlantColor> colors2 = sourcePlant.Colors;
+                if (colors1.Count == colors2.Count)
+                {
+                    for (int c = 0; c < colors1.Count; c++)
+                    {
+                        if (!colors1.Contains(colors2[c]))
+                        {
+                            break;
+                        }
+                        plotResults.Remove(plot);
+                        i--;
+                    }
+                }
+                continue;
+            }
+
+            bool colorIsPresent = false;
+            for (int c = 0; c < _colorsToFilterFor.Count; c++)
+            {
+                if (plot.Plant.Colors.Contains(_colorsToFilterFor[c]))
+                {
+                    colorIsPresent = true;
+                }
+            }
+            if (colorIsPresent) // isn't this supposed to be if !colorIsPresent??
+            {
+                plotResults.Remove(plot);
+                i--;
             }
         }
     }
@@ -137,7 +158,7 @@ public class EffectShape
     private List<Plot> GetRandomPlots(List<Plot> possiblePlots)
     {
         List<Plot> randomResults = new();
-        for (int i = 0; i < howManyRandom; i++)
+        for (int i = 0; i < _howManyRandom; i++)
         {
             int randomIndex = Random.Range(0, possiblePlots.Count);
             randomResults.Add(possiblePlots[randomIndex]);
@@ -146,7 +167,7 @@ public class EffectShape
         return randomResults;
     }
 
-    private List<Plot> ShapeToGridMethod(BasicShape shape, Vector2Int origin)
+    private List<Plot> ShapeToGrid(BasicShape shape, Vector2Int origin)
     {
         Vector2Int offset = shape.Offset;
         int steps = shape.Steps;
@@ -169,7 +190,7 @@ public class EffectShape
         }
         #endregion
 
-        List<Plot>plotsInShape = shape.Type switch
+        List<Plot> plotsInShape = shape.Type switch
         {
             ShapeType.Line => PlotGrid.Instance.GetPlotsInDirection(origin + offset, shape.Direction, steps),
             ShapeType.Orthogonal => PlotGrid.Instance.GetPlotsOrthogonally(origin + offset, steps),
@@ -177,29 +198,19 @@ public class EffectShape
             ShapeType.Surrounding => PlotGrid.Instance.GetPlotsInRing(origin + offset, steps),
             ShapeType.Radius => PlotGrid.Instance.GetPlotsInRadius(origin + offset, shape.Radius),
             _ => null
-        }; ;
-
-        for (int i = 0; i < plotsInShape.Count; i++) // clean up null plots
-        {
-            Plot plot = plotsInShape[i];
-            if (plot == null)
-            {
-                plotsInShape.Remove(plot);
-                i--;
-            }
-        }
+        };
 
         return plotsInShape;
     }
 
     [Serializable]
-    public class BasicShape
+    public struct BasicShape
     {
         public ShapeType Type;
         [Tooltip("Positional offset of the shape")]
         public Vector2Int Offset;
         [Tooltip("Direction is only applicable to 'Line'")]
-        public Vector2Int Direction = Vector2Int.right;
+        public Vector2Int Direction;
         [Tooltip("Steps is non-applicable to 'Self', 'Dot', or 'Radius'")]
         [Min(1)]
         public int Steps;

@@ -1,22 +1,12 @@
 using System;
 using UnityEngine;
 
-public enum ActionType
-{
-    Growth,
-    Moisture,
-    Value,
-    Spread,
-    Stage,
-    MoveLimit,
-    Geode,
-    Overgrowth,
-}
-
 [Serializable]
-public class EffectAction
+public struct EffectAction
 {
-    public ActionType Type;
+    [Tooltip("The identifier used to determine which effects are considered the same.\nRequired for effects that stack.")]
+    public string ID;
+    public EffectType Type;
 
     public float GrowthChange;
     public int MoistureChange;

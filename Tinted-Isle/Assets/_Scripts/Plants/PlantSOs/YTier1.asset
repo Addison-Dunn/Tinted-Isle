@@ -26,29 +26,26 @@ MonoBehaviour:
   Value: 0
   SeedValue: 2
   Tier: 1
-  CapMaxMoves: 0
-  MaxMoves: 3
   EffectList:
-  - Name: Yellow +value
-    CanStack: 1
+  - CanStack: 1
     BaseRange: 0
     Shape:
-      shapes:
+      _shapes:
       - Type: 5
         Offset: {x: 0, y: 0}
         Direction: {x: 0, y: 0}
         Steps: 1
         Radius: 0
-      shapeMasks: []
-      filterForCrops: 0
-      filterForColor: 0
-      sameColorAsSource: 0
+      _shapeMasks: []
+      _filterForCrops: 0
+      _filterForColor: 0
+      _sameColorAsSource: 0
       _everyColorOtherThanSource: 0
       _colorsToFilterFor: 
-      filterForTier: 0
-      tierToFilterFor: 0
-      randomInShape: 1
-      howManyRandom: 1
+      _filterForTier: 0
+      _tierToFilterFor: 0
+      _randomInShape: 1
+      _howManyRandom: 1
     Condition:
       Type: 0
       validColors: 
@@ -57,6 +54,7 @@ MonoBehaviour:
       validGrowth: 0
       validGrowthOrHigher: 0
     Action:
+      ID: Yellow_value
       Type: 2
       GrowthChange: 0
       MoistureChange: 0
@@ -65,6 +63,9 @@ MonoBehaviour:
       MoveLimit: 0
       GeodeLifespan: 0
       OvergrowthLifespan: 0
-    Activation: 3
+    Activation: 1
+    Category: 2
     CanApplyToPreviouslyAffected: 1
     RemoveOutOfRange: 0
+    FollowPlantWhenMoved: 0
+    RemoveWhenConditionLost: 0

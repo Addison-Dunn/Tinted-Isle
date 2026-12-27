@@ -23,9 +23,6 @@ public class PlantSO : ScriptableObject
     [Tooltip("How much C4PR sells a seed of this plant for")]
     public int SeedValue;
     public int Tier;
-    public bool CapMaxMoves;
-    public int MaxMoves = 3;
 
     public List<EffectDefinition> EffectList;
-
 }

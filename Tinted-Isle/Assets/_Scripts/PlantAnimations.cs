@@ -11,7 +11,36 @@ public class PlantAnimations : MonoBehaviour
     [SerializeField] AnimationCurve growShakeEasing;
     [SerializeField] AnimationCurve regressEffectEasing;
 
-    public IEnumerator Shake()
+    Plant _plant;
+
+    public void Initialize()
+    {
+        _plant = GetComponent<Plant>();
+        _plant.OnTryToGrow += PlayGrowEffect;
+        _plant.OnPlacement += PlayGrowEffect;
+
+        _plant.OnRegression += PlayRegressEffect;
+
+        _plant.OnPlacement += PlayShakeEffect;
+        _plant.OnMovement += PlayShakeEffect;
+    }
+
+    public void Disable()
+    {
+        _plant.OnTryToGrow -= PlayGrowEffect;
+        _plant.OnPlacement -= PlayGrowEffect;
+
+        _plant.OnRegression -= PlayRegressEffect;
+
+        _plant.OnPlacement -= PlayShakeEffect;
+        _plant.OnMovement -= PlayShakeEffect;
+    }
+
+    private void PlayGrowEffect() => StartCoroutine(nameof(GrowEffect));
+    private void PlayRegressEffect() => StartCoroutine(nameof(RegressEffect));
+    private void PlayShakeEffect() => StartCoroutine(nameof(ShakeEffect));
+
+    public IEnumerator ShakeEffect()
     {
         float elapsed = 0;
         Vector3 originalLocalPos = transform.localPosition;
