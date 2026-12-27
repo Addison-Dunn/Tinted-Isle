@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using Random = UnityEngine.Random;
-using static UnityEditor.Progress;
 
 public enum PlantColor
 {
@@ -127,25 +126,6 @@ public class Plant : MonoBehaviour
         }
     }
 
-    public void NullPlant()
-    {
-        transform.parent = _homePlot.transform;
-        transform.localPosition = Vector3.zero;
-        PlantSO = null;
-        _homePlot.HasPlant = false;
-        _stage = 0;
-        _colors.Clear();
-        _spriteRenderer.sprite = null;
-
-        EffectGiverComponent[] giverComponents = GetComponents<EffectGiverComponent>();
-        for (int i = 0; i < giverComponents.Length; i++)
-        {
-            Destroy(giverComponents[i]);
-        }
-
-        gameObject.SetActive(false);
-    }
-
     public void DestroyPlant()
     {
         NullPlant();
@@ -170,6 +150,24 @@ public class Plant : MonoBehaviour
         UpdateSprite();
     }
 
+    public void NullPlant()
+    {
+        transform.parent = _homePlot.transform;
+        transform.localPosition = Vector3.zero;
+        PlantSO = null;
+        _homePlot.HasPlant = false;
+        _stage = 0;
+        _colors.Clear();
+        _spriteRenderer.sprite = null;
+
+        EffectGiverComponent[] giverComponents = GetComponents<EffectGiverComponent>();
+        for (int i = 0; i < giverComponents.Length; i++)
+        {
+            Destroy(giverComponents[i]);
+        }
+
+        gameObject.SetActive(false);
+    }
     private void Awake()
     {
         _homePlot = GetComponentInParent<Plot>();
@@ -198,7 +196,6 @@ public class Plant : MonoBehaviour
         QueueForRegression = false;
     }
 
-    
 
     private void InitializeEffectGivers()
     {

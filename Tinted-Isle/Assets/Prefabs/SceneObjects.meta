@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Tinted-Isle/Assets/Prefabs/SceneObjects.meta
 guid: 77f48421a68d8a94a8ca8ff4ff2d85bb
+========
+guid: d569ee49623863e4cbcbb70582c6cc1b
+>>>>>>>> 04bb99d6a2340d169b40396425065c5acda75153:Tinted-Isle/Assets/_Scripts/Crop Mechanics/Effect givers.meta
 folderAsset: yes
 DefaultImporter:
   externalObjects: {}
