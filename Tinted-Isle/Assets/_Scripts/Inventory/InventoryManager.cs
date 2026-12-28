@@ -1,11 +1,15 @@
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using System.Threading.Tasks;
 using static UnityEditor.Progress;
 
 public class InventoryManager : MonoBehaviour
 {
     public static InventoryManager Instance;
+
+    [SerializeField] ItemInfo[] _testItems;
+    [SerializeField] PlantSO[] _testSeeds;
+    [SerializeField] PlantSO[] _testFlowers;
 
     public InventoryItem CarriedItem;
     public bool IsInventoryOpen => _inventoryControls.IsInventoryOpen;
@@ -55,13 +59,13 @@ public class InventoryManager : MonoBehaviour
         return false;
     }
 
-    public void DropItemForPickup(ItemInfo itemInfo, Vector3 spawnPosition)
+    public void DropItemForPickup(Item item, Vector3 spawnPosition)
     {
         spawnPosition = Camera.main.WorldToScreenPoint(spawnPosition);
         GameObject droppedObject = Instantiate(_inventoryItemPrefab, spawnPosition, Quaternion.identity, _droppedItemContainer);
 
         InventoryItem droppedItem = droppedObject.GetComponent<InventoryItem>();
-        droppedItem.AddItem(itemInfo);
+        droppedItem.AddItem(item);
         droppedItem.DropAndPickup().DoNotAwait();
     }
 
@@ -83,7 +87,7 @@ public class InventoryManager : MonoBehaviour
             CarriedItem.TakeItem();
             return;
         }
-        CarriedItem.AddItem(item.Info, stacks);
+        CarriedItem.AddItem(item.Item, stacks);
     }
 
     public void SelectedSlotWasUsed()
@@ -154,6 +158,36 @@ public class InventoryManager : MonoBehaviour
         #endregion
 
         _inventoryControls = _expandInventoryButtonTransform.GetComponent<ExpandInventoryControls>();
+
+        GiveTestItems();
+    }
+
+    private void GiveTestItems()
+    {
+        GameManager gameManager = FindAnyObjectByType<GameManager>();
+
+        for (int i = 0; i < _testItems.Length; i++)
+        {
+            SpawnItemAsStack(new(_testItems[i]));
+        }
+
+        for (int i = 0; i < _testSeeds.Length; i++)
+        {
+            SpawnItemAsStack(new SeedItem(gameManager.EmptySeedItem, _testSeeds[i], 1));
+        }
+
+        for (int i = 0; i < _testFlowers.Length; i++)
+        {
+            SpawnItemAsStack(new FlowerItem(gameManager.EmptyFlowerItem, _testFlowers[i], 20));
+        }
+
+        void SpawnItemAsStack(Item item)
+        {
+            for (int x = 0; x < item.MaxStacks; x++)
+            {
+                DropItemForPickup(item, Vector3.zero);
+            }
+        }
     }
 
     private void Update()
@@ -236,5 +270,10 @@ public class InventoryManager : MonoBehaviour
         }
 
         CarriedItem.transform.position = _pointerPos.ReadValue<Vector2>() + _carriedItemOffset;
+    }
+
+    private void OnValidate()
+    {
+
     }
 }

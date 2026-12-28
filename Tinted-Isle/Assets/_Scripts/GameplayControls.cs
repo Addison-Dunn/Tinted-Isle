@@ -8,6 +8,7 @@ public class GameplayControls : MonoBehaviour
     [SerializeField] InventoryManager _inventoryManager;
     [Header("Mouse cursor sprites")]
     [SerializeField] Texture2D _handPoint;
+    [SerializeField] Texture2D _handWithTrowel;
     [SerializeField] Texture2D _shearsOpen;
     [SerializeField] Texture2D _shovel;
     [Header("Other")]
@@ -17,7 +18,6 @@ public class GameplayControls : MonoBehaviour
     private InputAction _primarySelect;
     private InputAction _secondarySelect;
     private Texture2D _currentCursor;
-    private Vector2 _cursorOffset = new(11f, 10f);
 
     private int _plotLayerMask;
 
@@ -29,7 +29,7 @@ public class GameplayControls : MonoBehaviour
 
         _plotLayerMask = LayerMask.GetMask("Plot");
 
-        Cursor.SetCursor(_handPoint, _cursorOffset, CursorMode.Auto);
+        Cursor.SetCursor(_handPoint, new(11f, 10f), CursorMode.Auto);
     }
 
     private void Update()
@@ -39,7 +39,7 @@ public class GameplayControls : MonoBehaviour
 
         if (!_inventoryManager.IsInventoryOpen)
         {
-            ItemInfo itemInUse = _inventoryManager.SelectedSlot.ItemInfo;
+            Item itemInUse = _inventoryManager.SelectedSlot.ItemInfo;
             ChangeCursorDependingOnItemInUse(itemInUse);
             HandleGardeningControls(itemInUse, worldPos);
         }
@@ -49,7 +49,7 @@ public class GameplayControls : MonoBehaviour
         }
     }
 
-    private void ChangeCursorDependingOnItemInUse(ItemInfo itemInUse)
+    private void ChangeCursorDependingOnItemInUse(Item itemInUse)
     {
         if (itemInUse == null)
         {
@@ -60,11 +60,11 @@ public class GameplayControls : MonoBehaviour
         bool spriteForItemExists = false;
         spriteForItemExists = ChangeCursorDependingOnItemInUse(itemInUse, "Shears", _shearsOpen, new Vector2(15f, 12f)) || spriteForItemExists;
         spriteForItemExists = ChangeCursorDependingOnItemInUse(itemInUse, "Shovel", _shovel, new Vector2(9f, 24f)) || spriteForItemExists;
+        spriteForItemExists = ChangeCursorDependingOnItemInUse(itemInUse, ItemType.Seed, _handWithTrowel, new Vector2(11f, 9f)) || spriteForItemExists;
         if (!spriteForItemExists)
         {
             ChangeCursorToDefault();
         }
-        // y = 24  x = 9
     }
 
     private void ChangeCursorToDefault()
@@ -72,11 +72,11 @@ public class GameplayControls : MonoBehaviour
         if (_currentCursor != _handPoint)
         {
             _currentCursor = _handPoint;
-            Cursor.SetCursor(_handPoint, _cursorOffset, CursorMode.Auto);
+            Cursor.SetCursor(_handPoint, new(11f, 10f), CursorMode.Auto);
         }
     }
 
-    private bool ChangeCursorDependingOnItemInUse(ItemInfo itemInUse, string toolOrItemID, Texture2D cursor, Vector2 offset)
+    private bool ChangeCursorDependingOnItemInUse(Item itemInUse, string toolOrItemID, Texture2D cursor, Vector2 offset)
     {
         if (itemInUse.ID == toolOrItemID)
         {
@@ -91,7 +91,22 @@ public class GameplayControls : MonoBehaviour
         return false;
     }
 
-    private void HandleGardeningControls(ItemInfo itemInUse, Vector2 worldPos)
+    private bool ChangeCursorDependingOnItemInUse(Item itemInUse, ItemType type, Texture2D cursor, Vector2 offset)
+    {
+        if (itemInUse.Type == type)
+        {
+            if (_currentCursor == cursor)
+            {
+                return true;
+            }
+            _currentCursor = cursor;
+            Cursor.SetCursor(cursor, offset, CursorMode.Auto);
+            return true;
+        }
+        return false;
+    }
+
+    private void HandleGardeningControls(Item itemInUse, Vector2 worldPos)
     {
         if (_primarySelect.WasPressedThisFrame())
         {
@@ -104,7 +119,7 @@ public class GameplayControls : MonoBehaviour
             switch (itemInUse.Type)
             {
                 case ItemType.Seed:
-                    HandleUsingSeedItem(itemInUse, plot);
+                    HandleUsingSeedItem(itemInUse as SeedItem, plot);
                     break;
                 case ItemType.Tool:
                     HandleUsingTool(itemInUse, plot);
@@ -117,7 +132,7 @@ public class GameplayControls : MonoBehaviour
         }
     }
 
-    private void HandleUsingTool(ItemInfo item, Plot plot)
+    private void HandleUsingTool(Item item, Plot plot)
     {
         if (item.ID == "Shears")
         {
@@ -134,20 +149,20 @@ public class GameplayControls : MonoBehaviour
                 if (_carryShovelTransform.childCount == 0) // if the shovel isn't holding a flower
                 {
                     plot.HasPlant = false;
-                    plot.Plant.PickUp(plot, _carryShovelTransform);
+                    plot.Plant.MoveComponent.PickUp(_carryShovelTransform);
                 }
             }
             else if (_carryShovelTransform.childCount > 0)// if shovel is holding a flower
             {
                 plot.HasPlant = true;
-                Plant heldFlower = _carryShovelTransform.GetComponentInChildren<Plant>();
+                PlantMoving heldFlower = _carryShovelTransform.GetComponentInChildren<PlantMoving>();
                 plot.Plant.gameObject.SetActive(true);
-                heldFlower.SendToGardenPlot(plot.gameObject, false, plot, heldFlower.PlantSO);
+                heldFlower.MovePlantToPlot(plot);
             }
         }
     }
 
-    private void HandleUsingSeedItem(ItemInfo item, Plot plot)
+    private void HandleUsingSeedItem(SeedItem item, Plot plot)
     {
         if (!plot.HasPlant)
         {

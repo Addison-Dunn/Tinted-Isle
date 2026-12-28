@@ -1,11 +1,13 @@
 using System.Collections.Generic;
 using UnityEngine;
-
+[RequireComponent(typeof(PlotSpriteRef))]
 public class PlotGrid : MonoBehaviour
 {
     public static PlotGrid Instance;
 
     private Plot[] allPlots;
+
+    public PlotSpriteRef spriteRef;
 
     private void Awake()
     {
@@ -18,7 +20,23 @@ public class PlotGrid : MonoBehaviour
             Destroy(this);
         }
 
+        spriteRef = GetComponent<PlotSpriteRef>();
+
         InitializeArray();
+    }
+
+    public Plot GetPlotAt(Vector3 position)
+    {
+        Vector2Int coordinates = new((int)position.x, (int)position.y);
+        for (int i = 0; i < allPlots.Length; i++)
+        {
+            Plot plotToEvaluate = allPlots[i];
+            if (plotToEvaluate.Coords == coordinates)
+            {
+                return plotToEvaluate;
+            }
+        }
+        return null;
     }
 
     public Plot GetPlotAt(Vector2Int coordinates)
@@ -29,7 +47,6 @@ public class PlotGrid : MonoBehaviour
             if (plotToEvaluate.Coords == coordinates)
             {
                 return plotToEvaluate;
-
             }
         }
         return null;
@@ -98,10 +115,26 @@ public class PlotGrid : MonoBehaviour
 
         if (steps == 1) // save on making a bunch of useless lists
         {
-            plotResults.Add(GetPlotInDirection(origin, Vector2Int.up + Vector2Int.left));
-            plotResults.Add(GetPlotInDirection(origin, Vector2Int.up + Vector2Int.right));
-            plotResults.Add(GetPlotInDirection(origin, Vector2Int.down + Vector2Int.left));
-            plotResults.Add(GetPlotInDirection(origin, Vector2Int.down + Vector2Int.right));
+            Plot plot = GetPlotInDirection(origin, Vector2Int.up + Vector2Int.left);
+            if (plot != null)
+            {
+                plotResults.Add(plot);
+            }
+            plot = GetPlotInDirection(origin, Vector2Int.up + Vector2Int.right);
+            if (plot != null)
+            {
+                plotResults.Add(plot);
+            }
+            plot = GetPlotInDirection(origin, Vector2Int.down + Vector2Int.left);
+            if (plot != null)
+            {
+                plotResults.Add(plot);
+            }
+            plot = GetPlotInDirection(origin, Vector2Int.down + Vector2Int.right);
+            if (plot != null)
+            {
+                plotResults.Add(plot);
+            }
             return plotResults;
         }
 

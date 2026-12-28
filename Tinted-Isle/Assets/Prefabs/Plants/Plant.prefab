@@ -89,7 +89,7 @@ SpriteRenderer:
   m_Size: {x: 0.375, y: 0.4375}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
 --- !u!1 &6359418948859914392
 GameObject:
@@ -134,6 +134,8 @@ GameObject:
   - component: {fileID: 6313377977509561746}
   - component: {fileID: 3787508149915308409}
   - component: {fileID: -8265333837942288470}
+  - component: {fileID: 790448888430888602}
+  - component: {fileID: 1697366776161485013}
   m_Layer: 0
   m_Name: Plant
   m_TagString: Untagged
@@ -169,22 +171,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 57d88227aa4696b4695f69c070437c60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Plant
+  MoveComponent: {fileID: 790448888430888602}
+  StatsComponent: {fileID: 1697366776161485013}
   PlantSO: {fileID: 0}
-  spriteRenderer: {fileID: 9045024984614726017}
-  maxSeeds: 0
-  maxFlowers: 0
+  _spriteRenderer: {fileID: 9045024984614726017}
   _animations: {fileID: -8265333837942288470}
-  Colors: 
-  MaxGrowth: 2
-  Growth: 0.5
-  Value: 0
-  Stage: 1
-  Tier: 1
-  ChainConnections: 0
-  CapMaxMoves: 0
-  MaxMoves: 3
-  homePlot: {fileID: 0}
-  effectGivers: []
+  QueueForRegression: 0
+  _growth: 0
+  _giverComponents: []
 --- !u!114 &-8265333837942288470
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -198,7 +192,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlantAnimations
   growEffectTime: 0.2
-  growShakeMag: 1
+  growShakeMag: 0.2
   growShakeDur: 0.2
   growEffectEasing:
     serializedVersion: 2
@@ -299,3 +293,29 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &790448888430888602
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8236113677992962072}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc09c72f5ee42324eb76ff36b8574340, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlantMoving
+--- !u!114 &1697366776161485013
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8236113677992962072}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e104c359e2a3f5d4e9c33fc4f8d821ae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlantStatsHandler
+  _growthAdd: 0
+  _valueAdd: 0

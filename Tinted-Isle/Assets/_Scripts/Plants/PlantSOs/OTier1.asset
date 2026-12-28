@@ -12,47 +12,45 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 896cc38ce3062ab4ba6729a3054589e8, type: 3}
   m_Name: OTier1
   m_EditorClassIdentifier: Assembly-CSharp::PlantSO
+  Seed: {fileID: -6977799265050867761, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
   Stage1: {fileID: -5840972274582744104, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
   Stage2: {fileID: 3442116038242085032, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
   Stage3: {fileID: 8635903978712429406, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
   Stage4: {fileID: 6612842843856697754, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
-  SeedItemInfo: {fileID: 11400000, guid: 4215a74cd8774414b84ba4e95b5b66a3, type: 2}
-  FlowerItemInfo: {fileID: 11400000, guid: 7711ed73feaa609468fa5fc8ab650874, type: 2}
+  Flower: {fileID: 1021054703, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
   MaxSeeds: 0
   MaxFlowers: 0
   Colors: 01000000
   MaxGrowth: 2
   Growth: 0.5
   Value: 1
+  SeedValue: 2
   Tier: 1
-  CapMaxMoves: 0
-  MaxMoves: 3
   EffectList:
-  - Name: Orange +dry
-    CanStack: 0
+  - CanStack: 0
     BaseRange: 1
     Shape:
-      shapes:
+      _shapes:
+      - Type: 0
+        Offset: {x: 0, y: 0}
+        Direction: {x: 0, y: 0}
+        Steps: 1
+        Radius: 0
       - Type: 3
         Offset: {x: 0, y: 0}
         Direction: {x: 0, y: 0}
         Steps: 1
         Radius: 0
-      - Type: 0
-        Offset: {x: 0, y: 0}
-        Direction: {x: 0, y: 0}
-        Steps: 0
-        Radius: 0
-      shapeMasks: []
-      filterForCrops: 0
-      filterForColor: 0
-      sameColorAsSource: 0
+      _shapeMasks: []
+      _filterForCrops: 0
+      _filterForColor: 0
+      _sameColorAsSource: 0
       _everyColorOtherThanSource: 0
       _colorsToFilterFor: 
-      filterForTier: 0
-      tierToFilterFor: 0
-      randomInShape: 0
-      howManyRandom: 0
+      _filterForTier: 0
+      _tierToFilterFor: 0
+      _randomInShape: 0
+      _howManyRandom: 0
     Condition:
       Type: 0
       validColors: 
@@ -61,6 +59,7 @@ MonoBehaviour:
       validGrowth: 0
       validGrowthOrHigher: 0
     Action:
+      ID: 
       Type: 1
       GrowthChange: 0
       MoistureChange: -1
@@ -69,29 +68,30 @@ MonoBehaviour:
       MoveLimit: 0
       GeodeLifespan: 0
       OvergrowthLifespan: 0
-    Activation: 1
+    Activation: 0
+    Category: 1
     CanApplyToPreviouslyAffected: 0
     RemoveOutOfRange: 0
-  - Name: Orange +growth
-    CanStack: 0
+    RemoveWhenConditionLost: 0
+  - CanStack: 0
     BaseRange: 1
     Shape:
-      shapes:
+      _shapes:
       - Type: 0
         Offset: {x: 0, y: 0}
         Direction: {x: 0, y: 0}
         Steps: 0
         Radius: 0
-      shapeMasks: []
-      filterForCrops: 0
-      filterForColor: 0
-      sameColorAsSource: 0
+      _shapeMasks: []
+      _filterForCrops: 0
+      _filterForColor: 0
+      _sameColorAsSource: 0
       _everyColorOtherThanSource: 0
       _colorsToFilterFor: 
-      filterForTier: 0
-      tierToFilterFor: 0
-      randomInShape: 0
-      howManyRandom: 0
+      _filterForTier: 0
+      _tierToFilterFor: 0
+      _randomInShape: 0
+      _howManyRandom: 0
     Condition:
       Type: 2
       validColors: 
@@ -100,6 +100,7 @@ MonoBehaviour:
       validGrowth: 0
       validGrowthOrHigher: 0
     Action:
+      ID: Dryness_buff
       Type: 0
       GrowthChange: 0.5
       MoistureChange: 0
@@ -109,5 +110,7 @@ MonoBehaviour:
       GeodeLifespan: 0
       OvergrowthLifespan: 0
     Activation: 0
+    Category: 0
     CanApplyToPreviouslyAffected: 0
     RemoveOutOfRange: 1
+    RemoveWhenConditionLost: 0
