@@ -10,7 +10,7 @@ public class Fragility : Effect
         if (_component.StackCount > _action.MoveLimit)
         {
             _plot.Plant.DestroyPlant();
-            Destroy();
+            DestroySelf();
         }
     }
 
@@ -40,6 +40,11 @@ public class Fragility : Effect
     }
 
     public override void OnStackRemoved()
+    {
+
+    }
+
+    public override void OnBeforeMovement()
     {
 
     }

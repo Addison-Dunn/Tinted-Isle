@@ -7,7 +7,7 @@ public class ValueChange : Effect
     public override void OnHarvest()
     {
         _plot.Plant.StatsComponent.ChangeFlatValue(_action.ValueChange * _component.StackCount);
-        Destroy();
+        DestroySelf();
     }
 
     public override void OnEffectApplied()
@@ -36,6 +36,11 @@ public class ValueChange : Effect
     }
 
     public override void OnStackRemoved()
+    {
+
+    }
+
+    public override void OnBeforeMovement()
     {
 
     }

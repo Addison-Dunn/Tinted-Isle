@@ -29,6 +29,11 @@ public abstract class EffectGiver
 
     public abstract void OnMovement();
 
+    public void RemovePlotFromAffectedList(Plot plot)
+    {
+        _affected.Remove(plot);
+    }
+
     public void OnDestroy()
     {
         for (int i = 0; i < _affected.Count; i++)

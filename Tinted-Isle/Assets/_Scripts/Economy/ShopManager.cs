@@ -82,10 +82,9 @@ public class ShopManager : MonoBehaviour
     {
         if(Player.Instance.Money < price)
         {
-            Debug.Log("Player did not have enough money to buy this");
             return;
         }
         Player.Instance.Money -= price;
-        InventoryManager.Instance.DropItemForPickup(item, slotPosition);
+        InventoryManager.Instance.DropItemForPickup(item, Camera.main.ScreenToWorldPoint(slotPosition));
     }
 }

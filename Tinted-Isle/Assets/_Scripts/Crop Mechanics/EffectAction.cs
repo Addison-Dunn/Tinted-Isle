@@ -13,6 +13,6 @@ public struct EffectAction
     public int ValueChange;
     public int StageChange;
     public int MoveLimit;
-    public int GeodeLifespan;
+    public int RevealAtStage;
     public int OvergrowthLifespan;
 }

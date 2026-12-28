@@ -25,6 +25,14 @@ public class GameManager : MonoBehaviour
     public ItemInfo EmptySeedItem;
     public ItemInfo EmptyFlowerItem;
 
+    [Header("Geode")]
+    [SerializeField] GameObject _geode;
+
+    public GameObject SpawnGeodeOnPlot(Plot plot)
+    {
+        return Instantiate(_geode, plot.transform.position, Quaternion.identity, plot.Plant.transform.parent);
+    }
+
     private void Start()
     {
         if (startDayOnAwake)

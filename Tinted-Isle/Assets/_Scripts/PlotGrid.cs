@@ -5,7 +5,7 @@ public class PlotGrid : MonoBehaviour
 {
     public static PlotGrid Instance;
 
-    private Plot[] allPlots;
+    private Plot[] _allPlots;
 
     public PlotSpriteRef spriteRef;
 
@@ -28,9 +28,9 @@ public class PlotGrid : MonoBehaviour
     public Plot GetPlotAt(Vector3 position)
     {
         Vector2Int coordinates = new((int)position.x, (int)position.y);
-        for (int i = 0; i < allPlots.Length; i++)
+        for (int i = 0; i < _allPlots.Length; i++)
         {
-            Plot plotToEvaluate = allPlots[i];
+            Plot plotToEvaluate = _allPlots[i];
             if (plotToEvaluate.Coords == coordinates)
             {
                 return plotToEvaluate;
@@ -41,9 +41,9 @@ public class PlotGrid : MonoBehaviour
 
     public Plot GetPlotAt(Vector2Int coordinates)
     {
-        for (int i = 0; i < allPlots.Length; i++)
+        for (int i = 0; i < _allPlots.Length; i++)
         {
-            Plot plotToEvaluate = allPlots[i];
+            Plot plotToEvaluate = _allPlots[i];
             if (plotToEvaluate.Coords == coordinates)
             {
                 return plotToEvaluate;
@@ -160,9 +160,9 @@ public class PlotGrid : MonoBehaviour
     {
         List<Plot> plotResults = new();
 
-        for (int i = 0; i < allPlots.Length; i++)
+        for (int i = 0; i < _allPlots.Length; i++)
         {
-            Plot plotToEvaluate = allPlots[i];
+            Plot plotToEvaluate = _allPlots[i];
             float distance = (plotToEvaluate.Coords - origin).magnitude;
             if (distance <= radius && plotToEvaluate.Coords != origin)
             {
@@ -172,10 +172,19 @@ public class PlotGrid : MonoBehaviour
         return plotResults;
     }
 
+    [ContextMenu("Update all plot sprites")]
+    private void UpdateAllPlotSprites()
+    {
+        for (int i = 0; i < _allPlots.Length; i++)
+        {
+            _allPlots[i].ChangeMoisture(0);
+        }
+    }
+
     [ContextMenu("Initialize Array")]
     private void InitializeArray()
     {
-        allPlots = GetComponentsInChildren<Plot>();
+        _allPlots = GetComponentsInChildren<Plot>();
     }
 
     [ContextMenu("Sort Plots")]
@@ -188,7 +197,7 @@ public class PlotGrid : MonoBehaviour
             for (int x = 0; x < gridExtents; x++)
             {
                 int index = y * gridExtents + x;
-                Plot plot = allPlots[index];
+                Plot plot = _allPlots[index];
 
                 plot.transform.position = new(x + offset, y + offset);
                 plot.name = "Plot_" + (index + 1);

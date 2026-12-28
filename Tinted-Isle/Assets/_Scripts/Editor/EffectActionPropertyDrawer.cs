@@ -29,7 +29,7 @@ public class EffectActionPropertyDrawer : PropertyDrawer
                 EditorGUILayout.PropertyField(property.FindPropertyRelative("MoveLimit"));
                 break;
             case 6:
-                EditorGUILayout.PropertyField(property.FindPropertyRelative("GeodeLifespan"));
+                EditorGUILayout.PropertyField(property.FindPropertyRelative("RevealAtStage"));
                 break;
             case 7:
                 EditorGUILayout.PropertyField(property.FindPropertyRelative("OvergrowthLifespan"));

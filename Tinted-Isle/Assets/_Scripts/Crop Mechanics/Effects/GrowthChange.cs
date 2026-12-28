@@ -48,4 +48,9 @@ public class GrowthChange : Effect
     {
 
     }
+
+    public override void OnBeforeMovement()
+    {
+
+    }
 }
