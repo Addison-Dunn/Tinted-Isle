@@ -69,6 +69,7 @@ MonoBehaviour:
     RemoveOutOfRange: 1
     FollowPlantWhenMoved: 0
     RemoveWhenConditionLost: 0
+    EffectIcon: {fileID: 5516713961361829657, guid: b55ef7b0911a6b04894a56b2a87bd0bc, type: 3}
   - CanStack: 0
     BaseRange: 0
     Shape:
@@ -111,4 +112,4 @@ MonoBehaviour:
     RemoveOutOfRange: 0
     FollowPlantWhenMoved: 0
     RemoveWhenConditionLost: 0
-  GeodeSprite: {fileID: 0}
+    EffectIcon: {fileID: 0}

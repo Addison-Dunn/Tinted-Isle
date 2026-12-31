@@ -61,7 +61,7 @@ MonoBehaviour:
       ValueChange: 0
       StageChange: -1
       MoveLimit: 0
-      GeodeLifespan: 0
+      RevealAtStage: 0
       OvergrowthLifespan: 0
     Activation: 3
     Category: 1
@@ -103,7 +103,7 @@ MonoBehaviour:
       ValueChange: 0
       StageChange: 0
       MoveLimit: 3
-      GeodeLifespan: 0
+      RevealAtStage: 0
       OvergrowthLifespan: 0
     Activation: 0
     Category: 2

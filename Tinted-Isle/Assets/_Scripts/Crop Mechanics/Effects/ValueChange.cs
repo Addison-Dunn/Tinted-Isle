@@ -12,7 +12,7 @@ public class ValueChange : Effect
 
     public override void OnEffectApplied()
     {
-
+        Icon = EffectIconSingleton.Instance.Icons.ValueAdd;
     }
 
     public override void OnGrowth()

@@ -19,6 +19,8 @@ public abstract class Effect
 {
     public virtual EffectType Type => EffectType.Growth;
 
+    public Sprite Icon;
+
     private protected EffectAction _action;
     private protected Plot _plot;
     private protected Plot _originPlot;

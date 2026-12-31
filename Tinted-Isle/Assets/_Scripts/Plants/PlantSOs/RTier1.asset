@@ -61,7 +61,7 @@ MonoBehaviour:
       ValueChange: 0
       StageChange: 0
       MoveLimit: 0
-      GeodeLifespan: 0
+      RevealAtStage: 0
       OvergrowthLifespan: 0
     Activation: 0
     Category: 0
@@ -69,6 +69,7 @@ MonoBehaviour:
     RemoveOutOfRange: 1
     FollowPlantWhenMoved: 0
     RemoveWhenConditionLost: 1
+    EffectIcon: {fileID: 5516713961361829657, guid: b55ef7b0911a6b04894a56b2a87bd0bc, type: 3}
   - CanStack: 1
     BaseRange: 1
     Shape:
@@ -103,7 +104,7 @@ MonoBehaviour:
       ValueChange: 0
       StageChange: 0
       MoveLimit: 0
-      GeodeLifespan: 0
+      RevealAtStage: 0
       OvergrowthLifespan: 0
     Activation: 0
     Category: 0
@@ -111,3 +112,4 @@ MonoBehaviour:
     RemoveOutOfRange: 1
     FollowPlantWhenMoved: 0
     RemoveWhenConditionLost: 1
+    EffectIcon: {fileID: -6944080059847727859, guid: b55ef7b0911a6b04894a56b2a87bd0bc, type: 3}
