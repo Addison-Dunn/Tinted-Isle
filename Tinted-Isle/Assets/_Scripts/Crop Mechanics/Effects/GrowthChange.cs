@@ -9,6 +9,13 @@ public class GrowthChange : Effect
     public override void OnEffectApplied()
     {
         ChangeGrowth(_action.GrowthChange);
+
+        Icon = _action.GrowthChange switch
+        {
+            < 0 => EffectIconSingleton.Instance.Icons.NegativeGrowth,
+            >= 0 => EffectIconSingleton.Instance.Icons.PositiveGrowth,
+            _ => throw new NotImplementedException()
+        };
     }
 
     public override void OnStackAdded()
@@ -45,6 +52,11 @@ public class GrowthChange : Effect
     }
 
     public override void OnHarvest()
+    {
+
+    }
+
+    public override void OnBeforeMovement()
     {
 
     }

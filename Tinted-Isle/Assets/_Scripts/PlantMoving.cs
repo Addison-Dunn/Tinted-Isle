@@ -4,22 +4,25 @@ public class PlantMoving : MonoBehaviour
 {
     private Plot _homePlot;
     private Plant _originalPlant;
+    private Transform _entirePlant;
 
     private void Start()
     {
         _homePlot = GetComponentInParent<Plot>();
         _originalPlant = _homePlot.Plant;
+        _entirePlant = _originalPlant.transform.parent;
     }
 
     public void MovePlantToPlot(Plot plotToMoveTo)
     {
         if (_homePlot == plotToMoveTo)
         {
-            transform.parent = _homePlot.transform;
-            transform.localPosition = Vector3.zero;
+            _entirePlant.parent = _homePlot.transform;
+            _entirePlant.localPosition = Vector3.zero;
             return;
         }
 
+        _originalPlant.OnBeforeMovement?.Invoke();
         plotToMoveTo.Plant.CopyPlant(_originalPlant);
         CopyStatusesToPlot(plotToMoveTo, _homePlot.Statuses.GetEffectComponents());
         plotToMoveTo.Plant.OnMovement?.Invoke();
@@ -29,8 +32,8 @@ public class PlantMoving : MonoBehaviour
 
     public void PickUp(Transform parentTarget)
     {
-        transform.parent = parentTarget;
-        transform.localPosition = Vector3.zero;
+        _entirePlant.parent = parentTarget;
+        _entirePlant.localPosition = Vector3.zero;
     }
 
     private void CopyStatusesToPlot(Plot plotToCopyTo, EffectComponent[] statusesToCopy)

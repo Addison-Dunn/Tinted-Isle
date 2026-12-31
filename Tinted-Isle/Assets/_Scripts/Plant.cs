@@ -23,6 +23,7 @@ public class Plant : MonoBehaviour
     public PlantSO PlantSO;
 
     public int Tier => _tier;
+    public int Stage => _stage;
     public int ChainConnections => _chainConnections;
     public List<PlantColor> Colors => _colors;
     public float BaseGrowth => _growth;
@@ -39,6 +40,7 @@ public class Plant : MonoBehaviour
     public Action OnGrowth;
     public Action OnRegression;
     public Action OnMovement;
+    public Action OnBeforeMovement;
     public Action OnPlacement;
     public Action OnHarvest;
 
@@ -108,8 +110,8 @@ public class Plant : MonoBehaviour
 
             GameManager gameManager = FindAnyObjectByType<GameManager>();
 
-            SeedItem seed = new(gameManager.EmptySeedItem, PlantSO, 1);
-            FlowerItem flower = new(gameManager.EmptyFlowerItem, PlantSO, StatsComponent.ValueAdd);
+            SeedItem seed = new(gameManager.EmptySeedItem, PlantSO, BaseValue);
+            FlowerItem flower = new(gameManager.EmptyFlowerItem, PlantSO, BaseValue + StatsComponent.ValueAdd);
 
             DropItem(seed, seedsAmount);
             DropItem(flower, flowersAmount);
@@ -152,8 +154,8 @@ public class Plant : MonoBehaviour
 
     public void NullPlant()
     {
-        transform.parent = _homePlot.transform;
-        transform.localPosition = Vector3.zero;
+        transform.parent.parent = _homePlot.transform;
+        transform.parent.localPosition = Vector3.zero;
         PlantSO = null;
         _homePlot.HasPlant = false;
         _stage = 0;
@@ -168,6 +170,21 @@ public class Plant : MonoBehaviour
 
         gameObject.SetActive(false);
     }
+
+    public void SetEffectGiversActive(bool setActive)
+    {
+        for (int i = 0; i < _giverComponents.Count; i++)
+        {
+            Debug.Log("Setting effect givers active to " + setActive);
+            _giverComponents[i].SetActive(setActive);
+        }
+    }
+
+    public void SetSpriteVisible(bool setVisible)
+    {
+        _spriteRenderer.enabled = setVisible;
+    }
+
     private void Awake()
     {
         _homePlot = GetComponentInParent<Plot>();
@@ -200,6 +217,11 @@ public class Plant : MonoBehaviour
     private void InitializeEffectGivers()
     {
         _giverComponents = new List<EffectGiverComponent>(GetComponents<EffectGiverComponent>());
+        for (int i = 0; i < _giverComponents.Count; i++)
+        {
+            Destroy(_giverComponents[i]);
+        }
+        _giverComponents.Clear();
 
         for (int i = 0; i < PlantSO.EffectList.Count; i++)
         {

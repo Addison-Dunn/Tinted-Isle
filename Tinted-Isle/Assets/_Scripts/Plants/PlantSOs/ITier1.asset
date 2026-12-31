@@ -20,10 +20,52 @@ MonoBehaviour:
   Flower: {fileID: 823370127, guid: 982f33a6619917049bdf595e43472fd9, type: 3}
   MaxSeeds: 0
   MaxFlowers: 0
-  Colors: 
+  Colors: 05000000
   MaxGrowth: 2
   Growth: 0.5
-  Value: 0
-  SeedValue: 0
-  Tier: 0
-  EffectList: []
+  Value: 2
+  SeedValue: 2
+  Tier: 1
+  EffectList:
+  - CanStack: 0
+    BaseRange: 0
+    Shape:
+      _shapes:
+      - Type: 0
+        Offset: {x: 0, y: 0}
+        Direction: {x: 0, y: 0}
+        Steps: 0
+        Radius: 0
+      _shapeMasks: []
+      _filterForCrops: 0
+      _filterForColor: 0
+      _sameColorAsSource: 0
+      _everyColorOtherThanSource: 0
+      _colorsToFilterFor: 
+      _filterForTier: 0
+      _tierToFilterFor: 0
+      _randomInShape: 0
+      _howManyRandom: 0
+    Condition:
+      Type: 0
+      validColors: 
+      validMoisture: 0
+      chance: 0
+      validGrowth: 0
+      validGrowthOrHigher: 0
+    Action:
+      ID: Geode
+      Type: 6
+      GrowthChange: 0
+      MoistureChange: 0
+      ValueChange: 0
+      StageChange: 0
+      MoveLimit: 0
+      RevealAtStage: 4
+      OvergrowthLifespan: 0
+    Activation: 0
+    Category: 2
+    CanApplyToPreviouslyAffected: 0
+    RemoveOutOfRange: 0
+    FollowPlantWhenMoved: 1
+    RemoveWhenConditionLost: 0

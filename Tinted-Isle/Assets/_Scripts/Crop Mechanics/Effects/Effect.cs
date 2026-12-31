@@ -19,17 +19,24 @@ public abstract class Effect
 {
     public virtual EffectType Type => EffectType.Growth;
 
+    public Sprite Icon;
+
     private protected EffectAction _action;
     private protected Plot _plot;
     private protected Plot _originPlot;
+    private protected EffectGiver _originGver;
     private protected EffectComponent _component;
+    private protected GameManager _gameManager;
 
-    public void Initialize(Plot plot, Plot originPlot, EffectAction action, EffectComponent component)
+    public void Initialize(Plot plot, Plot originPlot, EffectGiver originGiver, EffectAction action, EffectComponent component)
     {
         _plot = plot;
         _originPlot = originPlot;
+        _originGver = originGiver;
         _action = action;
         _component = component;
+
+        _gameManager = _component.GetGameManager();
     }
 
     public bool IsEqual(string ID)
@@ -41,6 +48,8 @@ public abstract class Effect
     {
         return effect._action.ID == _action.ID && _action.ID != "";
     }
+
+    public abstract void OnBeforeMovement();
 
     public abstract void OnMovement();
 
@@ -56,7 +65,9 @@ public abstract class Effect
 
     public abstract void OnHarvest();
 
-    private protected void Destroy() => _component.RemoveEffect();
+    private protected void DestroySelf() => _component.RemoveEffect();
+
+    private protected void DestroyGameObject(GameObject gameObjectToDestroy) => _component.DestroyGameObject(gameObjectToDestroy);
 
     private protected bool TryGetPlant(out Plant plant)
     {

@@ -21,6 +21,7 @@ public class Plot : MonoBehaviour
     [SerializeField] Sprite _normal;
     [SerializeField] Sprite _wet;
     [SerializeField] Sprite _marsh;
+    [SerializeField] Moisture _moisture;
 
     public Moisture Moisture => _moisture;
     public Vector2Int Coords => new((int)transform.position.x, (int)transform.position.y);
@@ -29,8 +30,6 @@ public class Plot : MonoBehaviour
     public bool Purchased;
     public Plant Plant;
     public bool HasPlant;
-
-    private Moisture _moisture;
     
     public void ChangeMoisture(int delta)
     {
@@ -54,7 +53,6 @@ public class Plot : MonoBehaviour
 
     private void Awake()
     {
-        _moisture = Moisture.Normal;
         UpdateSprite();
     }
 

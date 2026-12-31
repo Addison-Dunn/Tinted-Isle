@@ -4,10 +4,15 @@ public class Regression : Effect
 {
     public override EffectType Type => EffectType.Stage;
 
+    public override void OnBeforeMovement()
+    {
+
+    }
+
     public override void OnEffectApplied()
     {
         _plot.Plant.QueueForRegression = true;
-        Destroy();
+        DestroySelf();
     }
 
     public override void OnGrowth()

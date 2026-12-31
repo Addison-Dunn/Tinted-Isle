@@ -5,6 +5,7 @@ public class EffectComponent : MonoBehaviour
     public Effect Effect;
     public int StackCount => _stackCount;
     public bool FollowPlant => _effectDef.FollowPlantWhenMoved;
+    public string Name => _effectDef.Action.ID;
 
     private Plot _plot;
     private EffectGiver _originGiver;
@@ -21,7 +22,7 @@ public class EffectComponent : MonoBehaviour
 
         _stackCount = 1;
         SubscribeToCallbacks();
-        Effect.Initialize(_plot, _originGiver.Plot, _effectDef.Action, this);
+        Effect.Initialize(_plot, _originGiver.Plot, _originGiver, _effectDef.Action, this);
 
         Effect.OnEffectApplied();
 
@@ -37,7 +38,7 @@ public class EffectComponent : MonoBehaviour
         _stackCount = copy._stackCount;
 
         SubscribeToCallbacks();
-        Effect.Initialize(_plot, _originGiver.Plot, _effectDef.Action, this);
+        Effect.Initialize(_plot, _originGiver.Plot, _originGiver, _effectDef.Action, this);
     }
 
     public void AddStack(int addStackCount = 1)
@@ -70,6 +71,13 @@ public class EffectComponent : MonoBehaviour
         Destroy(this);
     }
 
+    public void DestroyGameObject(GameObject gameObjectToDestroy)
+    {
+        Destroy(gameObjectToDestroy);
+    }
+
+    public GameManager GetGameManager() => FindAnyObjectByType<GameManager>();
+
     private void Awake()
     {
         _plot = GetComponentInParent<Plot>();
@@ -78,11 +86,15 @@ public class EffectComponent : MonoBehaviour
     private void SubscribeToCallbacks()
     {
         _plot.Plant.OnMovement += Effect.OnMovement;
+        _plot.Plant.OnBeforeMovement += Effect.OnBeforeMovement;
         _plot.Plant.OnTryToGrow += Effect.OnGrowth;
+        _plot.Plant.OnHarvest += Effect.OnHarvest;
     }
     private void UnsubscribeFromCallbacks()
     {
         _plot.Plant.OnMovement -= Effect.OnMovement;
+        _plot.Plant.OnBeforeMovement -= Effect.OnBeforeMovement;
         _plot.Plant.OnTryToGrow -= Effect.OnGrowth;
+        _plot.Plant.OnHarvest -= Effect.OnHarvest;
     }
 }

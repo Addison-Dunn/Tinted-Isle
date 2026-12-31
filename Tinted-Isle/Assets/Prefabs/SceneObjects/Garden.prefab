@@ -26,7 +26,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5674906411162134587}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -229,6 +229,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plot_18
       objectReference: {fileID: 0}
+    - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: _moisture
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1563324113, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -291,6 +299,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plot_33
       objectReference: {fileID: 0}
+    - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: _moisture
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1563324113, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -353,6 +369,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plot_37
       objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1831820196, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -415,6 +435,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plot_13
       objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1831820196, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -478,9 +502,17 @@ PrefabInstance:
       value: Plot_6
       objectReference: {fileID: 0}
     - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: _moisture
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
       propertyPath: plotPosition
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 980311423, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -547,6 +579,10 @@ PrefabInstance:
       propertyPath: plotPosition
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1831820196, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -609,6 +645,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plot_40
       objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1831820196, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -672,9 +712,17 @@ PrefabInstance:
       value: Plot_43
       objectReference: {fileID: 0}
     - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: _moisture
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
       propertyPath: plotPosition
       value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 980311423, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -738,9 +786,17 @@ PrefabInstance:
       value: Plot_21
       objectReference: {fileID: 0}
     - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: _moisture
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
       propertyPath: plotPosition
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1563324113, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -803,6 +859,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plot_19
       objectReference: {fileID: 0}
+    - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: _moisture
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1563324113, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -866,9 +930,17 @@ PrefabInstance:
       value: Plot_48
       objectReference: {fileID: 0}
     - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: _moisture
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
       propertyPath: plotPosition
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 980311423, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -935,6 +1007,10 @@ PrefabInstance:
       propertyPath: plotPosition
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1831820196, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -998,9 +1074,17 @@ PrefabInstance:
       value: Plot_5
       objectReference: {fileID: 0}
     - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: _moisture
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
       propertyPath: plotPosition
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 980311423, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1063,6 +1147,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plot_31
       objectReference: {fileID: 0}
+    - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: _moisture
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1563324113, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1129,6 +1221,10 @@ PrefabInstance:
       propertyPath: plotPosition
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1831820196, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1192,9 +1288,17 @@ PrefabInstance:
       value: Plot_49
       objectReference: {fileID: 0}
     - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: _moisture
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
       propertyPath: plotPosition
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 980311423, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1258,9 +1362,17 @@ PrefabInstance:
       value: Plot_22
       objectReference: {fileID: 0}
     - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: _moisture
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
       propertyPath: plotPosition
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 1698631749, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1323,6 +1435,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plot_12
       objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1831820196, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1385,6 +1501,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plot_23
       objectReference: {fileID: 0}
+    - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: _moisture
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 1698631749, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1448,9 +1572,17 @@ PrefabInstance:
       value: Plot_15
       objectReference: {fileID: 0}
     - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: _moisture
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
       propertyPath: plotPosition
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1563324113, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1514,9 +1646,17 @@ PrefabInstance:
       value: Plot_35
       objectReference: {fileID: 0}
     - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: _moisture
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
       propertyPath: plotPosition
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1563324113, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1583,6 +1723,10 @@ PrefabInstance:
       propertyPath: plotPosition
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1831820196, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1646,9 +1790,17 @@ PrefabInstance:
       value: Plot_4
       objectReference: {fileID: 0}
     - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: _moisture
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
       propertyPath: plotPosition
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 980311423, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1711,6 +1863,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plot_24
       objectReference: {fileID: 0}
+    - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: _moisture
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 1698631749, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1774,9 +1934,17 @@ PrefabInstance:
       value: Plot_3
       objectReference: {fileID: 0}
     - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: _moisture
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
       propertyPath: plotPosition
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 980311423, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1839,6 +2007,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plot_39
       objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1831820196, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1901,6 +2073,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plot_41
       objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1831820196, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1964,9 +2140,17 @@ PrefabInstance:
       value: Plot_47
       objectReference: {fileID: 0}
     - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: _moisture
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
       propertyPath: plotPosition
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 980311423, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2030,9 +2214,17 @@ PrefabInstance:
       value: Plot_7
       objectReference: {fileID: 0}
     - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: _moisture
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
       propertyPath: plotPosition
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 980311423, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2095,6 +2287,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plot_16
       objectReference: {fileID: 0}
+    - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: _moisture
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1563324113, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2158,9 +2358,17 @@ PrefabInstance:
       value: Plot_2
       objectReference: {fileID: 0}
     - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: _moisture
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
       propertyPath: plotPosition
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 980311423, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents:
     - {fileID: 0}
     m_RemovedGameObjects: []
@@ -2224,6 +2432,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plot_20
       objectReference: {fileID: 0}
+    - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: _moisture
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1563324113, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2286,6 +2502,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plot_38
       objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1831820196, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2348,6 +2568,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plot_11
       objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1831820196, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2410,6 +2634,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plot_34
       objectReference: {fileID: 0}
+    - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: _moisture
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1563324113, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2472,6 +2704,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plot_27
       objectReference: {fileID: 0}
+    - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: _moisture
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 1698631749, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2534,6 +2774,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plot_25
       objectReference: {fileID: 0}
+    - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: _moisture
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 1698631749, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2596,6 +2844,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plot_30
       objectReference: {fileID: 0}
+    - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: _moisture
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1563324113, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2659,13 +2915,17 @@ PrefabInstance:
       value: Plot_1
       objectReference: {fileID: 0}
     - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: _moisture
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
       propertyPath: plotPosition
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: -1963426114, guid: 0a17385f739c144498c134132a211b55, type: 3}
+      objectReference: {fileID: 980311423, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2729,9 +2989,17 @@ PrefabInstance:
       value: Plot_29
       objectReference: {fileID: 0}
     - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: _moisture
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
       propertyPath: plotPosition
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1563324113, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2794,6 +3062,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plot_26
       objectReference: {fileID: 0}
+    - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: _moisture
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 1698631749, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2856,6 +3132,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plot_17
       objectReference: {fileID: 0}
+    - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: _moisture
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1563324113, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2918,6 +3202,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plot_10
       objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1831820196, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2981,9 +3269,17 @@ PrefabInstance:
       value: Plot_28
       objectReference: {fileID: 0}
     - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: _moisture
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
       propertyPath: plotPosition
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 1698631749, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3047,9 +3343,17 @@ PrefabInstance:
       value: Plot_44
       objectReference: {fileID: 0}
     - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: _moisture
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
       propertyPath: plotPosition
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 980311423, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3113,9 +3417,17 @@ PrefabInstance:
       value: Plot_46
       objectReference: {fileID: 0}
     - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: _moisture
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
       propertyPath: plotPosition
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 980311423, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3178,6 +3490,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plot_32
       objectReference: {fileID: 0}
+    - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: _moisture
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1563324113, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3241,9 +3561,17 @@ PrefabInstance:
       value: Plot_45
       objectReference: {fileID: 0}
     - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: _moisture
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2920525894542929876, guid: a738391c1313b324884b2def482adc42, type: 3}
       propertyPath: plotPosition
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 980311423, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3306,6 +3634,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plot_9
       objectReference: {fileID: 0}
+    - target: {fileID: 5997889648004941372, guid: a738391c1313b324884b2def482adc42, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1831820196, guid: 0a17385f739c144498c134132a211b55, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

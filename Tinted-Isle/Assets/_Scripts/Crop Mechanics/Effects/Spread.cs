@@ -4,10 +4,15 @@ public class Spread : Effect
 {
     public override EffectType Type => EffectType.Spread;
 
+    public override void OnBeforeMovement()
+    {
+
+    }
+
     public override void OnEffectApplied()
     {
         _plot.Plant.GiveNewSOWithoutResettingValues(_originPlot.Plant.PlantSO);
-        Destroy();
+        DestroySelf();
     }
 
     public override void OnGrowth()

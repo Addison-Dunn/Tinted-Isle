@@ -10,13 +10,21 @@ public class Fragility : Effect
         if (_component.StackCount > _action.MoveLimit)
         {
             _plot.Plant.DestroyPlant();
-            Destroy();
+            DestroySelf();
+            return;
         }
+
+        Icon = _component.StackCount switch
+        {
+            2 => EffectIconSingleton.Instance.Icons.Fragility[1],
+            3 => EffectIconSingleton.Instance.Icons.Fragility[2],
+            _ => throw new System.NotImplementedException(),
+        };
     }
 
     public override void OnEffectApplied()
     {
-
+        Icon = EffectIconSingleton.Instance.Icons.Fragility[0];
     }
 
     public override void OnGrowth()
@@ -40,6 +48,11 @@ public class Fragility : Effect
     }
 
     public override void OnStackRemoved()
+    {
+
+    }
+
+    public override void OnBeforeMovement()
     {
 
     }
