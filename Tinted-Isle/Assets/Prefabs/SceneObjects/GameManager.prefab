@@ -85,7 +85,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   startDayOnAwake: 1
-  dayLength: 3
+  UseOldTimeSystem: 0
+  dayLength: 1080
+  _debugHour: 6
   Garden: {fileID: 0}
   clockPointer: {fileID: 0}
   pointerStartPos: {x: -1.312494, y: -0.4999981}
